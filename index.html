@@ -65,7 +65,7 @@
   .btn.small-btn{padding:.35rem .7rem;font-size:.9rem}
   .btn[disabled]{opacity:.55;cursor:not-allowed}
   .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .message{border-radius:10px;padding:.7rem .9rem;margin:0 0 14px;display:none;white-space:pre-line}
+  .message{display:none !important} /* toast is the visible message; this area must not shift layout */
   .message.show{display:block}
   .message.error{background:#fef2f2;border:1px solid #fecaca;color:var(--bad)}
   .message.success{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--ok)}
@@ -470,7 +470,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.0.1</span>
+    <span>v1.0.2</span>
     <span> · Results are provisional until the receiving university verifies your documents.</span>
   </div>
 </footer>
@@ -501,7 +501,9 @@ const state = {
   importRows: [],         // previewed course import rows
   match: null,            // suggestMatches payload
   waiverCourses: [],
-  waiverChecked: {}       // courseId -> true, survives search filtering
+  waiverChecked: {},      // courseId -> true, survives search filtering
+  waiverLoadedTargetId: '',
+  waiverDirty: false      // unsaved ticks must never be wiped by a reload
 };
 
 const $ = function (id) { return document.getElementById(id); };
@@ -549,11 +551,9 @@ function badge(text, kind) { return h('span', 'badge' + (kind ? ' ' + kind : '')
 
 let toastTimer = null;
 function showMessage(text, kind) {
-  // Never scroll the page for a status message: the admin may be deep in
-  // the matching list. The message appears as a toast where they are, and
-  // is also kept in the message area at the top for reference.
+  // Never scroll or shift the page for a status message: the admin may be
+  // deep in a long list. The toast appears where they already are.
   els.pageMessage.textContent = text || '';
-  els.pageMessage.className = 'message' + (text ? ' show ' + (kind || 'info') : '');
   if (!text) {
     els.toast.className = 'toast';
     els.toast.textContent = '';
@@ -566,6 +566,26 @@ function showMessage(text, kind) {
     kind === 'error' ? 7000 : 4000);
 }
 function clearMessage() { showMessage('', 'info'); }
+
+/**
+ * Captures scroll position and focus, returns a restore function.
+ * Used around every refresh/rebuild so saving anything, anywhere on the
+ * page, leaves the user exactly where they were.
+ */
+function keepPlace() {
+  const y = window.scrollY;
+  const activeId = document.activeElement && document.activeElement.id;
+  return function restorePlace() {
+    window.scrollTo(0, y);
+    requestAnimationFrame(function () {
+      window.scrollTo(0, y);
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+      }
+    });
+  };
+}
 function setBackendStatus(stateName, text) {
   els.statusDot.className = 'dot' + (stateName ? ' ' + stateName : '');
   els.statusText.textContent = text;
@@ -694,7 +714,12 @@ function selectTab(which) {
   els.panelStudent.classList.toggle('hidden', !student);
   els.panelAdmin.classList.toggle('hidden', student);
 }
-els.tabStudent.addEventListener('click', function () { selectTab('student'); });
+els.tabStudent.addEventListener('click', function () {
+  selectTab('student');
+  // Reload published combinations and waiver disciplines so admin changes
+  // made in this same session (policy, waivers, publish) show immediately.
+  loadCombinations(true);
+});
 els.tabAdmin.addEventListener('click', function () { selectTab('admin'); });
 
 /* --------------------------- file parsing ------------------------------- */
@@ -847,7 +872,7 @@ function refreshComboSelects(changedIndex) {
   updateSelectedCombo();
 }
 
-async function updateSelectedCombo() {
+async function updateSelectedCombo(force) {
   const combos = filteredCombos(6);
   const allChosen = ['selFromUni', 'selToUni', 'selFromProgram', 'selToProgram',
     'selFromModality', 'selToModality'].every(function (id) { return els[id].value; });
@@ -863,7 +888,7 @@ async function updateSelectedCombo() {
     return;
   }
   const combo = combos[0];
-  if (state.combo && state.combo.mappingSetId === combo.mappingSetId) return;
+  if (!force && state.combo && state.combo.mappingSetId === combo.mappingSetId) return;
   state.combo = combo;
   els.comboInfo.textContent = 'Loading courses…';
   try {
@@ -885,11 +910,14 @@ async function updateSelectedCombo() {
   }
 }
 
-async function loadCombinations() {
+async function loadCombinations(forceCombo) {
+  const restorePlace = keepPlace();
   try {
     const data = await api('getOptions');
     state.combinations = data.combinations || [];
     refreshComboSelects(-1);
+    if (forceCombo) await updateSelectedCombo(true);
+    restorePlace();
   } catch (err) {
     els.comboInfo.textContent = 'Could not load published combinations.';
     showMessage(err.message, 'error');
@@ -923,6 +951,12 @@ els.methodPaste.addEventListener('click', function () { setMethod('methodPaste')
 
 function renderTickList() {
   const query = els.courseSearch.value.trim().toLowerCase();
+  const tickedBefore = {};
+  els.tickList.querySelectorAll('input[type="checkbox"]:checked').forEach(function (box) {
+    const grade = els.tickList.querySelector(
+      'select[data-grade-for="' + box.dataset.courseId + '"]');
+    tickedBefore[box.dataset.courseId] = grade ? grade.value : '';
+  });
   els.tickList.textContent = '';
   if (!state.sourceCourses.length) {
     els.tickList.appendChild(h('p', 'muted', 'Choose a published combination first.'));
@@ -946,6 +980,10 @@ function renderTickList() {
     grade.dataset.gradeFor = course.id;
     grade.setAttribute('aria-label', 'Grade for ' + course.code);
     fillSelect(grade, gradeOptions(), 'Grade…');
+    if (tickedBefore.hasOwnProperty(course.id)) {
+      checkbox.checked = true;
+      grade.value = tickedBefore[course.id];
+    }
     row.appendChild(checkbox);
     row.appendChild(label);
     row.appendChild(grade);
@@ -1354,7 +1392,10 @@ function curriculumOptions() {
 }
 
 async function refreshAdmin() {
-  clearMessage();
+  // Do not clearMessage() here: save handlers show their success toast
+  // before refreshing, and clearing it hid the confirmation. Keep the
+  // user's scroll position and focus across the rebuild.
+  const restorePlace = keepPlace();
   try {
     const status = await api('adminStatus');
     showAdmin(status.email);
@@ -1363,8 +1404,10 @@ async function refreshAdmin() {
     }).join(' · ');
     state.admin = await api('adminData');
     renderAdmin();
+    restorePlace();
   } catch (err) {
     handleAdminError(err);
+    restorePlace();
   }
 }
 
@@ -1381,6 +1424,7 @@ function renderAdmin() {
   renderCurricula();
   renderGradeArea();
   renderPolicy();
+  if (state.waiverCourses.length) renderWaiverSummary();
   updatePublishStatus();
 }
 
@@ -1990,26 +2034,46 @@ els.savePolicyBtn.addEventListener('click', async function () {
       maxTransferCredits: els.maxTransfer.value === '' ? '' : Number(els.maxTransfer.value),
       maxElectiveCredits: els.maxElective.value === '' ? '' : Number(els.maxElective.value)
     });
-    showMessage('Policy saved.', 'success');
     await refreshAdmin();
+    await loadCombinations(true);
+    showMessage('Policy saved.', 'success');
   } catch (err) { handleAdminError(err); }
 });
 
+function applySavedWaiverRules() {
+  const targetId = els.waiverTarget.value;
+  const discipline = els.waiverDiscipline.value.trim().toLowerCase();
+  state.waiverChecked = {};
+  ((state.admin && state.admin.waiverRules) || []).forEach(function (w) {
+    if (w.targetCurriculumId === targetId && w.active &&
+        w.diplomaDiscipline.toLowerCase() === discipline) {
+      state.waiverChecked[w.targetCourseId] = true;
+    }
+  });
+  state.waiverDirty = false;
+}
+
 async function loadWaiverCourses() {
   const targetId = els.waiverTarget.value;
-  state.waiverCourses = [];
-  state.waiverChecked = {};
-  if (!targetId) { renderWaiverList(); return; }
+  if (!targetId) {
+    state.waiverCourses = [];
+    state.waiverLoadedTargetId = '';
+    renderWaiverList();
+    return;
+  }
+  // Same target curriculum: never refetch and never wipe unsaved ticks.
+  // (Previously, leaving the discipline field reloaded the list and
+  // silently cleared every tick, so Save stored zero waiver rules.)
+  if (state.waiverLoadedTargetId === targetId && state.waiverCourses.length) {
+    if (!state.waiverDirty) applySavedWaiverRules();
+    renderWaiverList();
+    return;
+  }
   try {
     const data = await api('listCourses', { curriculumId: targetId });
     state.waiverCourses = data.courses;
-    const discipline = els.waiverDiscipline.value.trim().toLowerCase();
-    (state.admin.waiverRules || []).forEach(function (w) {
-      if (w.targetCurriculumId === targetId && w.active &&
-          w.diplomaDiscipline.toLowerCase() === discipline) {
-        state.waiverChecked[w.targetCourseId] = true;
-      }
-    });
+    state.waiverLoadedTargetId = targetId;
+    applySavedWaiverRules();
     renderWaiverList();
   } catch (err) { handleAdminError(err); }
 }
@@ -2027,10 +2091,12 @@ function renderWaiverList() {
     label.style.borderBottom = '1px solid var(--line)';
     const box = h('input');
     box.type = 'checkbox';
+    box.dataset.courseId = course.id;
     box.checked = !!state.waiverChecked[course.id];
     box.addEventListener('change', function () {
       if (box.checked) state.waiverChecked[course.id] = true;
       else delete state.waiverChecked[course.id];
+      state.waiverDirty = true;
       renderWaiverSummary();
     });
     label.appendChild(box);
@@ -2045,29 +2111,59 @@ function renderWaiverSummary() {
   const credits = state.waiverCourses
     .filter(function (c) { return state.waiverChecked[c.id]; })
     .reduce(function (sum, c) { return sum + c.credit; }, 0);
-  els.waiverSummary.textContent = ids.length + ' waived course(s), ' +
-    fmtCredits(credits) + ' credits.';
+  // Also show what is actually saved in the database for this target, so
+  // the admin can verify the rules exist before checking the student side.
+  const savedByDiscipline = {};
+  ((state.admin && state.admin.waiverRules) || []).forEach(function (w) {
+    if (w.targetCurriculumId === els.waiverTarget.value && w.active) {
+      savedByDiscipline[w.diplomaDiscipline] =
+        (savedByDiscipline[w.diplomaDiscipline] || 0) + 1;
+    }
+  });
+  const savedText = Object.keys(savedByDiscipline).length
+    ? ' Saved in database: ' + Object.keys(savedByDiscipline).map(function (d) {
+        return d + ' — ' + savedByDiscipline[d] + ' course(s)';
+      }).join('; ') + '.'
+    : ' No waiver rules saved yet for this target curriculum.';
+  els.waiverSummary.textContent = ids.length + ' waived course(s) ticked, ' +
+    fmtCredits(credits) + ' credits.' + savedText;
 }
 els.waiverTarget.addEventListener('change', loadWaiverCourses);
 els.waiverDiscipline.addEventListener('change', loadWaiverCourses);
 els.waiverSearch.addEventListener('input', renderWaiverList);
 els.saveWaiverBtn.addEventListener('click', async function () {
-  clearMessage();
   if (!els.waiverTarget.value || !els.waiverDiscipline.value.trim()) {
     showMessage('Choose a target curriculum and enter the diploma discipline.', 'error');
     return;
   }
+  // Merge the visible checkboxes into the ticked set, so what is on
+  // screen is exactly what gets saved.
+  els.waiverList.querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+    if (box.checked) state.waiverChecked[box.dataset.courseId] = true;
+    else delete state.waiverChecked[box.dataset.courseId];
+  });
+  const ids = Object.keys(state.waiverChecked);
+  if (!ids.length && !confirm('No courses are ticked. Saving will clear all ' +
+      'waiver rules for this discipline. Continue?')) return;
+  els.saveWaiverBtn.disabled = true;
   try {
     const data = await api('saveWaiverRules', {
       targetCurriculumId: els.waiverTarget.value,
       diplomaDiscipline: els.waiverDiscipline.value.trim(),
-      targetCourseIds: Object.keys(state.waiverChecked)
+      targetCourseIds: ids
     });
-    showMessage('Saved ' + data.saved + ' waiver rule(s) for ' +
-      data.diplomaDiscipline + '.', 'success');
+    state.waiverDirty = false;
     await refreshAdmin();
     await loadWaiverCourses();
-  } catch (err) { handleAdminError(err); }
+    await loadCombinations(true);
+    showMessage('Saved ' + data.saved + ' waiver rule(s) for ' +
+      data.diplomaDiscipline + '. Students will now see this discipline ' +
+      'when the combination is published.', 'success');
+  } catch (err) {
+    handleAdminError(err);
+  } finally {
+    els.saveWaiverBtn.disabled = false;
+  }
 });
 
 /* --------------------------- admin: publish ----------------------------- */
