@@ -1,115 +1,56 @@
-# Credit Transfer / Course Equivalence System — NUBTK → KKBAU
+# University Credit Transfer Evaluation System
 
-**Files**
+Complete build (Phases 1–5), version **1.0.0**. Exactly two code files:
 
-| File | Where it goes |
-|---|---|
-| `index.html` | GitHub repository (GitHub Pages) — frontend, works alone in the browser |
-| `Code.gs` | Google Apps Script only — backend, never put it in the public repo |
-| `data/*.csv` | Extracted curricula + initial equivalence suggestions (reference / checking) |
-| `templates/*.csv` | Upload formats for a new curriculum or a student course list |
+- `index.html` — frontend, hosted on GitHub Pages. Contains no password and no Sheet ID.
+- `Code.gs` — backend, deployed as a Google Apps Script web app with Google Sheets as the database.
 
-## What it does
+Plus, for the first real pair, import-ready curricula in `imports/`:
+`NUBTK_EEE_courses_import.csv` (84 courses) and `KKBAU_EEE_courses_import.csv` (96 courses).
 
-1. **Curricula** — NUBTK (source, 84 courses, 160-credit program) and KKBAU
-   Diploma/Equivalent (target, 96 courses, 156.25 credits) are **pre-loaded**
-   from the two uploaded PDFs, including course contents. Either side can be
-   replaced by uploading CSV / JSON / PDF / TXT; parsed courses are shown for
-   checking before use (PDF parsing is heuristic — verify the list).
-2. **Student courses** — upload CSV/Excel, paste rows, add manually, or load
-   the sample student. Columns: `code, title, credit, grade` (semester optional).
-3. **Equivalence review** — exact-title pairs are paired automatically. All
-   other pairs are suggestions scored from title + course-content similarity.
-   **Details** shows both contents side by side with common keywords
-   highlighted; the admin approves / rejects / marks "no equivalent", or picks
-   a different target course from the dropdown. The same target may be approved
-   for two source courses (e.g. Thesis Part A + B) — earned credits combine,
-   target credit counts once.
-4. **Policy & result** — defaults implement your policy:
-   - grade must be **C+ or higher** (UGC scale, C+ = 2.50);
-   - **earned credit ≥ target (KKBAU) credit**;
-   - accepted credit = the KKBAU credit of the equivalent course;
-   - **diploma waiver**: KKBAU 1st semester (9 courses, **20.00 credits**) is
-     counted inside exchangeable credits and never double-counted;
-   - elective acceptance capped at 17.25 credits (KKBAU optional requirement;
-     set 0 for no cap).
-   Output: exchangeable credits, earned credits not accepted (with reason per
-   course), remaining credits, remaining core course list, elective credits
-   still needed. Export CSV or print the report (signature lines included).
+## Deploy
 
-All policy values are editable in step 4. Work is auto-saved in the browser
-(localStorage); the PIN is kept only for the browser session.
+### Backend
+1. Open the Apps Script project that owns the web app link. Replace its code with `Code.gs` and confirm `CONFIG.SHEET_ID` at the top.
+2. Project Settings → Script Properties: add `ADMIN_EMAIL` and `ADMIN_PASSWORD` (strong password; never paste it into a chat).
+3. Run `setup()` once and authorize. It creates the tabs, stores a salted SHA-256 hash, deletes the plain password, and renames any same-name tab with different headers (e.g. V1 `Courses`) to `V1_<name>` instead of overwriting it. Safe to re-run.
+4. Deploy → Manage deployments → edit the **existing** deployment → New version → Deploy. Execute as **Me**, access **Anyone**. Editing the existing deployment keeps the same `/exec` URL; a new deployment would create a different one.
+5. Open `<web app URL>?action=health` — it must return `{"ok":true}`.
+6. Repeat step 4 after every change to `Code.gs`. Keep the Sheet sharing private.
 
-## Deploy the frontend (GitHub Pages)
+### Frontend
+1. Upload `index.html` to the GitHub repository **by file upload** (not paste — a paste can truncate a large file), replacing the old one.
+2. Settings → Pages → Deploy from a branch → `main` / root (free accounts need a public repository).
+3. Open the published address, hard-refresh (Ctrl+Shift+R), and check the status pill reads **Backend connected · v1.0.0**. That pill proves the POST transport works from GitHub Pages; a version mismatch message means the backend deployment was not updated.
 
-1. Create a public repository, e.g. `credit-transfer`.
-2. Upload **`index.html` by file upload** (not paste — it is ~273 KB and a
-   paste can truncate).
-3. Settings → Pages → Deploy from branch → `main` / root.
-4. Open `https://<username>.github.io/credit-transfer/`.
+## First setup: NUBTK → KKBAU
 
-The app is fully usable at this point without the backend.
+In the Admin tab, in this order:
 
-## Deploy the backend (Google Sheet + Apps Script) — optional but recommended
+1. **Universities:** add *Northern University of Business and Technology Khulna* (NUBTK) and *Khulna Khan Bahadur Ahsanullah University* (KKBAU), both active. Each gets the Bangladesh UGC grade scale automatically (C+ = 2.50); edit only if a university differs.
+2. **Curricula:** NUBTK — program `B.Sc. in EEE`, modality `Regular`, total credits `160`. KKBAU — program `B.Sc. in EEE`, modality `Diploma-Equivalent`, total credits `156.25`.
+3. **Import courses:** import `imports/NUBTK_EEE_courses_import.csv` into the NUBTK curriculum (Replace), then `imports/KKBAU_EEE_courses_import.csv` into the KKBAU curriculum (Replace). Check the preview before importing.
+4. **Policy** (target = KKBAU curriculum): minimum grade point `2.5`, credit rule *earned ≥ target*, max transfer credits blank, max elective credits `17.25`.
+5. **Diploma waivers** (target = KKBAU, discipline `EEE`): tick these 9 courses (20.00 credits total) and save:
+   `EEE 0713 1101`, `EEE 0713 1102`, `EEE 0714 1203`, `EEE 0714 1204`, `MATH 0541 1131`, `EEE 0713 2105`, `EEE 0713 2106`, `ME 0715 1222`, `GED 0231 1143`.
+6. **Matching:** source = NUBTK curriculum, target = KKBAU curriculum, run suggestions (defaults: title 0.35 / contents 0.65 / threshold 0.25). Unflagged exact pairs are pre-decided; decide every remaining course as Equivalent, a picked course, or No equivalent. Watch for the amber "target also chosen for another course" warning — e.g. Physics I and Physics II both suggest KKBAU Physics, but it can count only once. Decisions already reviewed in a spreadsheet can be pasted under *Import decisions by course code*.
+7. **Publish:** same source/target pair → Approve and publish. The server refuses until all 84 source courses have a decision. Only then does the combination appear for students.
 
-Saving to the Sheet keeps approved equivalences as institutional memory: the
-next student from the same university gets those pairs pre-approved, and each
-student case can be reopened.
+## Rules implemented
 
-1. Create a Google Sheet → Extensions → Apps Script.
-2. Replace `Code.gs` with the supplied file. **Change `ADMIN_PIN`** at the top.
-3. Run `setup()` once from the editor and approve access
-   (creates tabs: Courses, Meta, Equivalences, Cases, CaseData).
-4. Deploy → New deployment → Web app → Execute as: **Me**,
-   Who has access: **Anyone**. Copy the `/exec` URL.
-5. In the frontend, step 1 → Backend box: paste the URL + PIN → **Test
-   connection** → **Save curricula to Sheet**.
+- Accepted only when: published exact/equivalent match **and** earned credit ≥ target credit **and** grade ≥ minimum (default C+ = 2.50, source university's scale). Granted credit is the target course's credit.
+- Each target course counts once; retakes use the best grade; a course outside the approved source curriculum is not exchangeable; diploma waivers are shown separately, counted in the exchangeable total, and never double-count with a match.
+- Every rejected course shows all reasons. Results are provisional until the receiving university verifies documents.
+- Matching only suggests (35% title + 65% TF-IDF contents by default); a human decides every non-exact pair. Labs never pair with theory, and different levels (Physics I/II) never pair. Equivalence is one-way; combining two old courses into one new course is not supported in version 1.
+- Changing a published curriculum, replacing its courses, or editing a decision unpublishes the affected set until it is reviewed and published again.
+- Student transcript files (CSV/XLSX/PDF) are read in the browser only and never uploaded or stored; nothing is evaluated until the student confirms the reviewed list. Scanned/image transcripts are entered by hand.
 
-Notes:
-- Frontend ↔ backend uses GET with chunked upload for large payloads
-  (POST to `/exec` is unreliable — same lesson as the Debt Tracker).
-- "Anyone" access + PIN: anyone with the URL still needs the PIN for every
-  action except `ping`. Treat the PIN as a shared admin password; the Sheet
-  itself stays private to your account.
-- After editing `Code.gs`, deploy a **new version** of the same deployment so
-  the `/exec` URL stays the same.
-- Apps Script web apps don't support multi-login: if the Sheet/Apps Script
-  won't open, make sure the browser's default Google account is the owner.
+## Acceptance test (verified)
 
-## Data notes — please check these source-document issues
+Target 160 credits, diploma waiver covering one unmatched 3-credit course:
+cases accept 3 + reject (grade) + reject (credit) + accept 3 + reject (no equivalent) + waive 3
+→ **exchangeable 9** (6 transfer + 3 waived), **not exchangeable 8**, **remaining 151**.
 
-Extracted 2026-12-14 from `OBE_Syllabus_EEE_Modified.pdf` (NUBTK, Dec 2022) and
-`Diploma_Final_Updated.pdf` (KKBAU, June 2023, revised Jan 2024).
-KKBAU core credits sum to 139.00 + 17.25 optional = **156.25** ✓;
-diploma-waived 1st semester = **20.00** ✓.
+## Bug reports
 
-Flagged, not silently "fixed" (distribution-table title used, note kept on the course):
-- KKBAU `EEE 0714 2208` outline title says "Electrical Machine II Sessional";
-  distribution table says **Digital Electronics Sessional**.
-- KKBAU `EEE 0713 4256` outline title says "Programmable Logic Controller
-  Sessional"; distribution table says **Power System Protection Sessional**.
-- KKBAU `EEE 0714 2206` (Electrical Machine II Sessional) outline has no
-  content text; a generic lab description is shown.
-- NUBTK has **no course outlines** for Electronics I, Electronics I Lab,
-  Project/Thesis Part A/B — they are included from the distribution table
-  with no content, so matching for them is title-only.
-- NUBTK codes/titles differ between its own tables (e.g. Chemistry CHM 1201 vs
-  CHM 1101; ME 1201 vs ME 2101; Year-3 Sem-1 lists "EEE 3101 Digital Signal
-  Processing" while the outline EEE 3101 is Digital Electronics and DSP is
-  EEE 4221). Matching therefore uses title + content first, code second —
-  check the student's transcript title, not only the code.
-- NUBTK Control Systems outline is duplicated in the PDF; included once.
-
-Initial machine matching over all 84 NUBTK courses
-(`data/initial_equivalence_suggestions.csv`): **22 exact-title, 52 suggested,
-10 no clear match** (e.g. Artificial Intelligence, Optoelectronics, MOS
-Devices have no KKBAU counterpart). These are suggestions only.
-
-## Known limits
-
-- One source course cannot be split across two target courses (many-to-one is
-  supported; one-to-many is not). Decide such cases manually and note them.
-- PDF curriculum upload parses the two outline styles in these documents and
-  plain code/title/credit lines; other layouts may need the CSV template.
-- PDF/Excel reading loads pdf.js / SheetJS from a CDN, so those two uploads
-  need internet. Everything else works offline.
+Send: what you did, what you expected, what happened, browser console error, and the Apps Script execution log entry. Do not send the admin password.
