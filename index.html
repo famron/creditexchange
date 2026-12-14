@@ -102,6 +102,16 @@
   .detail-box .contents{white-space:pre-wrap;font-size:.92rem}
   mark{background:#bbf7d0;padding:0 .1rem;border-radius:3px}
   progress{width:100%;height:1rem}
+  .match-card.left-off{outline:3px solid var(--teal);outline-offset:2px;
+    background:#f0fdfa}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);
+    max-width:min(92vw,34rem);background:var(--ink);color:#fff;border-radius:12px;
+    padding:.75rem 1rem;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;
+    pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;
+    white-space:pre-line;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.error{background:var(--bad)}
+  .toast.success{background:var(--ok)}
   footer{border-top:1px solid var(--line);padding:16px 0 26px;color:var(--muted);font-size:.9rem}
   @media (max-width:640px){
     .card{padding:16px}
@@ -460,10 +470,12 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.0.0</span>
+    <span>v1.0.1</span>
     <span> · Results are provisional until the receiving university verifies your documents.</span>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -494,7 +506,7 @@ const state = {
 
 const $ = function (id) { return document.getElementById(id); };
 const els = {};
-['statusDot', 'statusText', 'pageMessage', 'tabStudent', 'tabAdmin',
+['statusDot', 'statusText', 'pageMessage', 'toast', 'tabStudent', 'tabAdmin',
  'panelStudent', 'panelAdmin', 'selFromUni', 'selToUni', 'selFromProgram',
  'selToProgram', 'selFromModality', 'selToModality', 'comboInfo',
  'methodTick', 'methodUpload', 'methodPaste', 'tickPanel', 'uploadPanel',
@@ -535,10 +547,23 @@ function btn(label, className, onClick) {
 }
 function badge(text, kind) { return h('span', 'badge' + (kind ? ' ' + kind : ''), text); }
 
+let toastTimer = null;
 function showMessage(text, kind) {
+  // Never scroll the page for a status message: the admin may be deep in
+  // the matching list. The message appears as a toast where they are, and
+  // is also kept in the message area at the top for reference.
   els.pageMessage.textContent = text || '';
   els.pageMessage.className = 'message' + (text ? ' show ' + (kind || 'info') : '');
-  if (text) els.pageMessage.scrollIntoView({ block: 'nearest' });
+  if (!text) {
+    els.toast.className = 'toast';
+    els.toast.textContent = '';
+    return;
+  }
+  els.toast.textContent = text;
+  els.toast.className = 'toast show ' + (kind || 'info');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { els.toast.className = 'toast'; },
+    kind === 'error' ? 7000 : 4000);
 }
 function clearMessage() { showMessage('', 'info'); }
 function setBackendStatus(stateName, text) {
@@ -1674,6 +1699,8 @@ els.runMatchBtn.addEventListener('click', async function () {
     }));
     els.pubSource.value = els.matchSource.value;
     els.pubTarget.value = els.matchTarget.value;
+    els.matchDetail.textContent = '';
+    state.matchFocusId = '';
     renderMatch();
     updatePublishStatus();
   } catch (err) {
@@ -1685,10 +1712,13 @@ els.runMatchBtn.addEventListener('click', async function () {
 });
 els.matchFilter.addEventListener('change', renderMatch);
 
-function renderMatch() {
+function renderMatch(options) {
   const data = state.match;
+  const preserveScroll = options && options.preserveScroll;
+  const scrollY = window.scrollY;
   els.matchList.textContent = '';
-  els.matchDetail.textContent = '';
+  // The detail panel is intentionally not cleared here: removing it above
+  // the list would shift everything and lose the admin's place.
   if (!data) return;
   const p = data.progress;
   els.matchProgress.textContent = 'Decided ' + p.decided + ' of ' + p.total +
@@ -1718,6 +1748,23 @@ function renderMatch() {
   if (!els.matchList.children.length) {
     els.matchList.appendChild(h('p', 'muted', 'No courses in this filter.'));
   }
+  if (preserveScroll) {
+    // Put the page back exactly where it was, then make sure the marked
+    // next course is visible without a jump to the top.
+    window.scrollTo(0, scrollY);
+    requestAnimationFrame(function () {
+      window.scrollTo(0, scrollY);
+      const marked = els.matchList.querySelector('.match-card.left-off');
+      if (marked) {
+        const rect = marked.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > window.innerHeight - 120) {
+          marked.scrollIntoView({ block: 'center' });
+        }
+        const firstButton = marked.querySelector('button');
+        if (firstButton) firstButton.focus({ preventScroll: true });
+      }
+    });
+  }
 }
 
 function targetCourseById(id) {
@@ -1725,12 +1772,16 @@ function targetCourseById(id) {
 }
 
 function matchCard(item) {
-  const card = h('div', 'match-card ' + (item.decision ? 'decided' : 'undecided'));
+  const isLeftOff = state.matchFocusId === item.source.id;
+  const card = h('div', 'match-card ' + (item.decision ? 'decided' : 'undecided') +
+    (isLeftOff ? ' left-off' : ''));
+  card.dataset.sourceId = item.source.id;
   const title = h('p');
   title.appendChild(h('strong', '', item.source.code + ' — ' + item.source.title));
   title.appendChild(document.createTextNode(' '));
   title.appendChild(badge(fmtCredits(item.source.credit) + ' cr'));
   title.appendChild(badge(item.source.type));
+  if (isLeftOff) title.appendChild(badge('▶ Next — you left off here', 'ok'));
   if (item.decision) {
     const target = targetCourseById(item.decision.targetCourseId);
     title.appendChild(badge(item.decision.matchType === 'no_equivalent'
@@ -1752,7 +1803,8 @@ function matchCard(item) {
   noteInput.setAttribute('aria-label', 'Decision note');
 
   async function decide(matchType, targetCourseId, score) {
-    clearMessage();
+    // Prevent double-clicks while saving; the list rebuilds on success.
+    card.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
     try {
       const data = await api('saveDecision', Object.assign(matchPair(), {
         sourceCourseId: item.source.id,
@@ -1773,9 +1825,23 @@ function matchCard(item) {
         showMessage('Decision saved. Decided ' + data.progress.decided +
           ' of ' + data.progress.total + '.', 'success');
       }
-      renderMatch();
+      // Mark the next undecided course after this one (wrapping to the
+      // first undecided) so it is obvious where to continue, and rebuild
+      // the list without moving the page.
+      const items = state.match.items;
+      const at = items.findIndex(function (x) { return x.source.id === item.source.id; });
+      let next = null;
+      for (let k = 1; k <= items.length; k++) {
+        const candidate = items[(at + k) % items.length];
+        if (!candidate.decision) { next = candidate; break; }
+      }
+      state.matchFocusId = next ? next.source.id : '';
+      renderMatch({ preserveScroll: true });
       updatePublishStatus();
-    } catch (err) { handleAdminError(err); }
+    } catch (err) {
+      card.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+      handleAdminError(err);
+    }
   }
 
   if (!item.suggestions.length) {
@@ -1860,8 +1926,15 @@ function renderDetail(source, suggestion) {
     grid.appendChild(box);
   });
   card.appendChild(grid);
-  card.appendChild(btn('Close details', 'secondary small-btn', function () {
+  card.appendChild(btn('Close details — back to course', 'secondary small-btn', function () {
     els.matchDetail.textContent = '';
+    const back = els.matchList.querySelector(
+      '.match-card[data-source-id="' + source.id + '"]');
+    if (back) {
+      back.scrollIntoView({ block: 'center' });
+      const firstButton = back.querySelector('button');
+      if (firstButton) firstButton.focus({ preventScroll: true });
+    }
   }));
   els.matchDetail.appendChild(card);
   card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2035,7 +2108,7 @@ async function setPublished(publish) {
       : 'Unpublished. Students no longer see this combination.', 'success');
     await refreshAdmin();
     await loadCombinations();
-    renderMatch();
+    renderMatch({ preserveScroll: true });
   } catch (err) { handleAdminError(err); }
 }
 els.publishBtn.addEventListener('click', function () { setPublished(true); });
