@@ -170,6 +170,77 @@
     td{border-bottom:1px solid #ccc;padding:.35rem .5rem}
     td::before{content:none}
   }
+
+  /* ---------- v1.2 modern theme: colour, motion, hover ---------- */
+  :root{--teal:#0d9488;--teal-dark:#0f766e;--indigo:#4f46e5;--violet:#7c3aed;
+    --ink:#14201d;--muted:#5b6b67;--bg:#eef4f2;--line:#d7e3df;--radius:16px;
+    --shadow:0 2px 6px rgba(15,60,55,.06),0 10px 28px rgba(15,60,55,.08);
+    --shadow-hover:0 6px 14px rgba(15,60,55,.10),0 18px 40px rgba(15,60,55,.14)}
+  body{background:linear-gradient(180deg,#e6f2ef 0,#f4f8f7 340px,#eef4f2 100%)}
+  header{background:linear-gradient(120deg,#0f766e 0%,#0d9488 45%,#2563eb 100%);
+    box-shadow:0 10px 30px rgba(13,80,75,.35)}
+  nav.tabs{flex-wrap:wrap;gap:8px}
+  nav.tabs button{transition:all .22s ease;backdrop-filter:blur(4px)}
+  nav.tabs button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+  nav.tabs button[aria-selected="true"]{background:#fff;color:#0f766e;
+    box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  .tab-panel{animation:panelIn .32s ease both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}}
+  .card{box-shadow:var(--shadow);transition:box-shadow .25s ease,transform .25s ease}
+  .card:hover{box-shadow:var(--shadow-hover)}
+  .card h2{background:linear-gradient(90deg,#0f766e,#2563eb);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{background:linear-gradient(120deg,#0d9488,#0f766e);
+    transition:all .2s ease;box-shadow:0 4px 14px rgba(13,148,136,.30)}
+  .btn:hover{background:linear-gradient(120deg,#0f766e,#115e59);
+    transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,148,136,.38)}
+  .btn:active{transform:translateY(0)}
+  .btn.secondary{background:#e8f1ee;box-shadow:none}
+  .btn.secondary:hover{background:#d9e9e3}
+  .btn.danger{background:#fef2f2;box-shadow:none}
+  input[type="email"],input[type="password"],input[type="text"],input[type="number"],
+  input[type="search"],input[type="file"],select,textarea{
+    transition:border-color .18s ease,box-shadow .18s ease;background:#fbfdfc}
+  input:hover,select:hover,textarea:hover{border-color:#7fb5ab}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);
+    box-shadow:0 0 0 4px rgba(13,148,136,.16);outline:none}
+  .segmented button{transition:all .2s ease}
+  .segmented button:hover{border-color:var(--teal);color:var(--teal-dark);
+    transform:translateY(-1px)}
+  .segmented button[aria-pressed="true"]{
+    background:linear-gradient(120deg,#0d9488,#2563eb);border-color:transparent;
+    box-shadow:0 6px 16px rgba(37,99,235,.30)}
+  .pair-row{transition:transform .18s ease,box-shadow .18s ease}
+  .pair-row:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .tick-row,.match-card,.suggestion{transition:background .18s ease}
+  .tick-row:hover,.suggestion:hover{background:#f0f7f5}
+  .summary-card{background:linear-gradient(150deg,#ffffff,#ecf6f3);
+    transition:transform .2s ease,box-shadow .2s ease}
+  .summary-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .gate-card{text-align:center;padding:34px 20px}
+  .see-course{border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    margin-bottom:10px;background:#fbfdfc;transition:all .18s ease}
+  .see-course:hover{border-color:#7fb5ab;box-shadow:var(--shadow)}
+  .badge.exchanged{background:#dcfce7;color:#166534;border:1px solid #86efac}
+  .badge.waived{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+  .badge.pending{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+  .report-semester{margin-top:18px}
+  .report-semester h3{margin-bottom:.2rem}
+  @media print{
+    body.exporting-report header,body.exporting-report footer,
+    body.exporting-report .toast,body.exporting-report #panelPairs,
+    body.exporting-report #panelPolicy,body.exporting-report #panelSyllabus,
+    body.exporting-report #panelAdmin,
+    body.exporting-report #panelStudent > .card{display:none !important}
+    body.exporting-report #panelStudent > #reportCard{display:block !important;
+      border:0;box-shadow:none;padding:0}
+    body.exporting-report .badge{border:1px solid #999;color:#000;background:#fff}
+    .report-semester{break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
 </style>
 </head>
 <body>
@@ -190,9 +261,15 @@
     </div>
     <nav class="tabs" role="tablist" aria-label="Main sections">
       <button type="button" role="tab" id="tabStudent" aria-selected="true"
-        aria-controls="panelStudent">Student</button>
+        aria-controls="panelStudent">🎓 Student</button>
+      <button type="button" role="tab" id="tabPairs" aria-selected="false"
+        aria-controls="panelPairs">⇄ Course Pair</button>
+      <button type="button" role="tab" id="tabPolicy" aria-selected="false"
+        aria-controls="panelPolicy">§ Policy</button>
+      <button type="button" role="tab" id="tabSyllabus" aria-selected="false"
+        aria-controls="panelSyllabus">▤ Syllabus</button>
       <button type="button" role="tab" id="tabAdmin" aria-selected="false"
-        aria-controls="panelAdmin">Admin</button>
+        aria-controls="panelAdmin">⚙ Admin</button>
     </nav>
   </div>
 </header>
@@ -201,7 +278,7 @@
   <div class="message" id="pageMessage" role="alert" aria-live="polite"></div>
 
   <!-- ============================ STUDENT ============================ -->
-  <section id="panelStudent" role="tabpanel" aria-labelledby="tabStudent">
+  <section id="panelStudent" role="tabpanel" aria-labelledby="tabStudent" class="tab-panel">
     <div class="card no-print">
       <h2>1. Choose universities</h2>
       <p class="muted">Only combinations an administrator has approved and
@@ -243,11 +320,13 @@
       </div>
 
       <div id="uploadPanel" class="hidden">
-        <p class="muted">Upload a CSV or XLSX list of completed courses, or a
-          text-based PDF transcript. The file is read in your browser only —
-          it is never uploaded or stored. Scanned/image transcripts must be
-          entered by hand.</p>
-        <div class="field"><label for="studentFile">Course file (CSV, XLSX or PDF)</label>
+        <p class="muted">Upload your <strong>PDF grade sheet / transcript</strong> —
+          course codes, titles, credits and grades are extracted automatically
+          from most formats — or a CSV/XLSX list. The file is read in your
+          browser only, never uploaded or stored. Always check the extracted
+          rows in Step 3. Scanned/image grade sheets cannot be read; use
+          “Tick from curriculum”, paste, or type rows manually instead.</p>
+        <div class="field"><label for="studentFile">Grade sheet / transcript (PDF, CSV or XLSX)</label>
           <input type="file" id="studentFile" accept=".csv,.xlsx,.xls,.pdf,text/csv,application/pdf"></div>
         <div class="row">
           <button class="btn secondary" type="button" id="studentTemplateBtn">Download CSV template</button>
@@ -294,13 +373,181 @@
       <div id="resultTables"></div>
       <p class="muted" id="resultNote"></p>
       <div class="row no-print">
-        <button class="btn" type="button" id="printBtn">Print / save as PDF</button>
+        <button class="btn" type="button" id="exportPdfBtn">Export PDF report (semester-wise)</button>
+        <button class="btn secondary" type="button" id="printBtn">Print result</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="reportCard">
+      <h2>Credit Transfer Report — Semester-wise Course Status</h2>
+      <p class="muted" id="reportCombo"></p>
+      <p id="reportSummary"></p>
+      <div id="reportTables"></div>
+      <p class="muted small" id="reportNote"></p>
+      <div class="row no-print">
+        <button class="btn" type="button" id="exportPdfBtn2">Export this report as PDF</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================== COURSE PAIR ========================== -->
+  <section id="panelPairs" role="tabpanel" aria-labelledby="tabPairs" class="hidden tab-panel">
+    <div class="card gate-card">
+      <h2>Course Pair</h2>
+      <p class="muted">This section is for the administrator. Log in first — your session then works across all tabs.</p>
+      <button class="btn" type="button" data-goto-admin>Go to Admin login</button>
+    </div>
+    <div class="requires-login hidden">
+<div class="card">
+        <h2>Course Pair — side-by-side comparison</h2>
+        <p class="muted">Compare and edit the pairs for the selected
+          universities at any time. Left: source courses. Right: target
+          courses. Click a course title for its code, credit and details,
+          then <strong>View More</strong> for side-by-side contents with
+          similar text marked. Use <strong>Edit</strong> on the far right to
+          change either side of a pair.</p>
+        <div class="form-grid">
+          <div class="field"><label for="pairSource">Left — source curriculum (from)</label>
+            <select id="pairSource"></select></div>
+          <div class="field"><label for="pairTarget">Right — target curriculum (to)</label>
+            <select id="pairTarget"></select></div>
+          <div class="field"><label for="pairSearch">Search code or title</label>
+            <input type="search" id="pairSearch"></div>
+          <div class="field"><label for="pairFilter">Show</label>
+            <select id="pairFilter">
+              <option value="all">All rows</option>
+              <option value="paired">Paired only (green)</option>
+              <option value="unpaired">Unpaired only (red)</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="loadPairsBtn">Load course pairs</button>
+          <span class="small"><span class="swatch green"></span>Matched pair</span>
+          <span class="small"><span class="swatch red"></span>No pair yet / no equivalent</span>
+        </div>
+        <p class="muted" id="pairSummary">Choose the two curricula, then load course pairs.</p>
+        <div id="pairList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== POLICY ============================ -->
+  <section id="panelPolicy" role="tabpanel" aria-labelledby="tabPolicy" class="hidden tab-panel">
+    <div class="card gate-card">
+      <h2>Policy</h2>
+      <p class="muted">This section is for the administrator. Log in first — your session then works across all tabs.</p>
+      <button class="btn" type="button" data-goto-admin>Go to Admin login</button>
+    </div>
+    <div class="requires-login hidden">
+<div class="card">
+        <h2>Policy — exchange &amp; waiver rules</h2>
+        <p class="muted">Set the credit-exchange policy for a university program, and add diploma waiver rules if that university offers them.</p>
+        <div class="form-grid">
+          <div class="field"><label for="policyTarget">Target curriculum</label>
+            <select id="policyTarget"></select></div>
+          <div class="field"><label for="minGrade">Minimum grade point</label>
+            <input type="number" id="minGrade" step="0.05" min="0" max="5" value="2.5"></div>
+          <div class="field"><label for="creditRule">Credit rule</label>
+            <select id="creditRule">
+              <option value="gte">Earned credit must be ≥ target credit</option>
+              <option value="any">No minimum earned credit</option>
+            </select></div>
+          <div class="field"><label for="maxTransfer">Max transfer credits (blank = no cap)</label>
+            <input type="number" id="maxTransfer" step="0.25" min="0"></div>
+          <div class="field"><label for="maxElective">Max elective credits (blank = no cap)</label>
+            <input type="number" id="maxElective" step="0.25" min="0"></div>
+        </div>
+        <button class="btn" type="button" id="savePolicyBtn">Save policy</button>
+
+        <h3>Diploma waiver rules</h3>
+        <div class="form-grid">
+          <div class="field"><label for="waiverTarget">Target curriculum</label>
+            <select id="waiverTarget"></select></div>
+          <div class="field"><label for="waiverDiscipline">Diploma discipline</label>
+            <input type="text" id="waiverDiscipline" placeholder="EEE"></div>
+          <div class="field"><label for="waiverSearch">Search target courses</label>
+            <input type="search" id="waiverSearch"></div>
+        </div>
+        <div class="scroll-list" id="waiverList">
+          <p class="muted">Choose a target curriculum to load its courses.</p>
+        </div>
+        <p class="muted small" id="waiverSummary"></p>
+        <button class="btn" type="button" id="saveWaiverBtn">Save waiver rules for this discipline</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SYLLABUS =========================== -->
+  <section id="panelSyllabus" role="tabpanel" aria-labelledby="tabSyllabus" class="hidden tab-panel">
+    <div class="card gate-card">
+      <h2>Syllabus</h2>
+      <p class="muted">This section is for the administrator. Log in first — your session then works across all tabs.</p>
+      <button class="btn" type="button" data-goto-admin>Go to Admin login</button>
+    </div>
+    <div class="requires-login hidden">
+      <div class="card">
+        <h2>See Syllabus</h2>
+        <p class="muted">Choose a university — type to search the dropdown — then pick its program/modality to see every course. Click a course to see its contents.</p>
+        <div class="form-grid">
+          <div class="field"><label for="seeUniSearch">Search university</label>
+            <input type="search" id="seeUniSearch" placeholder="Type university name or short name…"></div>
+          <div class="field"><label for="seeUni">University</label>
+            <select id="seeUni"></select></div>
+          <div class="field"><label for="seeCurr">Program / modality</label>
+            <select id="seeCurr"></select></div>
+          <div class="field"><label for="seeCourseSearch">Search courses</label>
+            <input type="search" id="seeCourseSearch" placeholder="Code or title"></div>
+        </div>
+        <p class="muted" id="seeSummary">Log in and choose a university to see its syllabus.</p>
+        <div id="seeList"></div>
+      </div>
+
+<div class="card">
+        <h2>Add Syllabus</h2>
+        <div class="form-grid">
+          <div class="field"><label for="importCurr">Curriculum</label>
+            <select id="importCurr"></select></div>
+          <div class="field"><label for="importMode">Mode</label>
+            <select id="importMode">
+              <option value="replace">Replace all courses</option>
+              <option value="append">Append (skip existing codes)</option>
+            </select></div>
+          <div class="field"><label for="importFile">File (CSV, XLSX or PDF)</label>
+            <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.pdf,text/csv,application/pdf"></div>
+        </div>
+        <p class="muted small">Upload a <strong>PDF syllabus</strong> and course code, title, credit and contents are extracted into an editable preview below — check every row before importing, extraction from PDF is best-effort. CSV/XLSX columns: <code>course_code, course_title, credit, type, contents, category</code>. You can also paste comma-separated rows, or add one course manually at the bottom. Replacing courses clears existing
+          decisions for that curriculum and unpublishes affected sets.</p>
+        <div class="field"><label for="importPaste">…or paste CSV here</label>
+          <textarea id="importPaste"></textarea></div>
+        <div class="row">
+          <button class="btn secondary" type="button" id="importTemplateBtn">Download CSV template</button>
+          <button class="btn secondary" type="button" id="parseImportBtn">Preview pasted CSV</button>
+          <button class="btn" type="button" id="importBtn" disabled>Import previewed courses</button>
+        </div>
+        <div id="importPreview" style="margin-top:14px"></div>
+              <h3>Add one course manually</h3>
+        <div class="form-grid">
+          <div class="field"><label for="manualCode">Course code</label>
+            <input type="text" id="manualCode" placeholder="EEE 1101"></div>
+          <div class="field"><label for="manualTitle">Course title</label>
+            <input type="text" id="manualTitle" placeholder="Basic Electrical Engineering"></div>
+          <div class="field"><label for="manualCredit">Credit hours</label>
+            <input type="number" id="manualCredit" step="0.25" min="0" placeholder="3"></div>
+          <div class="field"><label for="manualType">Type</label>
+            <select id="manualType"><option>Theory</option><option>Lab</option></select></div>
+          <div class="field"><label for="manualCategory">Category</label>
+            <select id="manualCategory"><option>core</option><option>elective</option></select></div>
+        </div>
+        <div class="field"><label for="manualContents">Contents</label>
+          <textarea id="manualContents" placeholder="Topics covered in this course…"></textarea></div>
+        <button class="btn" type="button" id="addManualCourseBtn">Add course to selected curriculum</button>
       </div>
     </div>
   </section>
 
   <!-- ============================= ADMIN ============================= -->
-  <section id="panelAdmin" role="tabpanel" aria-labelledby="tabAdmin" class="hidden">
+  <section id="panelAdmin" role="tabpanel" aria-labelledby="tabAdmin" class="hidden tab-panel">
     <div class="card" id="loginCard">
       <h2>Admin login</h2>
       <p class="muted">For the administrator who manages universities,
@@ -379,32 +626,7 @@
         <div id="currList"></div>
       </div>
 
-      <div class="card">
-        <h2>Import courses</h2>
-        <div class="form-grid">
-          <div class="field"><label for="importCurr">Curriculum</label>
-            <select id="importCurr"></select></div>
-          <div class="field"><label for="importMode">Mode</label>
-            <select id="importMode">
-              <option value="replace">Replace all courses</option>
-              <option value="append">Append (skip existing codes)</option>
-            </select></div>
-          <div class="field"><label for="importFile">File (CSV, XLSX or PDF)</label>
-            <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.pdf,text/csv,application/pdf"></div>
-        </div>
-        <p class="muted small">Columns: <code>course_code, course_title, credit, type, contents, category</code>.
-          PDF import extracts text into an editable preview — check it carefully,
-          PDF extraction is often imperfect. Replacing courses clears existing
-          decisions for that curriculum and unpublishes affected sets.</p>
-        <div class="field"><label for="importPaste">…or paste CSV here</label>
-          <textarea id="importPaste"></textarea></div>
-        <div class="row">
-          <button class="btn secondary" type="button" id="importTemplateBtn">Download CSV template</button>
-          <button class="btn secondary" type="button" id="parseImportBtn">Preview pasted CSV</button>
-          <button class="btn" type="button" id="importBtn" disabled>Import previewed courses</button>
-        </div>
-        <div id="importPreview" style="margin-top:14px"></div>
-      </div>
+      
 
       <div class="card">
         <h2>Course matching</h2>
@@ -442,71 +664,9 @@
         <div id="matchList" style="margin-top:14px"></div>
       </div>
 
-      <div class="card">
-        <h2>Course-Pair</h2>
-        <p class="muted">Compare and edit the pairs for the selected
-          universities at any time. Left: source courses. Right: target
-          courses. Click a course title for its code, credit and details,
-          then <strong>View More</strong> for side-by-side contents with
-          similar text marked. Use <strong>Edit</strong> on the far right to
-          change either side of a pair.</p>
-        <div class="form-grid">
-          <div class="field"><label for="pairSource">Left — source curriculum (from)</label>
-            <select id="pairSource"></select></div>
-          <div class="field"><label for="pairTarget">Right — target curriculum (to)</label>
-            <select id="pairTarget"></select></div>
-          <div class="field"><label for="pairSearch">Search code or title</label>
-            <input type="search" id="pairSearch"></div>
-          <div class="field"><label for="pairFilter">Show</label>
-            <select id="pairFilter">
-              <option value="all">All rows</option>
-              <option value="paired">Paired only (green)</option>
-              <option value="unpaired">Unpaired only (red)</option>
-            </select></div>
-        </div>
-        <div class="row">
-          <button class="btn" type="button" id="loadPairsBtn">Load course pairs</button>
-          <span class="small"><span class="swatch green"></span>Matched pair</span>
-          <span class="small"><span class="swatch red"></span>No pair yet / no equivalent</span>
-        </div>
-        <p class="muted" id="pairSummary">Choose the two curricula, then load course pairs.</p>
-        <div id="pairList"></div>
-      </div>
+      
 
-      <div class="card">
-        <h2>Policy and diploma waivers</h2>
-        <div class="form-grid">
-          <div class="field"><label for="policyTarget">Target curriculum</label>
-            <select id="policyTarget"></select></div>
-          <div class="field"><label for="minGrade">Minimum grade point</label>
-            <input type="number" id="minGrade" step="0.05" min="0" max="5" value="2.5"></div>
-          <div class="field"><label for="creditRule">Credit rule</label>
-            <select id="creditRule">
-              <option value="gte">Earned credit must be ≥ target credit</option>
-              <option value="any">No minimum earned credit</option>
-            </select></div>
-          <div class="field"><label for="maxTransfer">Max transfer credits (blank = no cap)</label>
-            <input type="number" id="maxTransfer" step="0.25" min="0"></div>
-          <div class="field"><label for="maxElective">Max elective credits (blank = no cap)</label>
-            <input type="number" id="maxElective" step="0.25" min="0"></div>
-        </div>
-        <button class="btn" type="button" id="savePolicyBtn">Save policy</button>
-
-        <h3>Diploma waiver rules</h3>
-        <div class="form-grid">
-          <div class="field"><label for="waiverTarget">Target curriculum</label>
-            <select id="waiverTarget"></select></div>
-          <div class="field"><label for="waiverDiscipline">Diploma discipline</label>
-            <input type="text" id="waiverDiscipline" placeholder="EEE"></div>
-          <div class="field"><label for="waiverSearch">Search target courses</label>
-            <input type="search" id="waiverSearch"></div>
-        </div>
-        <div class="scroll-list" id="waiverList">
-          <p class="muted">Choose a target curriculum to load its courses.</p>
-        </div>
-        <p class="muted small" id="waiverSummary"></p>
-        <button class="btn" type="button" id="saveWaiverBtn">Save waiver rules for this discipline</button>
-      </div>
+      
 
       <div class="card">
         <h2>Publish</h2>
@@ -531,7 +691,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.1.0</span>
+    <span>v1.3.0</span>
     <span> · Results are provisional until the receiving university verifies your documents.</span>
   </div>
 </footer>
@@ -546,7 +706,7 @@
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyba7u058MyHNman08T93LVtJP7tkKWGbaLT_DDq3xvxJzM9F6WbQwZbTxZsbIMUBh3WQ/exec'
 };
-const EXPECTED_BACKEND_VERSION = '1.1.0';
+const EXPECTED_BACKEND_VERSION = '1.3.0';
 const TOKEN_KEY = 'creditTransferAdminToken';
 const DEFAULT_GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F'];
 
@@ -566,20 +726,27 @@ const state = {
   waiverCourses: [],
   waiverChecked: {},      // courseId -> true, survives search filtering
   waiverLoadedTargetId: '',
-  waiverDirty: false      // unsaved ticks must never be wiped by a reload
+  waiverDirty: false,     // unsaved ticks must never be wiped by a reload
+  seeCourses: [],
+  loggedIn: false
 };
 
 const $ = function (id) { return document.getElementById(id); };
 const els = {};
-['statusDot', 'statusText', 'pageMessage', 'toast', 'tabStudent', 'tabAdmin',
- 'panelStudent', 'panelAdmin', 'selFromUni', 'selToUni', 'selFromProgram',
+['statusDot', 'statusText', 'pageMessage', 'toast', 'tabStudent', 'tabPairs',
+ 'tabPolicy', 'tabSyllabus', 'tabAdmin', 'panelStudent', 'panelPairs',
+ 'panelPolicy', 'panelSyllabus', 'panelAdmin', 'seeUniSearch', 'seeUni',
+ 'seeCurr', 'seeCourseSearch', 'seeSummary', 'seeList', 'manualCode',
+ 'manualTitle', 'manualCredit', 'manualType', 'manualCategory',
+ 'manualContents', 'addManualCourseBtn', 'selFromUni', 'selToUni', 'selFromProgram',
  'selToProgram', 'selFromModality', 'selToModality', 'comboInfo',
  'methodTick', 'methodUpload', 'methodPaste', 'tickPanel', 'uploadPanel',
  'pastePanel', 'courseSearch', 'tickList', 'addTickedBtn', 'studentFile',
  'studentTemplateBtn', 'pasteArea', 'pasteBtn', 'reviewWrap', 'addRowBtn',
  'clearRowsBtn', 'diplomaCheck', 'diplomaDiscipline', 'reviewConfirm',
  'evaluateBtn', 'resultCard', 'resultCombo', 'resultSummary', 'resultTables',
- 'resultNote', 'printBtn', 'loginCard', 'adminArea', 'loginForm', 'loginEmail',
+ 'resultNote', 'printBtn', 'exportPdfBtn', 'exportPdfBtn2', 'reportCard',
+ 'reportCombo', 'reportSummary', 'reportTables', 'reportNote', 'loginCard', 'adminArea', 'loginForm', 'loginEmail',
  'loginPassword', 'loginButton', 'adminEmail', 'adminCounts', 'refreshAdminBtn',
  'logoutButton', 'uniName', 'uniShort', 'uniActive', 'saveUniBtn',
  'cancelUniBtn', 'uniList', 'gradeUni', 'gradeArea', 'saveGradesBtn',
@@ -771,12 +938,26 @@ async function checkBackend() {
   }
 }
 
+const TABS = [
+  ['student', 'tabStudent', 'panelStudent'],
+  ['pairs', 'tabPairs', 'panelPairs'],
+  ['policy', 'tabPolicy', 'panelPolicy'],
+  ['syllabus', 'tabSyllabus', 'panelSyllabus'],
+  ['admin', 'tabAdmin', 'panelAdmin']
+];
 function selectTab(which) {
-  const student = which === 'student';
-  els.tabStudent.setAttribute('aria-selected', String(student));
-  els.tabAdmin.setAttribute('aria-selected', String(!student));
-  els.panelStudent.classList.toggle('hidden', !student);
-  els.panelAdmin.classList.toggle('hidden', student);
+  TABS.forEach(function (tab) {
+    const active = tab[0] === which;
+    els[tab[1]].setAttribute('aria-selected', String(active));
+    els[tab[2]].classList.toggle('hidden', !active);
+    if (active) {
+      // Restart the panel entrance animation.
+      els[tab[2]].style.animation = 'none';
+      void els[tab[2]].offsetWidth;
+      els[tab[2]].style.animation = '';
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 els.tabStudent.addEventListener('click', function () {
   selectTab('student');
@@ -784,7 +965,13 @@ els.tabStudent.addEventListener('click', function () {
   // made in this same session (policy, waivers, publish) show immediately.
   loadCombinations(true);
 });
+els.tabPairs.addEventListener('click', function () { selectTab('pairs'); });
+els.tabPolicy.addEventListener('click', function () { selectTab('policy'); });
+els.tabSyllabus.addEventListener('click', function () { selectTab('syllabus'); });
 els.tabAdmin.addEventListener('click', function () { selectTab('admin'); });
+document.querySelectorAll('[data-goto-admin]').forEach(function (button) {
+  button.addEventListener('click', function () { selectTab('admin'); });
+});
 
 /* --------------------------- file parsing ------------------------------- */
 /* Student transcript files are read in the browser only, never uploaded. */
@@ -1132,22 +1319,81 @@ function studentRowsFromObjects(objects) {
   return { rows: rows, problems: problems };
 }
 
-/** Pre-fills review rows from transcript text lines by finding course codes. */
+/**
+ * Extracts completed courses from grade-sheet / transcript text lines in
+ * many formats: "EEE 1101 Basic Electrical Engg. 3.00 A", code+title+grade
+ * columns in any order, titles without codes, and known curriculum codes
+ * anywhere on a line. Rows are pre-filled for review, never auto-evaluated.
+ */
 function studentRowsFromPdfLines(lines) {
+  const gradeRe = /(?:^|[^A-Z])(A\+|A-|A|B\+|B-|B|C\+|C|D|F)(?=$|[^A-Z0-9+\-])/g;
+  const codeRe = /\b([A-Z]{2,5})\s?(\d{4})?\s?(\d{3,4}[A-Z]?)\b/;
+  const byKey = {};
   const rows = [];
-  const gradePattern = /\b(A\+|A-|A|B\+|B-|B|C\+|C|D|F)\b/g;
+  function pushRow(row) {
+    const key = row.courseId || normalizeCode(row.code) ||
+      String(row.title || '').toLowerCase();
+    if (!key) return;
+    if (byKey[key]) {
+      if (!byKey[key].grade && row.grade) byKey[key].grade = row.grade;
+      return;
+    }
+    byKey[key] = row;
+    rows.push(row);
+  }
   lines.forEach(function (line) {
+    const upper = String(line || '').toUpperCase();
+    const grades = Array.from(upper.matchAll(gradeRe)).map(function (m) { return m[1]; });
+    const grade = grades ? grades[grades.length - 1] : '';
     const normalizedLine = normalizeCode(line);
+
+    // 1) A known curriculum course code anywhere on the line.
+    let matchedKnown = false;
     state.sourceCourses.forEach(function (course) {
-      if (rows.some(function (r) { return r.courseId === course.id; })) return;
       if (normalizedLine.indexOf(normalizeCode(course.code)) === -1) return;
-      const grades = line.toUpperCase().match(gradePattern);
-      rows.push({ courseId: course.id, code: course.code, title: course.title,
-        credit: course.credit, grade: grades ? grades[grades.length - 1] : '' });
+      matchedKnown = true;
+      pushRow({ courseId: course.id, code: course.code, title: course.title,
+        credit: course.credit, grade: grade });
     });
+    if (matchedKnown) return;
+
+    // 2) A known curriculum title on the line, with a grade.
+    if (grade) {
+      const byTitle = state.sourceCourses.find(function (course) {
+        return course.title.length > 8 &&
+          upper.indexOf(course.title.toUpperCase()) !== -1;
+      });
+      if (byTitle) {
+        pushRow({ courseId: byTitle.id, code: byTitle.code,
+          title: byTitle.title, credit: byTitle.credit, grade: grade });
+        return;
+      }
+    }
+
+    // 3) Generic grade-sheet row: code + title text + credit + grade.
+    const codeMatch = upper.match(codeRe);
+    if (!codeMatch || !grade) return;
+    const code = (codeMatch[1] + ' ' +
+      (codeMatch[2] ? codeMatch[2] + ' ' : '') + codeMatch[3]).trim();
+    const numbers = (line.match(/\d+(?:\.\d+)?/g) || [])
+      .map(Number).filter(function (n) { return n > 0 && n <= 10; });
+    const credit = numbers.length ? numbers[numbers.length - 1] : '';
+    let title = line.replace(codeMatch[0], ' ')
+      .replace(/(?:^|[^A-Z])(A\+|A-|A|B\+|B-|B|C\+|C|D|F)(?=$|[^A-Z0-9+\-])/g, ' ')
+      .replace(/\d+(?:\.\d+)?/g, ' ')
+      .replace(/[^A-Za-z&()\/ -]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (title.length < 3) title = '';
+    const course = matchSourceCourse(code, title);
+    pushRow({ courseId: course ? course.id : '',
+      code: course ? course.code : code,
+      title: course ? course.title : title,
+      credit: credit !== '' ? credit : (course ? course.credit : ''),
+      grade: grade });
   });
   return rows;
 }
+
 
 els.studentFile.addEventListener('change', async function () {
   const file = els.studentFile.files[0];
@@ -1374,22 +1620,120 @@ function renderResult(data) {
     : h('p', 'muted', 'None.'));
 
   els.resultNote.textContent = data.note;
+  renderReport(data);
   els.resultCard.classList.remove('hidden');
   els.resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 els.printBtn.addEventListener('click', function () { window.print(); });
+/**
+ * Semester-wise report of every target-university course with its status:
+ * Exchanged (accepted transfer), Waived (diploma waiver) or Pending
+ * (still to complete). Exported to PDF through the print dialog, which
+ * prints only this report.
+ */
+function renderReport(data) {
+  const rows = data.targetReport || [];
+  if (!rows.length) {
+    els.reportCard.classList.add('hidden');
+    return;
+  }
+  const c = data.combination;
+  els.reportCombo.textContent = c.fromUniversity + ' (' + c.fromProgram + ', ' +
+    c.fromModality + ') → ' + c.toUniversity + ' (' + c.toProgram + ', ' +
+    c.toModality + ') · generated ' + new Date().toLocaleDateString();
+  const totals = { Exchanged: 0, Waived: 0, Pending: 0 };
+  const counts = { Exchanged: 0, Waived: 0, Pending: 0 };
+  rows.forEach(function (r) {
+    totals[r.status] += r.credit;
+    counts[r.status]++;
+  });
+  els.reportSummary.textContent =
+    'Exchanged: ' + counts.Exchanged + ' course(s), ' +
+    fmtCredits(totals.Exchanged) + ' credits · Waived: ' + counts.Waived +
+    ' course(s), ' + fmtCredits(totals.Waived) + ' credits · Pending: ' +
+    counts.Pending + ' course(s), ' + fmtCredits(totals.Pending) +
+    ' credits listed (electives are a pool — only the required elective ' +
+    'credits must be completed, not every pending elective).';
+
+  els.reportTables.textContent = '';
+  const semesters = [];
+  rows.forEach(function (r) {
+    let group = semesters.find(function (g) { return g.key === r.semesterKey; });
+    if (!group) {
+      group = { key: r.semesterKey, label: r.semesterLabel, rows: [] };
+      semesters.push(group);
+    }
+    group.rows.push(r);
+  });
+  semesters.forEach(function (group) {
+    const section = h('div', 'report-semester');
+    section.appendChild(h('h3', '', group.label));
+    const subtotal = { Exchanged: 0, Waived: 0, Pending: 0 };
+    group.rows.forEach(function (r) { subtotal[r.status] += r.credit; });
+    section.appendChild(h('p', 'muted small',
+      group.rows.length + ' course(s) · Exchanged ' +
+      fmtCredits(subtotal.Exchanged) + ' cr · Waived ' +
+      fmtCredits(subtotal.Waived) + ' cr · Pending ' +
+      fmtCredits(subtotal.Pending) + ' cr'));
+    section.appendChild(buildTable(
+      ['Course Code', 'Course Title', 'Credit', 'Status'],
+      group.rows.map(function (r) {
+        return [r.code,
+          r.title + (r.category === 'elective' ? ' (elective)' : ''),
+          fmtCredits(r.credit),
+          badge(r.status, r.status.toLowerCase())];
+      })));
+    els.reportTables.appendChild(section);
+  });
+  els.reportNote.textContent = data.note +
+    ' Semester is derived from the course code (for example 1101 = Year 1 Semester 1).';
+  els.reportCard.classList.remove('hidden');
+}
+
+function exportReportPdf() {
+  if (els.reportCard.classList.contains('hidden')) {
+    showMessage('Evaluate your credits first, then export the report.', 'error');
+    return;
+  }
+  document.body.classList.add('exporting-report');
+  const cleanup = function () {
+    document.body.classList.remove('exporting-report');
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(cleanup, 60000);
+  showMessage('In the print dialog, choose “Save as PDF” as the destination.', 'info');
+  window.print();
+}
+els.exportPdfBtn.addEventListener('click', exportReportPdf);
+els.exportPdfBtn2.addEventListener('click', exportReportPdf);
+
 
 /* ------------------------------ admin: auth ----------------------------- */
 
 function showAdmin(email) {
+  state.loggedIn = true;
   els.adminEmail.textContent = email;
   els.loginCard.classList.add('hidden');
   els.adminArea.classList.remove('hidden');
+  document.querySelectorAll('.requires-login').forEach(function (node) {
+    node.classList.remove('hidden');
+  });
+  document.querySelectorAll('.gate-card').forEach(function (node) {
+    node.classList.add('hidden');
+  });
 }
 function showLogin() {
+  state.loggedIn = false;
   els.adminArea.classList.add('hidden');
   els.loginCard.classList.remove('hidden');
   els.loginPassword.value = '';
+  document.querySelectorAll('.requires-login').forEach(function (node) {
+    node.classList.add('hidden');
+  });
+  document.querySelectorAll('.gate-card').forEach(function (node) {
+    node.classList.remove('hidden');
+  });
 }
 function handleAdminError(err) {
   if (err.code === 'UNAUTHORIZED') {
@@ -1487,6 +1831,7 @@ function renderAdmin() {
    'pubSource', 'pubTarget'].forEach(function (id) { fillSelect(els[id], currOptions); });
   if (!els.pairSource.value && els.matchSource.value) els.pairSource.value = els.matchSource.value;
   if (!els.pairTarget.value && els.matchTarget.value) els.pairTarget.value = els.matchTarget.value;
+  renderSeeUniOptions();
   renderUniversities();
   renderCurricula();
   renderGradeArea();
@@ -1651,23 +1996,125 @@ function courseRowsFromObjects(objects) {
   }).filter(function (r) { return r.code || r.title; });
 }
 
-/** PDF curriculum import: one preview row per line that looks like a course. */
+/**
+ * Extracts courses from syllabus PDF text lines in common formats:
+ * "EEE 1101 Basic Electrical Engineering 3.0" tables, and outline blocks
+ * with "Course Code: …", "Course Title: …", "Credit Hours: 3" followed by
+ * contents lines. Result is an editable preview, never imported blindly.
+ */
 function courseRowsFromPdfLines(lines) {
   const rows = [];
-  lines.forEach(function (line) {
-    const match = line.match(/^([A-Z]{2,}(?:\s?\d{3,4})?\s?\d{3,4}[A-Z]?)\s+(.+?)\s+(\d+(?:\.\d+)?)\s*$/i);
-    if (match) {
-      rows.push({ code: match[1].trim(), title: match[2].trim(),
-        credit: Number(match[3]), type: /lab|sessional/i.test(match[2]) ? 'Lab' : 'Theory',
-        contents: '', category: 'core' });
-    } else if (rows.length && line.length > 40) {
-      // Long following lines are treated as contents of the previous course.
-      const last = rows[rows.length - 1];
-      last.contents = (last.contents ? last.contents + ' ' : '') + line;
+  const byCode = {};
+  const codeRe = /\b([A-Z]{2,5})\s?(\d{4})?\s?(\d{3,4}[A-Z]?)\b/;
+  let pending = null; // outline block being assembled
+  function cleanTitle(text) {
+    return String(text || '').replace(/^[\s:.\-]+/, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function addRow(row) {
+    if (!row.code || !row.title) return;
+    const key = normalizeCode(row.code);
+    if (byCode[key]) {
+      const old = byCode[key];
+      if ((row.contents || '').length > (old.contents || '').length) {
+        old.contents = row.contents;
+      }
+      if (old.credit === '' && row.credit !== '') old.credit = row.credit;
+      return;
+    }
+    byCode[key] = row;
+    rows.push(row);
+  }
+  function flushPending() {
+    if (pending) addRow(pending);
+    pending = null;
+  }
+  lines.forEach(function (rawLine) {
+    const line = String(rawLine || '').trim();
+    if (!line) return;
+    const upper = line.toUpperCase();
+
+    const codeLabel = line.match(/course\s*code\s*[:\-]?\s*(.+)$/i);
+    const titleLabel = line.match(/course\s*(?:title|name)\s*[:\-]?\s*(.+)$/i);
+    const creditLabel = line.match(
+      /(?:credit\s*hours?|credits?|ch)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+    if (codeLabel) {
+      flushPending();
+      const m = codeLabel[1].toUpperCase().match(codeRe);
+      pending = { code: m ? (m[1] + ' ' + (m[2] ? m[2] + ' ' : '') + m[3]).trim()
+          : cleanTitle(codeLabel[1]),
+        title: '', credit: '', type: 'Theory', contents: '', category: 'core' };
+      return;
+    }
+    if (titleLabel && pending) {
+      pending.title = cleanTitle(titleLabel[1]);
+      pending.type = /lab|sessional|practical/i.test(pending.title) ? 'Lab' : 'Theory';
+      return;
+    }
+    if (creditLabel && pending && pending.credit === '') {
+      pending.credit = Number(creditLabel[1]);
+      // A credit line may also carry the title before it.
+      return;
+    }
+    if (/^(course\s*)?(contents?|syllabus|topics?)\s*[:\-]?$/i.test(line)) return;
+    if (/^(references?|text\s*books?|recommended\s*books?)\b/i.test(line)) {
+      flushPending();
+      return;
+    }
+
+    // Table row: CODE Title ... credit at the end (or Credit: n inside).
+    const codeMatch = upper.match(codeRe);
+    const startsWithCode = codeMatch && upper.indexOf(codeMatch[0]) <= 2;
+    if (startsWithCode) {
+      const code = (codeMatch[1] + ' ' +
+        (codeMatch[2] ? codeMatch[2] + ' ' : '') + codeMatch[3]).trim();
+      let rest = line.slice(line.toUpperCase().indexOf(codeMatch[0]) +
+        codeMatch[0].length).trim();
+      let credit = '';
+      const creditInside = rest.match(
+        /(?:credit\s*hours?|credits?)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      if (creditInside) {
+        credit = Number(creditInside[1]);
+        rest = rest.replace(creditInside[0], ' ').trim();
+      } else {
+        const tail = rest.match(/(\d+(?:\.\d+)?)\s*$/);
+        if (tail && Number(tail[1]) <= 10) {
+          credit = Number(tail[1]);
+          rest = rest.slice(0, tail.index).trim();
+        }
+      }
+      const title = cleanTitle(rest.replace(/[\d.]+$/, ''));
+      if (title.length >= 3) {
+        flushPending();
+        pending = { code: code, title: title, credit: credit,
+          type: /lab|sessional|practical/i.test(title) ? 'Lab' : 'Theory',
+          contents: '', category: 'core' };
+        return;
+      }
+      // Code-only line: title is probably the next line.
+      flushPending();
+      pending = { code: code, title: '', credit: credit, type: 'Theory',
+        contents: '', category: 'core' };
+      return;
+    }
+
+    if (pending && !pending.title && line.length >= 3 && line.length <= 120 &&
+        !/^\d+$/.test(line)) {
+      pending.title = cleanTitle(line);
+      pending.type = /lab|sessional|practical/i.test(line) ? 'Lab' : 'Theory';
+      return;
+    }
+    if (pending && pending.title && line.length > 25) {
+      pending.contents = (pending.contents ? pending.contents + ' ' : '') + line;
+      if (pending.contents.length > 8000) {
+        pending.contents = pending.contents.slice(0, 8000);
+      }
     }
   });
+  flushPending();
   return rows;
 }
+
 
 function renderImportPreview() {
   els.importPreview.textContent = '';
@@ -1780,6 +2227,139 @@ els.importBtn.addEventListener('click', async function () {
     handleAdminError(err);
   } finally {
     els.importBtn.disabled = !state.importRows.length;
+  }
+});
+
+/* --------------------- syllabus tab: see + manual add ------------------- */
+
+function renderSeeUniOptions() {
+  if (!state.admin) return;
+  const query = els.seeUniSearch.value.trim().toLowerCase();
+  const previous = els.seeUni.value;
+  const options = state.admin.universities
+    .filter(function (u) {
+      return !query || (u.name + ' ' + (u.shortName || ''))
+        .toLowerCase().indexOf(query) !== -1;
+    })
+    .map(function (u) {
+      return { value: u.id, label: u.name + (u.shortName ? ' (' + u.shortName + ')' : '') };
+    });
+  fillSelect(els.seeUni, options,
+    options.length ? 'Choose university…' : 'No university matches your search');
+  if (previous && options.some(function (o) { return o.value === previous; })) {
+    els.seeUni.value = previous;
+  }
+  renderSeeCurrOptions();
+}
+function renderSeeCurrOptions() {
+  if (!state.admin) return;
+  const previous = els.seeCurr.value;
+  const options = state.admin.curricula
+    .filter(function (c) { return c.universityId === els.seeUni.value; })
+    .map(function (c) {
+      return { value: c.id, label: c.program + ' · ' + c.modality +
+        (c.version ? ' · ' + c.version : '') + ' (' + c.courseCount + ' courses)' };
+    });
+  fillSelect(els.seeCurr, options,
+    options.length ? 'Choose program / modality…' : 'No curriculum for this university yet');
+  if (previous && options.some(function (o) { return o.value === previous; })) {
+    els.seeCurr.value = previous;
+  }
+}
+els.seeUniSearch.addEventListener('input', renderSeeUniOptions);
+els.seeUni.addEventListener('change', function () {
+  renderSeeCurrOptions();
+  state.seeCourses = [];
+  renderSeeList();
+});
+els.seeCurr.addEventListener('change', loadSeeSyllabus);
+els.seeCourseSearch.addEventListener('input', renderSeeList);
+
+async function loadSeeSyllabus() {
+  if (!els.seeCurr.value) { state.seeCourses = []; renderSeeList(); return; }
+  els.seeSummary.textContent = 'Loading syllabus…';
+  try {
+    const data = await api('listCourses', { curriculumId: els.seeCurr.value });
+    state.seeCourses = data.courses;
+    renderSeeList();
+  } catch (err) { handleAdminError(err); }
+}
+function renderSeeList() {
+  els.seeList.textContent = '';
+  if (!state.seeCourses.length) {
+    els.seeSummary.textContent = els.seeCurr.value
+      ? 'No courses in this curriculum yet. Add them below.'
+      : 'Choose a university and program/modality to see its syllabus.';
+    return;
+  }
+  const totalCredits = state.seeCourses.reduce(function (sum, c) {
+    return sum + c.credit;
+  }, 0);
+  els.seeSummary.textContent = state.seeCourses.length + ' course(s), ' +
+    fmtCredits(totalCredits) + ' credits in total. Click a course for contents.';
+  const query = els.seeCourseSearch.value.trim().toLowerCase();
+  let shown = 0;
+  state.seeCourses.forEach(function (course) {
+    if (query && (course.code + ' ' + course.title).toLowerCase()
+        .indexOf(query) === -1) return;
+    shown++;
+    const box = h('div', 'see-course');
+    const title = h('button', 'pair-title', course.code + ' — ' + course.title);
+    title.type = 'button';
+    const meta = h('div');
+    meta.appendChild(badge(fmtCredits(course.credit) + ' credit hours'));
+    meta.appendChild(badge(course.type));
+    meta.appendChild(badge(course.category));
+    const contents = h('div', 'contents hidden',
+      course.contents || '(no contents recorded)');
+    contents.style.marginTop = '8px';
+    contents.style.whiteSpace = 'pre-wrap';
+    title.addEventListener('click', function () {
+      contents.classList.toggle('hidden');
+    });
+    box.appendChild(title);
+    box.appendChild(meta);
+    box.appendChild(contents);
+    els.seeList.appendChild(box);
+  });
+  if (!shown) els.seeList.appendChild(h('p', 'muted', 'No courses match your search.'));
+}
+
+els.addManualCourseBtn.addEventListener('click', async function () {
+  if (!els.importCurr.value) {
+    showMessage('Choose the curriculum in Add Syllabus first.', 'error');
+    return;
+  }
+  const course = {
+    code: els.manualCode.value.trim(),
+    title: els.manualTitle.value.trim(),
+    credit: els.manualCredit.value === '' ? '' : Number(els.manualCredit.value),
+    type: els.manualType.value,
+    category: els.manualCategory.value,
+    contents: els.manualContents.value.trim()
+  };
+  if (!course.code || !course.title || course.credit === '' ||
+      !isFinite(course.credit)) {
+    showMessage('Enter course code, title and credit hours.', 'error');
+    return;
+  }
+  els.addManualCourseBtn.disabled = true;
+  try {
+    const data = await api('addCourse',
+      { curriculumId: els.importCurr.value, course: course });
+    showMessage('Added ' + data.course.code + ' — ' + data.course.title +
+      '. Curriculum now has ' + data.totalInCurriculum + ' course(s).', 'success');
+    els.manualCode.value = '';
+    els.manualTitle.value = '';
+    els.manualCredit.value = '';
+    els.manualContents.value = '';
+    await refreshAdmin();
+    if (els.seeCurr.value === els.importCurr.value) await loadSeeSyllabus();
+    await loadCombinations(true);
+  } catch (err) {
+    handleAdminError(err);
+  } finally {
+    els.addManualCourseBtn.disabled = false;
   }
 });
 
