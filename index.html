@@ -102,6 +102,36 @@
   .detail-box .contents{white-space:pre-wrap;font-size:.92rem}
   mark{background:#bbf7d0;padding:0 .1rem;border-radius:3px}
   progress{width:100%;height:1rem}
+  .pair-head{display:grid;grid-template-columns:1fr 1fr 5.5rem;gap:0;
+    font-weight:700;color:var(--muted);text-transform:uppercase;
+    font-size:.82rem;letter-spacing:.04em;padding:0 14px 6px}
+  .pair-row{border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:10px;overflow:hidden}
+  .pair-row.paired{background:#e9f7ee;border-color:#86c79a}
+  .pair-row.unpaired{background:#fdecec;border-color:#e5a3a3}
+  .pair-row.left-off{outline:3px solid var(--teal);outline-offset:2px}
+  .pair-main{display:grid;grid-template-columns:1fr 1fr auto;align-items:stretch}
+  .pair-cell{padding:12px 14px;min-width:0}
+  .pair-cell + .pair-cell{border-left:1px solid rgba(0,0,0,.08)}
+  .pair-title{appearance:none;border:0;background:none;padding:0;margin:0;
+    font:inherit;font-weight:650;text-align:left;cursor:pointer;color:var(--ink)}
+  .pair-title:hover{text-decoration:underline}
+  .pair-empty{color:var(--muted);font-style:italic}
+  .pair-edit-cell{display:flex;align-items:center;padding:12px}
+  .pair-panel{border-top:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.65);
+    padding:14px}
+  .pair-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .swatch{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;
+    vertical-align:-2px;margin-right:.35rem;border:1px solid rgba(0,0,0,.2)}
+  .swatch.green{background:#e9f7ee}.swatch.red{background:#fdecec}
+  @media (max-width:640px){
+    .pair-head{display:none}
+    .pair-main{grid-template-columns:1fr}
+    .pair-cell + .pair-cell{border-left:0;border-top:1px dashed rgba(0,0,0,.15)}
+    .pair-edit-cell{padding-top:0}
+    .pair-edit-cell .btn{width:100%}
+    .pair-detail-grid{grid-template-columns:1fr}
+  }
   .match-card.left-off{outline:3px solid var(--teal);outline-offset:2px;
     background:#f0fdfa}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);
@@ -413,6 +443,37 @@
       </div>
 
       <div class="card">
+        <h2>Course-Pair</h2>
+        <p class="muted">Compare and edit the pairs for the selected
+          universities at any time. Left: source courses. Right: target
+          courses. Click a course title for its code, credit and details,
+          then <strong>View More</strong> for side-by-side contents with
+          similar text marked. Use <strong>Edit</strong> on the far right to
+          change either side of a pair.</p>
+        <div class="form-grid">
+          <div class="field"><label for="pairSource">Left — source curriculum (from)</label>
+            <select id="pairSource"></select></div>
+          <div class="field"><label for="pairTarget">Right — target curriculum (to)</label>
+            <select id="pairTarget"></select></div>
+          <div class="field"><label for="pairSearch">Search code or title</label>
+            <input type="search" id="pairSearch"></div>
+          <div class="field"><label for="pairFilter">Show</label>
+            <select id="pairFilter">
+              <option value="all">All rows</option>
+              <option value="paired">Paired only (green)</option>
+              <option value="unpaired">Unpaired only (red)</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="loadPairsBtn">Load course pairs</button>
+          <span class="small"><span class="swatch green"></span>Matched pair</span>
+          <span class="small"><span class="swatch red"></span>No pair yet / no equivalent</span>
+        </div>
+        <p class="muted" id="pairSummary">Choose the two curricula, then load course pairs.</p>
+        <div id="pairList"></div>
+      </div>
+
+      <div class="card">
         <h2>Policy and diploma waivers</h2>
         <div class="form-grid">
           <div class="field"><label for="policyTarget">Target curriculum</label>
@@ -470,7 +531,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.0.2</span>
+    <span>v1.1.0</span>
     <span> · Results are provisional until the receiving university verifies your documents.</span>
   </div>
 </footer>
@@ -485,7 +546,7 @@
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbyba7u058MyHNman08T93LVtJP7tkKWGbaLT_DDq3xvxJzM9F6WbQwZbTxZsbIMUBh3WQ/exec'
 };
-const EXPECTED_BACKEND_VERSION = '1.0.0';
+const EXPECTED_BACKEND_VERSION = '1.1.0';
 const TOKEN_KEY = 'creditTransferAdminToken';
 const DEFAULT_GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F'];
 
@@ -500,6 +561,8 @@ const state = {
   editingCurrId: '',
   importRows: [],         // previewed course import rows
   match: null,            // suggestMatches payload
+  pairs: null,            // getCoursePairs payload
+  pairFocusId: '',
   waiverCourses: [],
   waiverChecked: {},      // courseId -> true, survives search filtering
   waiverLoadedTargetId: '',
@@ -526,7 +589,8 @@ const els = {};
  'importBtn', 'importPreview', 'matchSource', 'matchTarget', 'titleWeight',
  'contentWeight', 'threshold', 'matchFilter', 'runMatchBtn', 'matchProgress',
  'matchProgressBar', 'decisionPaste', 'importDecisionsBtn', 'matchDetail',
- 'matchList', 'policyTarget', 'minGrade', 'creditRule', 'maxTransfer',
+ 'matchList', 'pairSource', 'pairTarget', 'pairSearch', 'pairFilter',
+ 'loadPairsBtn', 'pairSummary', 'pairList', 'policyTarget', 'minGrade', 'creditRule', 'maxTransfer',
  'maxElective', 'savePolicyBtn', 'waiverTarget', 'waiverDiscipline',
  'waiverSearch', 'waiverList', 'waiverSummary', 'saveWaiverBtn', 'pubSource',
  'pubTarget', 'pubStatus', 'publishBtn', 'unpublishBtn'
@@ -1418,8 +1482,11 @@ function renderAdmin() {
   fillSelect(els.currUni, uniOptions);
   fillSelect(els.gradeUni, uniOptions);
   const currOptions = curriculumOptions();
-  ['importCurr', 'matchSource', 'matchTarget', 'policyTarget', 'waiverTarget',
+  ['importCurr', 'matchSource', 'matchTarget', 'pairSource', 'pairTarget',
+   'policyTarget', 'waiverTarget',
    'pubSource', 'pubTarget'].forEach(function (id) { fillSelect(els[id], currOptions); });
+  if (!els.pairSource.value && els.matchSource.value) els.pairSource.value = els.matchSource.value;
+  if (!els.pairTarget.value && els.matchTarget.value) els.pairTarget.value = els.matchTarget.value;
   renderUniversities();
   renderCurricula();
   renderGradeArea();
@@ -1743,6 +1810,8 @@ els.runMatchBtn.addEventListener('click', async function () {
     }));
     els.pubSource.value = els.matchSource.value;
     els.pubTarget.value = els.matchTarget.value;
+    els.pairSource.value = els.matchSource.value;
+    els.pairTarget.value = els.matchTarget.value;
     els.matchDetail.textContent = '';
     state.matchFocusId = '';
     renderMatch();
@@ -2012,6 +2081,357 @@ els.importDecisionsBtn.addEventListener('click', async function () {
     await loadCombinations();
   } catch (err) { handleAdminError(err); }
 });
+
+/* -------------------------- admin: course pairs ------------------------- */
+/*
+ * Side-by-side comparison of every source and target course. Green rows are
+ * matched pairs; red rows have no pair (undecided, marked No equivalent, or
+ * a target course nobody is paired to). Editing a row saves through the
+ * same decision API as matching, preserving scroll position and focus.
+ */
+
+const PAIR_STOPWORDS = {};
+('a an the and or of to in on for with by at from as is are be this that ' +
+ 'introduction introductory basic basics fundamental fundamentals principle principles ' +
+ 'course students student will able understand learn learning study studies ' +
+ 'experiment experiments laboratory sessional practical observation observations ' +
+ 'using used based related different various').split(' ')
+  .forEach(function (w) { PAIR_STOPWORDS[w] = true; });
+
+function pairTokens(text) {
+  const out = {};
+  String(text || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+    .forEach(function (t) {
+      if (t.length <= 2 || PAIR_STOPWORDS[t] || /^\d+$/.test(t)) return;
+      out[t.length > 4 && t.slice(-1) === 's' ? t.slice(0, -1) : t] = true;
+    });
+  return out;
+}
+function pairSharedTerms(aText, bText) {
+  const a = pairTokens(aText);
+  const b = pairTokens(bText);
+  const shared = {};
+  Object.keys(a).forEach(function (t) { if (b[t]) shared[t] = true; });
+  return shared;
+}
+function highlightedContents(text, shared) {
+  const box = h('div', 'contents');
+  String(text || '(no contents recorded)').split(/(\s+)/).forEach(function (part) {
+    const key = part.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const stem = key.length > 4 && key.slice(-1) === 's' ? key.slice(0, -1) : key;
+    if (key && (shared[key] || shared[stem])) box.appendChild(h('mark', '', part));
+    else box.appendChild(document.createTextNode(part));
+  });
+  return box;
+}
+
+async function loadPairs(preservePlace) {
+  if (!els.pairSource.value || !els.pairTarget.value) {
+    showMessage('Choose the left (source) and right (target) curricula first.', 'error');
+    return;
+  }
+  if (els.pairSource.value === els.pairTarget.value) {
+    showMessage('Left and right curricula must be different.', 'error');
+    return;
+  }
+  const restorePlace = preservePlace ? keepPlace() : null;
+  els.loadPairsBtn.disabled = true;
+  try {
+    state.pairs = await api('getCoursePairs', {
+      sourceCurriculumId: els.pairSource.value,
+      targetCurriculumId: els.pairTarget.value
+    });
+    renderPairs();
+    if (restorePlace) restorePlace();
+  } catch (err) {
+    handleAdminError(err);
+    if (restorePlace) restorePlace();
+  } finally {
+    els.loadPairsBtn.disabled = false;
+  }
+}
+els.loadPairsBtn.addEventListener('click', function () { loadPairs(false); });
+els.pairSearch.addEventListener('input', renderPairs);
+els.pairFilter.addEventListener('change', renderPairs);
+
+function pairRows() {
+  const data = state.pairs;
+  const decisionBySource = {};
+  data.decisions.forEach(function (d) { decisionBySource[d.sourceCourseId] = d; });
+  const targetById = {};
+  data.targetCourses.forEach(function (c) { targetById[c.id] = c; });
+  const pairedTargetIds = {};
+  const rows = data.sourceCourses.map(function (source) {
+    const decision = decisionBySource[source.id] || null;
+    const target = decision && decision.targetCourseId
+      ? targetById[decision.targetCourseId] || null : null;
+    if (target) pairedTargetIds[target.id] = (pairedTargetIds[target.id] || 0) + 1;
+    return { source: source, target: target, decision: decision,
+      paired: !!target };
+  });
+  data.targetCourses.forEach(function (target) {
+    if (!pairedTargetIds[target.id]) {
+      rows.push({ source: null, target: target, decision: null, paired: false });
+    }
+  });
+  rows.forEach(function (row) {
+    row.duplicateTarget = !!(row.target && pairedTargetIds[row.target.id] > 1);
+  });
+  return rows;
+}
+
+function renderPairs() {
+  const data = state.pairs;
+  els.pairList.textContent = '';
+  if (!data) return;
+  const rows = pairRows();
+  const pairedCount = rows.filter(function (r) { return r.paired; }).length;
+  const unpairedSource = rows.filter(function (r) { return r.source && !r.paired; }).length;
+  const unpairedTarget = rows.filter(function (r) { return !r.source; }).length;
+  els.pairSummary.textContent =
+    (data.sourceLabel.shortName || data.sourceLabel.university) + ' vs ' +
+    (data.targetLabel.shortName || data.targetLabel.university) + ' · ' +
+    pairedCount + ' matched pair(s) · ' + unpairedSource +
+    ' source course(s) without a pair · ' + unpairedTarget +
+    ' target course(s) without a pair · decided ' + data.progress.decided +
+    ' of ' + data.progress.total + ' · set status: ' + data.mappingSet.status + '.';
+
+  const head = h('div', 'pair-head');
+  head.appendChild(h('span', '', data.sourceLabel.shortName || 'Source'));
+  head.appendChild(h('span', '', data.targetLabel.shortName || 'Target'));
+  head.appendChild(h('span', '', ''));
+  els.pairList.appendChild(head);
+
+  const query = els.pairSearch.value.trim().toLowerCase();
+  const filter = els.pairFilter.value;
+  let shown = 0;
+  rows.forEach(function (row) {
+    if (filter === 'paired' && !row.paired) return;
+    if (filter === 'unpaired' && row.paired) return;
+    if (query) {
+      const hay = ((row.source ? row.source.code + ' ' + row.source.title : '') + ' ' +
+        (row.target ? row.target.code + ' ' + row.target.title : '')).toLowerCase();
+      if (hay.indexOf(query) === -1) return;
+    }
+    shown++;
+    els.pairList.appendChild(pairRowElement(row));
+  });
+  if (!shown) {
+    els.pairList.appendChild(h('p', 'muted', 'No rows match this search/filter.'));
+  }
+}
+
+function pairRowElement(row) {
+  const data = state.pairs;
+  const wrap = h('div', 'pair-row ' + (row.paired ? 'paired' : 'unpaired') +
+    (row.source && state.pairFocusId === row.source.id ? ' left-off' : ''));
+  if (row.source) wrap.dataset.sourceId = row.source.id;
+
+  const detailPanel = h('div', 'pair-panel hidden');
+  const editPanel = h('div', 'pair-panel hidden');
+
+  function titleCell(course, emptyText) {
+    const cell = h('div', 'pair-cell');
+    if (!course) {
+      cell.appendChild(h('span', 'pair-empty', emptyText));
+      return cell;
+    }
+    const title = h('button', 'pair-title', course.title);
+    title.type = 'button';
+    title.setAttribute('aria-expanded', 'false');
+    title.addEventListener('click', function () {
+      const opening = detailPanel.classList.contains('hidden');
+      detailPanel.classList.toggle('hidden', !opening);
+      title.setAttribute('aria-expanded', String(opening));
+    });
+    cell.appendChild(title);
+    return cell;
+  }
+
+  const main = h('div', 'pair-main');
+  main.appendChild(titleCell(row.source, '— no source course —'));
+  const targetCell = titleCell(row.target,
+    row.decision && row.decision.matchType === 'no_equivalent'
+      ? '— No equivalent (decided) —' : '— no pair yet —');
+  if (row.paired && row.decision) {
+    targetCell.appendChild(document.createTextNode(' '));
+    targetCell.appendChild(badge(row.decision.matchType, 'ok'));
+  }
+  if (row.duplicateTarget) {
+    targetCell.appendChild(document.createTextNode(' '));
+    targetCell.appendChild(badge('target paired more than once — counts once', 'warn'));
+  }
+  main.appendChild(targetCell);
+  const editCell = h('div', 'pair-edit-cell');
+  const editBtn = btn('Edit', 'secondary small-btn', function () {
+    const opening = editPanel.classList.contains('hidden');
+    editPanel.classList.toggle('hidden', !opening);
+    if (opening) {
+      const first = editPanel.querySelector('select');
+      if (first) first.focus({ preventScroll: true });
+    }
+  });
+  editCell.appendChild(editBtn);
+  main.appendChild(editCell);
+  wrap.appendChild(main);
+
+  // Details: code, credit hours, type/category, then View More contents.
+  const detailGrid = h('div', 'pair-detail-grid');
+  [[row.source, data.sourceLabel], [row.target, data.targetLabel]].forEach(function (pair) {
+    const course = pair[0];
+    const box = h('div', 'detail-box');
+    if (!course) {
+      box.appendChild(h('p', 'pair-empty', 'No course on this side.'));
+    } else {
+      box.appendChild(h('p', '', (pair[1].shortName || pair[1].university) +
+        ': ' + course.title));
+      const meta = h('p');
+      meta.appendChild(badge(course.code));
+      meta.appendChild(badge(fmtCredits(course.credit) + ' credit hours'));
+      meta.appendChild(badge(course.type));
+      meta.appendChild(badge(course.category));
+      box.appendChild(meta);
+    }
+    detailGrid.appendChild(box);
+  });
+  detailPanel.appendChild(detailGrid);
+  const contentsWrap = h('div', 'hidden');
+  contentsWrap.style.marginTop = '12px';
+  const viewMoreBtn = btn('View More — side-by-side contents', 'secondary small-btn',
+    function () {
+      const opening = contentsWrap.classList.contains('hidden');
+      if (opening && !contentsWrap.children.length) {
+        const shared = pairSharedTerms(
+          row.source ? row.source.contents : '',
+          row.target ? row.target.contents : '');
+        const grid = h('div', 'pair-detail-grid');
+        [[row.source, data.sourceLabel], [row.target, data.targetLabel]]
+          .forEach(function (pair) {
+            const box = h('div', 'detail-box');
+            box.appendChild(h('p', '', (pair[1].shortName || pair[1].university) +
+              ' contents'));
+            box.appendChild(pair[0]
+              ? highlightedContents(pair[0].contents, shared)
+              : h('p', 'pair-empty', 'No course on this side.'));
+            grid.appendChild(box);
+          });
+        contentsWrap.appendChild(grid);
+        const sharedList = Object.keys(shared).slice(0, 30);
+        contentsWrap.appendChild(h('p', 'muted small',
+          sharedList.length
+            ? 'Similar terms marked in both contents: ' + sharedList.join(', ')
+            : 'No similar terms found in the two contents.'));
+      }
+      contentsWrap.classList.toggle('hidden', !opening);
+      viewMoreBtn.textContent = opening
+        ? 'Hide contents' : 'View More — side-by-side contents';
+    });
+  const viewRow = h('div', 'row');
+  viewRow.style.marginTop = '12px';
+  viewRow.appendChild(viewMoreBtn);
+  detailPanel.appendChild(viewRow);
+  detailPanel.appendChild(contentsWrap);
+  wrap.appendChild(detailPanel);
+
+  // Edit: dropdowns for both sides, save keeps the admin's place.
+  const editGrid = h('div', 'form-grid');
+  const sourceField = h('div', 'field');
+  sourceField.appendChild(h('label', '', 'Left — ' +
+    (data.sourceLabel.shortName || 'source') + ' course'));
+  const sourceSelect = h('select');
+  fillSelect(sourceSelect, data.sourceCourses.map(function (c) {
+    return { value: c.id, label: c.code + ' — ' + c.title +
+      ' (' + fmtCredits(c.credit) + ' cr)' };
+  }), 'Choose source course…');
+  if (row.source) sourceSelect.value = row.source.id;
+  sourceField.appendChild(sourceSelect);
+  editGrid.appendChild(sourceField);
+
+  const targetField = h('div', 'field');
+  targetField.appendChild(h('label', '', 'Right — ' +
+    (data.targetLabel.shortName || 'target') + ' course'));
+  const targetSelect = h('select');
+  fillSelect(targetSelect, [
+    { value: '__none__', label: '— No equivalent —' },
+    { value: '__clear__', label: '— Undecided (clear decision) —' }
+  ].concat(data.targetCourses.map(function (c) {
+    return { value: c.id, label: c.code + ' — ' + c.title +
+      ' (' + fmtCredits(c.credit) + ' cr)' };
+  })), null);
+  targetSelect.value = row.target ? row.target.id
+    : (row.decision && row.decision.matchType === 'no_equivalent'
+      ? '__none__' : '__clear__');
+  targetField.appendChild(targetSelect);
+  editGrid.appendChild(targetField);
+  editPanel.appendChild(editGrid);
+
+  const noteField = h('div', 'field');
+  noteField.appendChild(h('label', '', 'Note (optional)'));
+  const noteInput = h('input');
+  noteInput.type = 'text';
+  noteInput.value = row.decision ? row.decision.note : '';
+  noteField.appendChild(noteInput);
+  editPanel.appendChild(noteField);
+
+  const editActions = h('div', 'row');
+  const saveBtn = btn('Save edit', 'small-btn', async function () {
+    const chosenSourceId = sourceSelect.value;
+    if (!chosenSourceId) {
+      showMessage('Choose a course on the left side first.', 'error');
+      return;
+    }
+    const pair = { sourceCurriculumId: els.pairSource.value,
+      targetCurriculumId: els.pairTarget.value };
+    const restorePlace = keepPlace();
+    saveBtn.disabled = true;
+    try {
+      if (targetSelect.value === '__clear__') {
+        await api('clearDecision', Object.assign({}, pair,
+          { sourceCourseId: chosenSourceId }));
+      } else {
+        const samePair = row.source && row.target &&
+          chosenSourceId === row.source.id &&
+          targetSelect.value === row.target.id;
+        await api('saveDecision', Object.assign({}, pair, {
+          sourceCourseId: chosenSourceId,
+          targetCourseId: targetSelect.value === '__none__' ? '' : targetSelect.value,
+          matchType: targetSelect.value === '__none__' ? 'no_equivalent'
+            : (samePair && row.decision ? row.decision.matchType : 'equivalent'),
+          note: noteInput.value.trim()
+        }));
+        // Moving a pair to a different source course frees the original.
+        if (row.source && row.target && chosenSourceId !== row.source.id &&
+            targetSelect.value === row.target.id) {
+          await api('clearDecision', Object.assign({}, pair,
+            { sourceCourseId: row.source.id }));
+        }
+      }
+      state.pairFocusId = chosenSourceId;
+      els.matchSource.value = els.pairSource.value;
+      els.matchTarget.value = els.pairTarget.value;
+      els.pubSource.value = els.pairSource.value;
+      els.pubTarget.value = els.pairTarget.value;
+      await refreshAdmin();
+      await loadPairs(true);
+      await loadCombinations(true);
+      restorePlace();
+      showMessage('Pair saved. Decided ' + state.pairs.progress.decided +
+        ' of ' + state.pairs.progress.total + ' source courses.', 'success');
+    } catch (err) {
+      saveBtn.disabled = false;
+      handleAdminError(err);
+      restorePlace();
+    }
+  });
+  editActions.appendChild(saveBtn);
+  editActions.appendChild(btn('Cancel', 'secondary small-btn', function () {
+    editPanel.classList.add('hidden');
+    editBtn.focus({ preventScroll: true });
+  }));
+  editPanel.appendChild(editActions);
+  wrap.appendChild(editPanel);
+  return wrap;
+}
 
 /* ------------------------ admin: policy/waivers ------------------------- */
 
