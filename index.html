@@ -309,4 +309,3238 @@
     html,body{background:#fff !important}
     body::before,nav.tabs,.toast{display:none !important}
     .card{background:none !important;box-shadow:none !important;border-radius:0 !important;
-      -webkit-backdrop-filter:none !im
+      -webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+    .summary-card{background:#fff !important;border:1px solid #bbb}
+  }
+
+  /* Compact layout: fewer visible fields, toggles for the rest */
+  .compact-card{padding:18px 20px;margin-bottom:14px}
+  .compact-card h2{font-size:1.15rem;margin-bottom:.35rem}
+  .compact-grid{gap:2px 12px}
+  .compact-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+  .compact-summary .summary-card{padding:12px;border-radius:18px}
+  .compact-summary .value{font-size:1.7rem}
+  .card{padding:20px}
+  .field{margin-bottom:9px}
+
+  /* Compact admin: section chips, denser fields */
+  .section-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .section-chips button{appearance:none;border:1px solid var(--glass-edge);
+    background:rgba(255,255,255,.6);border-radius:999px;padding:.45rem 1rem;
+    font:inherit;font-weight:650;cursor:pointer;transition:all .2s}
+  .section-chips button:hover{background:#fff}
+  .section-chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  #panelAdmin .card,#panelPairs .card,#panelPolicy .card,#panelSyllabus .card{
+    padding:18px 20px;margin-bottom:14px}
+  #panelAdmin .form-grid,#panelPairs .form-grid,#panelPolicy .form-grid,
+  #panelSyllabus .form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+  #panelAdmin input,#panelAdmin select,#panelPairs input,#panelPairs select,
+  #panelPolicy input,#panelPolicy select,#panelSyllabus input,#panelSyllabus select{
+    padding:.55rem .8rem}
+  .hero-body{padding:18px 0 8px}
+
+  /* Tight gaps */
+  .card{margin-bottom:12px}
+  .card h2{margin:0 0 10px}
+  .card h3{margin:14px 0 8px}
+  .form-grid{gap:0 12px}
+  .field label{margin-bottom:4px}
+  .row{gap:8px;margin-top:10px}
+  .pair-row{margin-bottom:8px}
+  .pair-detail-grid{gap:8px}
+  .detail-box{padding:12px}
+  .detail-box p{margin:6px 0}
+  #pairList{margin-top:10px}
+  #panelPairs .section-chips{margin-bottom:10px}
+  footer{padding:10px 0 90px}
+  .hero-body{padding:10px 0 2px}
+  .hero h1{margin:6px 0 10px}
+
+  /* Compact padding */
+  table th,table td{padding:.45rem .6rem}
+  .pair-cell{padding:12px 14px}
+  .pair-row .row{margin-top:8px}
+  @media (max-width:640px){
+    table tbody tr{margin-bottom:8px;padding:4px 0}
+    table td{padding:5px 12px;gap:2px}
+    table td::before{font-size:.72rem}
+    .card{padding:16px}
+    .detail-box{padding:10px 12px}
+  }
+  .uni-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    padding:8px 2px;border-bottom:1px solid var(--line)}
+  .uni-row .uni-name{flex:1 1 12rem;font-weight:650}
+
+  /* Small fields side by side, even on phones */
+  .small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+  .small-grid .field{min-width:0}
+  .small-grid label{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .two-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .two-grid .field{min-width:0}
+  #currDetailsBtn{margin-top:12px}
+  .btn{padding:.65rem 1.25rem}
+  input,select,textarea{padding:.6rem .85rem}
+
+  /* Fit first glance on one screen */
+  .hero{padding-top:12px}
+  .hero-body{padding:6px 0 0}
+  .hero h1{font-size:clamp(1.9rem,7vw,3.2rem);margin:4px 0 8px;line-height:1.05}
+  .logo{width:46px;height:46px;border-radius:16px}
+  .wrap{padding-top:6px}
+  .card{padding:14px 16px;margin-bottom:10px;border-radius:24px}
+  .card h2{font-size:1.08rem;margin-bottom:8px}
+  .field{margin-bottom:7px}
+  .field label{font-size:.88rem;margin-bottom:3px}
+  input,select,textarea{padding:.52rem .8rem;border-radius:16px}
+  textarea{min-height:0}
+  .btn{padding:.58rem 1.15rem}
+  .tabs{bottom:10px;padding:6px}
+  .tabs button{padding:.45rem .7rem}
+  footer{padding:6px 0 84px}
+  @media (max-width:640px){
+    .hero h1{font-size:1.85rem}
+    .card{padding:13px 14px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg></span>
+      <span class="status-pill" role="status">
+        <span class="dot" id="statusDot" aria-hidden="true"></span>
+        <span id="statusText">Checking backend…</span>
+      </span>
+    </div>
+    <div class="hero-body">
+      <div class="hero-art" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+      <h1>Credit Transfer <strong>Evaluation</strong></h1>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Main sections">
+  <button type="button" role="tab" id="tabStudent" aria-selected="true" aria-controls="panelStudent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span>Student</span></button>
+  <button type="button" role="tab" id="tabPairs" class="feature-tab hidden" aria-selected="false" aria-controls="panelPairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg><span>Course Pair</span></button>
+  <button type="button" role="tab" id="tabPolicy" class="feature-tab hidden" aria-selected="false" aria-controls="panelPolicy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Policy</span></button>
+  <button type="button" role="tab" id="tabSyllabus" class="feature-tab hidden" aria-selected="false" aria-controls="panelSyllabus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><span>Syllabus</span></button>
+  <button type="button" role="tab" id="tabAdmin" aria-selected="false" aria-controls="panelAdmin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span>Admin</span></button>
+</nav>
+
+<main id="main" class="wrap">
+  <div class="message" id="pageMessage" role="alert" aria-live="polite"></div>
+
+  <!-- ============================ STUDENT ============================ -->
+  <section id="panelStudent" role="tabpanel" aria-labelledby="tabStudent" class="tab-panel">
+    <div class="card no-print compact-card">
+      <h2>1. Universities</h2>
+      <div class="two-grid">
+        <div class="field"><label for="selFromUni">From</label>
+          <select id="selFromUni"></select></div>
+        <div class="field"><label for="selToUni">To</label>
+          <select id="selToUni"></select></div>
+      </div>
+      <button class="btn secondary small-btn" type="button" id="comboMoreBtn"
+        aria-expanded="false">Program &amp; modality</button>
+      <div id="comboMore" class="hidden" style="margin-top:10px">
+        <div class="form-grid compact-grid">
+          <div class="field"><label for="selFromProgram">From program</label>
+            <select id="selFromProgram"></select></div>
+          <div class="field"><label for="selToProgram">To program</label>
+            <select id="selToProgram"></select></div>
+          <div class="field"><label for="selFromModality">From modality</label>
+            <select id="selFromModality"></select></div>
+          <div class="field"><label for="selToModality">To modality</label>
+            <select id="selToModality"></select></div>
+        </div>
+      </div>
+      <button class="btn secondary small-btn" type="button" id="comboInfoBtn" aria-expanded="false" style="margin-left:6px">See More</button>
+      <p class="muted small hidden" id="comboInfo" style="margin-top:8px">Loading…</p>
+    </div>
+
+    <div class="card no-print compact-card" id="entryCard">
+      <h2>2. Paste your transcript</h2>
+      <div class="field">
+        <label for="pasteArea">One course per line — code, title, credit, grade
+          (copied grade-sheet text also works)</label>
+        <textarea id="pasteArea" rows="7"
+          placeholder="EEE 1101, Basic Electrical Engineering, 3, B+&#10;EEE 1102, Basic Electrical Engineering Lab, 1.5, A"></textarea>
+      </div>
+      <div class="row">
+        <label class="inline"><input type="checkbox" id="diplomaCheck">
+          <span>Diploma holder</span></label>
+        <span class="field hidden" id="disciplineField" style="margin:0;min-width:12rem">
+          <label for="diplomaDiscipline" class="hidden">Diploma discipline</label>
+          <select id="diplomaDiscipline" aria-label="Diploma discipline"></select>
+        </span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" type="button" id="pasteBtn">Generate report</button>
+        <button class="btn secondary" type="button" id="otherWaysBtn"
+          aria-expanded="false">Other ways</button>
+      </div>
+      <p class="muted small" id="entryStatus"></p>
+
+      <div id="otherWays" class="hidden" style="margin-top:14px">
+        <div class="segmented" role="group" aria-label="Entry method">
+          <button type="button" id="methodUpload" aria-pressed="true">Upload grade sheet</button>
+          <button type="button" id="methodTick" aria-pressed="false">Tick courses</button>
+          <button type="button" id="methodPaste" aria-pressed="false">Paste</button>
+        </div>
+        <div id="uploadPanel">
+          <div class="field"><label for="studentFile">Grade sheet (PDF, CSV or XLSX) — read in your browser only</label>
+            <input type="file" id="studentFile" accept=".csv,.xlsx,.xls,.pdf,text/csv,application/pdf"></div>
+          <button class="btn secondary small-btn" type="button" id="studentTemplateBtn">CSV template</button>
+        </div>
+        <div id="tickPanel" class="hidden">
+          <div class="field"><label for="courseSearch">Search courses</label>
+            <input type="search" id="courseSearch" placeholder="Code or title"></div>
+          <div class="scroll-list" id="tickList">
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" type="button" id="addTickedBtn">Generate report</button>
+          </div>
+        </div>
+        <div id="pastePanel" class="hidden">
+        </div>
+      </div>
+      <button class="btn hidden" type="button" id="evaluateBtn">Evaluate</button>
+    </div>
+
+    <div class="card hidden compact-card" id="resultCard">
+      <h2>Your result</h2>
+      <p class="muted small" id="resultCombo"></p>
+      <div class="summary-grid compact-summary" id="resultSummary"></div>
+      <div id="resultTables"></div>
+      <p class="muted small" id="resultNote"></p>
+      <div class="row no-print">
+        <button class="btn" type="button" id="exportPdfBtn">Export PDF report</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="reportCard">
+      <h2>Credit Transfer Report — Semester-wise Course Status</h2>
+      <p class="muted" id="reportCombo"></p>
+      <p id="reportSummary"></p>
+      <div id="reportTables"></div>
+      <p class="muted small" id="reportNote"></p>
+      <div class="row no-print">
+        <button class="btn" type="button" id="exportPdfBtn2">Export PDF</button>
+        <button class="btn secondary" type="button" id="closeReportBtn">Close</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================== COURSE PAIR ========================== -->
+  <section id="panelPairs" role="tabpanel" aria-labelledby="tabPairs" class="hidden tab-panel">
+    <div class="card gate-card">
+      <h2>Course Pair</h2>
+      <button class="btn" type="button" data-goto-admin>Go to Admin login</button>
+    </div>
+    <div class="requires-login hidden">
+<div class="card">
+        <h2>Course Pair</h2>
+        <div class="form-grid">
+          <div class="field"><label for="pairSource">From</label>
+            <select id="pairSource"></select></div>
+          <div class="field"><label for="pairTarget">To</label>
+            <select id="pairTarget"></select></div>
+          <div class="field"><label for="pairSearch">Search code or title</label>
+            <input type="search" id="pairSearch"></div>
+          <div class="field"><label for="pairFilter">Show</label>
+            <select id="pairFilter">
+              <option value="all">All rows</option>
+              <option value="paired">Paired only (green)</option>
+              <option value="unpaired">Unpaired only (red)</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="loadPairsBtn">Load</button>
+          <span class="small"><span class="swatch green"></span>Matched pair</span>
+          <span class="small"><span class="swatch red"></span>No pair yet / no equivalent</span>
+        </div>
+        <p class="muted small" id="pairSummary"></p>
+        <div id="pairList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== POLICY ============================ -->
+  <section id="panelPolicy" role="tabpanel" aria-labelledby="tabPolicy" class="hidden tab-panel">
+    <div class="card gate-card">
+      <h2>Policy</h2>
+      <button class="btn" type="button" data-goto-admin>Go to Admin login</button>
+    </div>
+    <div class="requires-login hidden">
+<div class="card">
+        <h2>Policy</h2>
+        <div class="form-grid">
+          <div class="field"><label for="policyTarget">Target curriculum</label>
+            <select id="policyTarget"></select></div>
+          <div class="field"><label for="minGrade">Minimum grade point</label>
+            <input type="number" id="minGrade" step="0.05" min="0" max="5" value="2.5"></div>
+          <div class="field"><label for="creditRule">Credit rule</label>
+            <select id="creditRule">
+              <option value="gte">Earned credit must be ≥ target credit</option>
+              <option value="any">No minimum earned credit</option>
+            </select></div>
+          <div class="field"><label for="maxTransfer">Max transfer credits (blank = no cap)</label>
+            <input type="number" id="maxTransfer" step="0.25" min="0"></div>
+          <div class="field"><label for="maxElective">Max elective credits (blank = no cap)</label>
+            <input type="number" id="maxElective" step="0.25" min="0"></div>
+        </div>
+        <button class="btn" type="button" id="savePolicyBtn">Save policy</button>
+
+        <h3>Diploma waiver rules</h3>
+        <div class="form-grid">
+          <div class="field"><label for="waiverTarget">Target curriculum</label>
+            <select id="waiverTarget"></select></div>
+          <div class="field"><label for="waiverDiscipline">Diploma discipline</label>
+            <input type="text" id="waiverDiscipline" placeholder="EEE"></div>
+          <div class="field"><label for="waiverSearch">Search target courses</label>
+            <input type="search" id="waiverSearch"></div>
+        </div>
+        <div class="scroll-list" id="waiverList">
+        </div>
+        <p class="muted small" id="waiverSummary"></p>
+        <button class="btn" type="button" id="saveWaiverBtn">Save waiver rules for this discipline</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SYLLABUS =========================== -->
+  <section id="panelSyllabus" role="tabpanel" aria-labelledby="tabSyllabus" class="hidden tab-panel">
+    <div class="card gate-card">
+      <h2>Syllabus</h2>
+      <button class="btn" type="button" data-goto-admin>Go to Admin login</button>
+    </div>
+    <div class="requires-login hidden">
+      <div class="card">
+        <h2>See Syllabus</h2>
+        <div class="form-grid">
+          <div class="field"><label for="seeUniSearch">Search university</label>
+            <input type="search" id="seeUniSearch" placeholder="Type university name or short name…"></div>
+          <div class="field"><label for="seeUni">University</label>
+            <select id="seeUni"></select></div>
+          <div class="field"><label for="seeCurr">Program / modality</label>
+            <select id="seeCurr"></select></div>
+          <div class="field"><label for="seeCourseSearch">Search courses</label>
+            <input type="search" id="seeCourseSearch" placeholder="Code or title"></div>
+        </div>
+        <div class="row">
+          <button class="btn secondary small-btn" type="button" id="seeShowAllBtn">Show all courses</button>
+        </div>
+        <p class="muted small" id="seeSummary"></p>
+        <div id="seeList"></div>
+      </div>
+
+<div class="card">
+        <h2>Add Syllabus</h2>
+        <div class="form-grid">
+          <div class="field"><label for="importCurr">Curriculum</label>
+            <select id="importCurr"></select></div>
+          <div class="field"><label for="importMode">Mode</label>
+            <select id="importMode">
+              <option value="replace">Replace all courses</option>
+              <option value="append">Append (skip existing codes)</option>
+            </select></div>
+          <div class="field"><label for="importFile">File (CSV, XLSX or PDF)</label>
+            <input type="file" id="importFile" accept=".csv,.xlsx,.xls,.pdf,text/csv,application/pdf"></div>
+        </div>
+        <div class="field"><label for="importPaste">…or paste CSV here</label>
+          <textarea id="importPaste"></textarea></div>
+        <div class="row">
+          <button class="btn secondary" type="button" id="importTemplateBtn">Download CSV template</button>
+          <button class="btn secondary" type="button" id="parseImportBtn">Preview pasted CSV</button>
+          <button class="btn" type="button" id="importBtn" disabled>Import previewed courses</button>
+        </div>
+        <p class="muted small" id="extractedUniInfo"></p>
+        <div id="importPreview" style="margin-top:10px"></div>
+              <h3>Add one course manually</h3>
+        <div class="form-grid">
+          <div class="field"><label for="manualCode">Course code</label>
+            <input type="text" id="manualCode" placeholder="EEE 1101"></div>
+          <div class="field"><label for="manualTitle">Course title</label>
+            <input type="text" id="manualTitle" placeholder="Basic Electrical Engineering"></div>
+          <div class="field"><label for="manualCredit">Credit hours</label>
+            <input type="number" id="manualCredit" step="0.25" min="0" placeholder="3"></div>
+          <div class="field"><label for="manualType">Type</label>
+            <select id="manualType"><option>Theory</option><option>Lab</option></select></div>
+          <div class="field"><label for="manualCategory">Category</label>
+            <select id="manualCategory"><option>core</option><option>elective</option></select></div>
+        </div>
+        <div class="field"><label for="manualContents">Contents</label>
+          <textarea id="manualContents" placeholder="Topics covered in this course…"></textarea></div>
+        <button class="btn" type="button" id="addManualCourseBtn">Add course to selected curriculum</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ADMIN ============================= -->
+  <section id="panelAdmin" role="tabpanel" aria-labelledby="tabAdmin" class="hidden tab-panel">
+    <div class="card" id="loginCard">
+      <h2>Admin login</h2>
+      <form id="loginForm" novalidate>
+        <div class="field" style="max-width:26rem">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="username" required>
+        </div>
+        <div class="field" style="max-width:26rem">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password"
+            autocomplete="current-password" required>
+        </div>
+        <button class="btn" type="submit" id="loginButton">Log in</button>
+      </form>
+    </div>
+
+    <div class="hidden" id="adminArea">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <p style="margin:0">Signed in as <strong id="adminEmail"></strong></p>
+          <span class="row">
+            <button class="btn secondary" type="button" id="refreshAdminBtn">Refresh data</button>
+            <button class="btn" type="button" id="logoutButton">Log out</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Universities</h2>
+        <div class="form-grid">
+          <div class="field"><label for="uniName">University name</label>
+            <input type="text" id="uniName"></div>
+          <div class="field"><label for="uniShort">Short name</label>
+            <input type="text" id="uniShort"></div>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="saveUniBtn">Save university</button>
+          <button class="btn secondary hidden" type="button" id="cancelUniBtn">Cancel edit</button>
+        </div>
+        <button class="btn secondary small-btn" type="button" id="uniListBtn" aria-expanded="false" style="margin-top:10px">See More</button>
+        <div id="uniList" class="hidden" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Gradings</h2>
+        <div class="form-grid">
+          <div class="field"><label for="gradeUni">University</label>
+            <select id="gradeUni"></select></div>
+          <div class="field"><label for="gradeArea">Paste grading — letter, point per line</label>
+            <textarea id="gradeArea" placeholder="A+, 4.00&#10;A, 3.75&#10;B+, 3.25"></textarea></div>
+        </div>
+        <button class="btn secondary" type="button" id="saveGradesBtn">Save grade scale</button>
+      </div>
+
+      <div class="card">
+        <h2>Curricula</h2>
+        <div class="form-grid">
+          <div class="field"><label for="currUni">University</label>
+            <select id="currUni"></select></div>
+          <div class="two-grid" style="grid-column:1/-1">
+          <div class="field"><label for="currProgram">Program</label>
+            <input type="text" id="currProgram" placeholder="B.Sc. in EEE"></div>
+          <div class="field"><label for="currModality">Modality</label>
+            <input type="text" id="currModality" placeholder="Regular / Evening / Diploma-Equivalent"></div>
+          </div>
+          <div class="two-grid" style="grid-column:1/-1">
+          <div class="field"><label for="currVersion">Version</label>
+            <input type="text" id="currVersion" placeholder="2024"></div>
+          <div class="field"><label for="currTotal">Total credits</label>
+            <input type="number" id="currTotal" step="0.25" min="0"></div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="saveCurrBtn">Save curriculum</button>
+          <button class="btn secondary hidden" type="button" id="cancelCurrBtn">Cancel edit</button>
+        </div>
+        <button class="btn secondary small-btn" type="button" id="currDetailsBtn" aria-expanded="false">View Details</button>
+        <div id="currList" class="hidden" style="margin-top:10px"></div>
+      </div>
+
+      
+
+      <div class="card">
+        <h2>Course matching</h2>
+        <div class="form-grid">
+          <div class="field"><label for="matchSource">From</label>
+            <select id="matchSource"></select></div>
+          <div class="field"><label for="matchTarget">To</label>
+            <select id="matchTarget"></select></div>
+          <div class="small-grid" style="grid-column:1/-1">
+          <div class="field"><label for="titleWeight">Title wt.</label>
+            <input type="number" id="titleWeight" step="0.05" min="0" value="0.35"></div>
+          <div class="field"><label for="contentWeight">Content wt.</label>
+            <input type="number" id="contentWeight" step="0.05" min="0" value="0.65"></div>
+          <div class="field"><label for="threshold">Threshold</label>
+            <input type="number" id="threshold" step="0.05" min="0" max="1" value="0.25"></div>
+          </div>
+          <div class="field"><label for="matchFilter">Show</label>
+            <select id="matchFilter">
+              <option value="all">All courses</option>
+              <option value="undecided" selected>Undecided only</option>
+              <option value="decided">Decided only</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="runMatchBtn">Run matching suggestions</button>
+        </div>
+        <p class="muted" id="matchProgress"></p>
+        <progress id="matchProgressBar" class="hidden" value="0" max="100"></progress>
+        <h3>Import decisions by course code</h3>
+        <div class="field"><label for="decisionPaste">Decisions</label>
+          <textarea id="decisionPaste" placeholder="EEE 1101, EEE 0713 1101"></textarea></div>
+        <button class="btn secondary" type="button" id="importDecisionsBtn">Import decisions</button>
+        <div id="matchDetail" style="margin-top:14px"></div>
+        <div id="matchList" style="margin-top:14px"></div>
+      </div>
+
+      
+
+      
+
+      <div class="card">
+        <h2>Publish</h2>
+        <div class="form-grid">
+          <div class="field"><label for="pubSource">From</label>
+            <select id="pubSource"></select></div>
+          <div class="field"><label for="pubTarget">To</label>
+            <select id="pubTarget"></select></div>
+        </div>
+        <p class="muted small" id="pubStatus"></p>
+        <div class="row">
+          <button class="btn" type="button" id="publishBtn">Approve and publish</button>
+          <button class="btn secondary" type="button" id="unpublishBtn">Unpublish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>v1.4.8</span>
+    
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+'use strict';
+
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbyba7u058MyHNman08T93LVtJP7tkKWGbaLT_DDq3xvxJzM9F6WbQwZbTxZsbIMUBh3WQ/exec'
+};
+const EXPECTED_BACKEND_VERSION = '1.3.0';
+const TOKEN_KEY = 'creditTransferAdminToken';
+const DEFAULT_GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F'];
+
+const state = {
+  combinations: [],
+  combo: null,            // selected published combination
+  sourceCourses: [],
+  gradeScale: [],
+  reviewRows: [],         // {courseId, code, title, credit, grade}
+  admin: null,            // adminData payload
+  editingUniId: '',
+  editingCurrId: '',
+  importRows: [],         // previewed course import rows
+  match: null,            // suggestMatches payload
+  pairs: null,            // getCoursePairs payload
+  pairFocusId: '',
+  waiverCourses: [],
+  waiverChecked: {},      // courseId -> true, survives search filtering
+  waiverLoadedTargetId: '',
+  waiverDirty: false,     // unsaved ticks must never be wiped by a reload
+  seeCourses: [],
+  seeShowAll: false,
+  reportReady: false,
+  loggedIn: false
+};
+
+const $ = function (id) { return document.getElementById(id); };
+const els = {};
+['statusDot', 'statusText', 'pageMessage', 'toast', 'tabStudent', 'tabPairs',
+ 'tabPolicy', 'tabSyllabus', 'tabAdmin', 'panelStudent', 'panelPairs',
+ 'panelPolicy', 'panelSyllabus', 'panelAdmin', 'seeUniSearch', 'seeUni',
+ 'seeCurr', 'seeCourseSearch', 'seeSummary', 'seeList', 'manualCode',
+ 'manualTitle', 'manualCredit', 'manualType', 'manualCategory',
+ 'manualContents', 'addManualCourseBtn', 'selFromUni', 'selToUni', 'selFromProgram',
+ 'selToProgram', 'selFromModality', 'selToModality', 'comboInfo', 'comboInfoBtn',
+ 'methodTick', 'methodUpload', 'methodPaste', 'tickPanel', 'uploadPanel',
+ 'pastePanel', 'courseSearch', 'tickList', 'addTickedBtn', 'studentFile',
+ 'studentTemplateBtn', 'pasteArea', 'pasteBtn', 'comboMoreBtn', 'comboMore',
+ 'otherWaysBtn', 'otherWays', 'entryStatus', 'disciplineField',
+ 'diplomaCheck', 'diplomaDiscipline',
+ 'evaluateBtn', 'resultCard', 'resultCombo', 'resultSummary', 'resultTables',
+ 'resultNote', 'exportPdfBtn', 'exportPdfBtn2',
+ 'reportCard', 'closeReportBtn', 'seeShowAllBtn',
+ 'reportCombo', 'reportSummary', 'reportTables', 'reportNote', 'loginCard', 'adminArea', 'loginForm', 'loginEmail',
+ 'loginPassword', 'loginButton', 'adminEmail', 'refreshAdminBtn',
+ 'logoutButton', 'uniName', 'uniShort', 'saveUniBtn',
+ 'cancelUniBtn', 'uniList', 'uniListBtn', 'gradeUni', 'gradeArea', 'saveGradesBtn',
+ 'currUni', 'currProgram', 'currModality', 'currVersion', 'currTotal',
+ 'saveCurrBtn', 'cancelCurrBtn', 'currList', 'currDetailsBtn', 'importCurr', 'importMode',
+ 'importFile', 'importPaste', 'importTemplateBtn', 'parseImportBtn',
+ 'importBtn', 'importPreview', 'matchSource', 'matchTarget', 'titleWeight',
+ 'contentWeight', 'threshold', 'matchFilter', 'runMatchBtn', 'matchProgress',
+ 'matchProgressBar', 'decisionPaste', 'importDecisionsBtn', 'matchDetail',
+ 'matchList', 'pairSource', 'pairTarget', 'pairSearch', 'pairFilter',
+ 'loadPairsBtn', 'pairSummary', 'pairList', 'policyTarget', 'minGrade', 'creditRule', 'maxTransfer',
+ 'maxElective', 'savePolicyBtn', 'waiverTarget', 'waiverDiscipline',
+ 'waiverSearch', 'waiverList', 'waiverSummary', 'saveWaiverBtn', 'pubSource',
+ 'pubTarget', 'pubStatus', 'publishBtn', 'unpublishBtn'
+].forEach(function (id) { els[id] = $(id); });
+
+/* ------------------------------ DOM helpers ----------------------------- */
+/* User and sheet text is only ever inserted with textContent. */
+
+function h(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+function btn(label, className, onClick) {
+  const b = h('button', 'btn ' + (className || ''), label);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+function badge(text, kind) { return h('span', 'badge' + (kind ? ' ' + kind : ''), text); }
+
+let toastTimer = null;
+function showMessage(text, kind) {
+  // Never scroll or shift the page for a status message: the admin may be
+  // deep in a long list. The toast appears where they already are.
+  els.pageMessage.textContent = text || '';
+  if (!text) {
+    els.toast.className = 'toast';
+    els.toast.textContent = '';
+    return;
+  }
+  els.toast.textContent = text;
+  els.toast.className = 'toast show ' + (kind || 'info');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { els.toast.className = 'toast'; },
+    kind === 'error' ? 7000 : 4000);
+}
+function clearMessage() { showMessage('', 'info'); }
+
+/**
+ * Captures scroll position and focus, returns a restore function.
+ * Used around every refresh/rebuild so saving anything, anywhere on the
+ * page, leaves the user exactly where they were.
+ */
+function keepPlace() {
+  const y = window.scrollY;
+  const activeId = document.activeElement && document.activeElement.id;
+  return function restorePlace() {
+    window.scrollTo(0, y);
+    requestAnimationFrame(function () {
+      window.scrollTo(0, y);
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+      }
+    });
+  };
+}
+function setBackendStatus(stateName, text) {
+  els.statusDot.className = 'dot' + (stateName ? ' ' + stateName : '');
+  els.statusText.textContent = text;
+}
+
+function buildTable(headers, rows) {
+  const table = h('table');
+  const thead = h('thead');
+  const headRow = h('tr');
+  headers.forEach(function (label) { headRow.appendChild(h('th', '', label)); });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  const tbody = h('tbody');
+  rows.forEach(function (cells) {
+    const tr = h('tr');
+    cells.forEach(function (cell, i) {
+      const td = h('td');
+      td.setAttribute('data-label', headers[i] || '');
+      if (cell instanceof Node) td.appendChild(cell);
+      else td.textContent = cell === null || cell === undefined ? '' : String(cell);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  return table;
+}
+
+function fillSelect(select, options, placeholder) {
+  const previous = select.value;
+  select.textContent = '';
+  if (placeholder !== null) {
+    const opt = h('option', '', placeholder || 'Select…');
+    opt.value = '';
+    select.appendChild(opt);
+  }
+  options.forEach(function (o) {
+    const opt = h('option', '', o.label);
+    opt.value = o.value;
+    select.appendChild(opt);
+  });
+  if (previous && options.some(function (o) { return o.value === previous; })) {
+    select.value = previous;
+  }
+}
+function uniqueOptions(values) {
+  const seen = {};
+  const out = [];
+  values.forEach(function (v) {
+    if (v && !seen[v]) { seen[v] = true; out.push({ value: v, label: v }); }
+  });
+  return out;
+}
+function fmtCredits(n) {
+  const v = Number(n) || 0;
+  return (Math.round(v * 100) / 100).toString();
+}
+
+/* --------------------------------- API ---------------------------------- */
+/**
+ * Every API call is a POST with a text/plain body. Apps Script cannot answer
+ * CORS preflight requests, so a JSON content type and custom headers must
+ * not be used. The session token travels inside the body.
+ */
+async function api(action, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, 60000);
+  let response;
+  try {
+    response = await fetch(CONFIG.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: action,
+        token: sessionStorage.getItem(TOKEN_KEY) || '',
+        payload: payload || {}
+      }),
+      signal: controller.signal
+    });
+  } catch (err) {
+    throw new Error('Could not reach the backend. Check your connection and try again.');
+  } finally {
+    clearTimeout(timer);
+  }
+  let data;
+  try {
+    data = await response.json();
+  } catch (err) {
+    throw new Error('The backend sent an unexpected response. ' +
+      'It may still be running the previous version — deploy the new Code.gs ' +
+      'as a new version of the existing deployment.');
+  }
+  if (!data || data.ok !== true) {
+    const error = new Error((data && data.error) || 'Request failed.');
+    error.code = data && data.code;
+    throw error;
+  }
+  return data.data;
+}
+
+async function checkBackend() {
+  setBackendStatus('', 'Checking backend…');
+  try {
+    const data = await api('health');
+    if (data.version !== EXPECTED_BACKEND_VERSION) {
+      setBackendStatus('bad', 'Backend v' + data.version + ' (expected v' +
+        EXPECTED_BACKEND_VERSION + ')');
+      showMessage('The backend answered, but it is version ' + data.version +
+        ' while this page expects ' + EXPECTED_BACKEND_VERSION +
+        '. Deploy the new Code.gs as a new version of the existing deployment.', 'error');
+      return false;
+    }
+    setBackendStatus('ok', 'Backend connected · v' + data.version);
+    return true;
+  } catch (err) {
+    setBackendStatus('bad', 'Backend not reachable');
+    showMessage(err.message, 'error');
+    return false;
+  }
+}
+
+const TABS = [
+  ['student', 'tabStudent', 'panelStudent'],
+  ['pairs', 'tabPairs', 'panelPairs'],
+  ['policy', 'tabPolicy', 'panelPolicy'],
+  ['syllabus', 'tabSyllabus', 'panelSyllabus'],
+  ['admin', 'tabAdmin', 'panelAdmin']
+];
+function selectTab(which) {
+  TABS.forEach(function (tab) {
+    const active = tab[0] === which;
+    els[tab[1]].setAttribute('aria-selected', String(active));
+    els[tab[2]].classList.toggle('hidden', !active);
+    if (active) {
+      // Restart the panel entrance animation.
+      els[tab[2]].style.animation = 'none';
+      void els[tab[2]].offsetWidth;
+      els[tab[2]].style.animation = '';
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+els.tabStudent.addEventListener('click', function () {
+  selectTab('student');
+  // Reload published combinations and waiver disciplines so admin changes
+  // made in this same session (policy, waivers, publish) show immediately.
+  loadCombinations(true);
+});
+els.tabPairs.addEventListener('click', function () { selectTab('pairs'); });
+els.tabPolicy.addEventListener('click', function () { selectTab('policy'); });
+els.tabSyllabus.addEventListener('click', function () { selectTab('syllabus'); });
+els.tabAdmin.addEventListener('click', function () { selectTab('admin'); });
+document.querySelectorAll('[data-goto-admin]').forEach(function (button) {
+  button.addEventListener('click', function () { selectTab('admin'); });
+});
+
+/* --------------------------- file parsing ------------------------------- */
+/* Student transcript files are read in the browser only, never uploaded. */
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  const src = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field); field = '';
+    } else if (ch === '\n') {
+      row.push(field); field = '';
+      if (row.some(function (c) { return c.trim() !== ''; })) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  row.push(field);
+  if (row.some(function (c) { return c.trim() !== ''; })) rows.push(row);
+  return rows;
+}
+
+function rowsToObjects(rows) {
+  if (!rows.length) return [];
+  const headers = rows[0].map(function (x) {
+    return String(x || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  });
+  return rows.slice(1).map(function (r) {
+    const obj = {};
+    headers.forEach(function (header, i) { obj[header] = r[i] === undefined ? '' : String(r[i]).trim(); });
+    return obj;
+  });
+}
+
+async function readSpreadsheetFile(file) {
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.csv') || file.type === 'text/csv') {
+    return rowsToObjects(parseCsv(await file.text()));
+  }
+  if (name.endsWith('.xlsx') || name.endsWith('.xls')) {
+    if (typeof XLSX === 'undefined') {
+      throw new Error('The spreadsheet reader could not load (CDN blocked?). ' +
+        'Save the file as CSV and try again.');
+    }
+    const buffer = await file.arrayBuffer();
+    const workbook = XLSX.read(buffer, { type: 'array' });
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+    return rowsToObjects(rows.map(function (r) {
+      return r.map(function (c) { return c === null || c === undefined ? '' : String(c); });
+    }));
+  }
+  throw new Error('Unsupported file type. Use CSV, XLSX or PDF.');
+}
+
+/** Extracts plain text lines from a text-based PDF, in the browser. */
+async function readPdfLines(file) {
+  if (typeof pdfjsLib === 'undefined') {
+    throw new Error('The PDF reader could not load (CDN blocked?). ' +
+      'Enter the courses by hand or upload a CSV instead.');
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const buffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+  const lines = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    let line = '';
+    let lastY = null;
+    content.items.forEach(function (item) {
+      const y = item.transform ? Math.round(item.transform[5]) : null;
+      if (lastY !== null && y !== null && Math.abs(y - lastY) > 2) {
+        if (line.trim()) lines.push(line.trim());
+        line = '';
+      }
+      line += item.str + ' ';
+      lastY = y;
+    });
+    if (line.trim()) lines.push(line.trim());
+  }
+  if (!lines.length) {
+    throw new Error('No text could be read from this PDF. It may be a scanned ' +
+      'image — enter the courses by hand.');
+  }
+  return lines;
+}
+
+function downloadText(filename, text) {
+  const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = h('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+function normalizeCode(code) {
+  return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/* ------------------------- student: combinations ------------------------ */
+
+function filteredCombos(upTo) {
+  const steps = [
+    ['selFromUni', 'fromUniversity'], ['selToUni', 'toUniversity'],
+    ['selFromProgram', 'fromProgram'], ['selToProgram', 'toProgram'],
+    ['selFromModality', 'fromModality'], ['selToModality', 'toModality']
+  ];
+  let combos = state.combinations;
+  for (let i = 0; i < upTo; i++) {
+    const value = els[steps[i][0]].value;
+    if (value) {
+      const key = steps[i][1];
+      combos = combos.filter(function (c) { return c[key] === value; });
+    }
+  }
+  return combos;
+}
+
+function refreshComboSelects(changedIndex) {
+  const steps = [
+    ['selFromUni', 'fromUniversity'], ['selToUni', 'toUniversity'],
+    ['selFromProgram', 'fromProgram'], ['selToProgram', 'toProgram'],
+    ['selFromModality', 'fromModality'], ['selToModality', 'toModality']
+  ];
+  steps.forEach(function (step, i) {
+    if (i <= changedIndex) return;
+    const combos = filteredCombos(i);
+    fillSelect(els[step[0]], uniqueOptions(combos.map(function (c) { return c[step[1]]; })));
+    // Auto-select when only one choice remains.
+    const options = uniqueOptions(combos.map(function (c) { return c[step[1]]; }));
+    if (options.length === 1) els[step[0]].value = options[0].value;
+  });
+  updateSelectedCombo();
+}
+
+async function updateSelectedCombo(force) {
+  const combos = filteredCombos(6);
+  const allChosen = ['selFromUni', 'selToUni', 'selFromProgram', 'selToProgram',
+    'selFromModality', 'selToModality'].every(function (id) { return els[id].value; });
+  if (!state.combinations.length) {
+    els.comboInfo.textContent = 'No combination is published yet. An administrator ' +
+      'must approve every course equivalence before students can evaluate.';
+    state.combo = null;
+    return;
+  }
+  if (!allChosen || combos.length !== 1) {
+    els.comboInfo.textContent = 'Choose all six options to load the source curriculum.';
+    if (state.combo) { state.combo = null; state.sourceCourses = []; renderTickList(); }
+    return;
+  }
+  const combo = combos[0];
+  if (!force && state.combo && state.combo.mappingSetId === combo.mappingSetId) return;
+  state.combo = combo;
+  els.comboInfo.textContent = 'Loading courses…';
+  try {
+    const data = await api('getSourceCourses', { mappingSetId: combo.mappingSetId });
+    state.sourceCourses = data.courses;
+    state.gradeScale = data.gradeScale;
+    fillSelect(els.diplomaDiscipline,
+      data.diplomaDisciplines.map(function (d) { return { value: d, label: d }; }),
+      data.diplomaDisciplines.length ? 'Select discipline…' : 'No waiver rules published');
+    els.comboInfo.textContent = combo.fromUniversity + ' (' + combo.fromProgram + ', ' +
+      combo.fromModality + ') → ' + combo.toUniversity + ' (' + combo.toProgram + ', ' +
+      combo.toModality + ') · target total ' + fmtCredits(combo.targetTotalCredits) +
+      ' credits · minimum grade point ' + data.policy.minGradePoint + '.';
+    renderTickList();
+    renderReview();
+  } catch (err) {
+    showMessage(err.message, 'error');
+    els.comboInfo.textContent = 'Could not load courses for this combination.';
+  }
+}
+
+async function loadCombinations(forceCombo) {
+  const restorePlace = keepPlace();
+  try {
+    const data = await api('getOptions');
+    state.combinations = data.combinations || [];
+    refreshComboSelects(-1);
+    if (forceCombo) await updateSelectedCombo(true);
+    restorePlace();
+  } catch (err) {
+    els.comboInfo.textContent = 'Could not load published combinations.';
+    showMessage(err.message, 'error');
+  }
+}
+
+['selFromUni', 'selToUni', 'selFromProgram', 'selToProgram',
+ 'selFromModality', 'selToModality'].forEach(function (id, index) {
+  els[id].addEventListener('change', function () { refreshComboSelects(index); });
+});
+
+/* --------------------------- student: entry ----------------------------- */
+
+function gradeOptions() {
+  const letters = state.gradeScale.length
+    ? state.gradeScale.map(function (g) { return g.letter; }) : DEFAULT_GRADES;
+  return letters.map(function (g) { return { value: g, label: g }; });
+}
+
+function setMethod(which) {
+  [['methodTick', 'tickPanel'], ['methodUpload', 'uploadPanel'],
+   ['methodPaste', 'pastePanel']].forEach(function (pair) {
+    const active = pair[0] === which;
+    els[pair[0]].setAttribute('aria-pressed', String(active));
+    els[pair[1]].classList.toggle('hidden', !active);
+  });
+}
+els.methodTick.addEventListener('click', function () { setMethod('methodTick'); });
+els.methodUpload.addEventListener('click', function () { setMethod('methodUpload'); });
+els.methodPaste.addEventListener('click', function () { setMethod('methodPaste'); });
+
+function renderTickList() {
+  const query = els.courseSearch.value.trim().toLowerCase();
+  const tickedBefore = {};
+  els.tickList.querySelectorAll('input[type="checkbox"]:checked').forEach(function (box) {
+    const grade = els.tickList.querySelector(
+      'select[data-grade-for="' + box.dataset.courseId + '"]');
+    tickedBefore[box.dataset.courseId] = grade ? grade.value : '';
+  });
+  els.tickList.textContent = '';
+  if (!state.sourceCourses.length) {
+    els.tickList.appendChild(h('p', 'muted', 'Choose a published combination first.'));
+    return;
+  }
+  let shown = 0;
+  state.sourceCourses.forEach(function (course) {
+    if (query && (course.code + ' ' + course.title).toLowerCase().indexOf(query) === -1) return;
+    shown++;
+    const row = h('div', 'tick-row');
+    const checkbox = h('input');
+    checkbox.type = 'checkbox';
+    checkbox.dataset.courseId = course.id;
+    checkbox.setAttribute('aria-label', 'Completed ' + course.code);
+    const label = h('div');
+    label.appendChild(h('strong', '', course.code));
+    label.appendChild(document.createTextNode(' — ' + course.title + ' '));
+    label.appendChild(badge(fmtCredits(course.credit) + ' cr'));
+    label.appendChild(badge(course.type));
+    const grade = h('select');
+    grade.dataset.gradeFor = course.id;
+    grade.setAttribute('aria-label', 'Grade for ' + course.code);
+    fillSelect(grade, gradeOptions(), 'Grade…');
+    if (tickedBefore.hasOwnProperty(course.id)) {
+      checkbox.checked = true;
+      grade.value = tickedBefore[course.id];
+    }
+    row.appendChild(checkbox);
+    row.appendChild(label);
+    row.appendChild(grade);
+    els.tickList.appendChild(row);
+  });
+  if (!shown) els.tickList.appendChild(h('p', 'muted', 'No courses match your search.'));
+}
+els.courseSearch.addEventListener('input', renderTickList);
+
+function addReviewRows(rows) {
+  let added = 0;
+  rows.forEach(function (r) {
+    const duplicate = r.courseId && state.reviewRows.some(function (x) {
+      return x.courseId === r.courseId && x.grade === r.grade;
+    });
+    if (duplicate) return;
+    state.reviewRows.push(r);
+    added++;
+  });
+  renderReview();
+  return added;
+}
+
+els.addTickedBtn.addEventListener('click', function () {
+  clearMessage();
+  const rows = [];
+  let missingGrade = 0;
+  els.tickList.querySelectorAll('input[type="checkbox"]:checked').forEach(function (box) {
+    const course = state.sourceCourses.find(function (c) { return c.id === box.dataset.courseId; });
+    const gradeSelect = els.tickList.querySelector(
+      'select[data-grade-for="' + box.dataset.courseId + '"]');
+    if (!course) return;
+    if (!gradeSelect.value) { missingGrade++; return; }
+    rows.push({ courseId: course.id, code: course.code, title: course.title,
+      credit: course.credit, grade: gradeSelect.value });
+  });
+  if (!rows.length && !missingGrade) {
+    showMessage('Tick at least one completed course first.', 'error');
+    return;
+  }
+  if (missingGrade) {
+    showMessage(missingGrade + ' ticked course(s) had no grade and were skipped.', 'info');
+  }
+  generateReport(rows);
+});
+
+function matchSourceCourse(code, title) {
+  if (code) {
+    const byCode = state.sourceCourses.find(function (c) {
+      return normalizeCode(c.code) === normalizeCode(code);
+    });
+    if (byCode) return byCode;
+  }
+  if (title) {
+    const wanted = String(title).trim().toLowerCase();
+    return state.sourceCourses.find(function (c) {
+      return c.title.trim().toLowerCase() === wanted;
+    }) || null;
+  }
+  return null;
+}
+
+function studentRowsFromObjects(objects) {
+  const rows = [];
+  const problems = [];
+  objects.forEach(function (o, i) {
+    const code = o.course_code || o.code || '';
+    const title = o.course_title || o.title || '';
+    const grade = String(o.grade || '').trim().toUpperCase();
+    if (!code && !title) return;
+    if (!grade) { problems.push('Row ' + (i + 2) + ' has no grade.'); return; }
+    const course = matchSourceCourse(code, title);
+    rows.push({
+      courseId: course ? course.id : '',
+      code: course ? course.code : code,
+      title: course ? course.title : title,
+      credit: o.credit !== '' && o.credit !== undefined ? Number(o.credit)
+        : (course ? course.credit : ''),
+      grade: grade
+    });
+  });
+  return { rows: rows, problems: problems };
+}
+
+/**
+ * Extracts completed courses from grade-sheet / transcript text lines in
+ * many formats: "EEE 1101 Basic Electrical Engg. 3.00 A", code+title+grade
+ * columns in any order, titles without codes, and known curriculum codes
+ * anywhere on a line. Rows are pre-filled for review, never auto-evaluated.
+ */
+function studentRowsFromPdfLines(lines) {
+  const gradeRe = /(?:^|[^A-Z])(A\+|A-|A|B\+|B-|B|C\+|C|D|F)(?=$|[^A-Z0-9+\-])/g;
+  const codeRe = /\b([A-Z]{2,5})\s?(\d{4})?\s?(\d{3,4}[A-Z]?)\b/;
+  const byKey = {};
+  const rows = [];
+  function pushRow(row) {
+    const key = row.courseId || normalizeCode(row.code) ||
+      String(row.title || '').toLowerCase();
+    if (!key) return;
+    if (byKey[key]) {
+      if (!byKey[key].grade && row.grade) byKey[key].grade = row.grade;
+      return;
+    }
+    byKey[key] = row;
+    rows.push(row);
+  }
+  lines.forEach(function (line) {
+    const upper = String(line || '').toUpperCase();
+    const grades = Array.from(upper.matchAll(gradeRe)).map(function (m) { return m[1]; });
+    const grade = grades ? grades[grades.length - 1] : '';
+    const normalizedLine = normalizeCode(line);
+
+    // 1) A known curriculum course code anywhere on the line.
+    let matchedKnown = false;
+    state.sourceCourses.forEach(function (course) {
+      if (normalizedLine.indexOf(normalizeCode(course.code)) === -1) return;
+      matchedKnown = true;
+      pushRow({ courseId: course.id, code: course.code, title: course.title,
+        credit: course.credit, grade: grade });
+    });
+    if (matchedKnown) return;
+
+    // 2) A known curriculum title on the line, with a grade.
+    if (grade) {
+      const byTitle = state.sourceCourses.find(function (course) {
+        return course.title.length > 8 &&
+          upper.indexOf(course.title.toUpperCase()) !== -1;
+      });
+      if (byTitle) {
+        pushRow({ courseId: byTitle.id, code: byTitle.code,
+          title: byTitle.title, credit: byTitle.credit, grade: grade });
+        return;
+      }
+    }
+
+    // 3) Generic grade-sheet row: code + title text + credit + grade.
+    const codeMatch = upper.match(codeRe);
+    if (!codeMatch || !grade) return;
+    const code = (codeMatch[1] + ' ' +
+      (codeMatch[2] ? codeMatch[2] + ' ' : '') + codeMatch[3]).trim();
+    const numbers = (line.match(/\d+(?:\.\d+)?/g) || [])
+      .map(Number).filter(function (n) { return n > 0 && n <= 10; });
+    const credit = numbers.length ? numbers[numbers.length - 1] : '';
+    let title = line.replace(codeMatch[0], ' ')
+      .replace(/(?:^|[^A-Z])(A\+|A-|A|B\+|B-|B|C\+|C|D|F)(?=$|[^A-Z0-9+\-])/g, ' ')
+      .replace(/\d+(?:\.\d+)?/g, ' ')
+      .replace(/[^A-Za-z&()\/ -]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (title.length < 3) title = '';
+    const course = matchSourceCourse(code, title);
+    pushRow({ courseId: course ? course.id : '',
+      code: course ? course.code : code,
+      title: course ? course.title : title,
+      credit: credit !== '' ? credit : (course ? course.credit : ''),
+      grade: grade });
+  });
+  return rows;
+}
+
+
+els.studentFile.addEventListener('change', async function () {
+  const file = els.studentFile.files[0];
+  if (!file) return;
+  clearMessage();
+  if (!state.combo) {
+    showMessage('Choose a published combination first, so file rows can be matched.', 'error');
+    return;
+  }
+  try {
+    let result;
+    if (file.name.toLowerCase().endsWith('.pdf')) {
+      const lines = await readPdfLines(file);
+      const rows = studentRowsFromPdfLines(lines);
+      result = { rows: rows, problems: [] };
+      if (!rows.length) {
+        throw new Error('No curriculum course codes were found in this PDF. ' +
+          'Check it is a text transcript for the selected source university, or enter courses by hand.');
+      }
+    } else {
+      result = studentRowsFromObjects(await readSpreadsheetFile(file));
+    }
+    await generateReport(result.rows);
+  } catch (err) {
+    showMessage(err.message, 'error');
+  } finally {
+    els.studentFile.value = '';
+  }
+});
+
+els.studentTemplateBtn.addEventListener('click', function () {
+  downloadText('completed_courses_template.csv',
+    'course_code,course_title,credit,grade\nEEE 1101,Basic Electrical Engineering,3,B+\n');
+});
+
+/* Compact student flow: paste/upload/tick -> report directly, no preview. */
+
+function parseTranscriptText(text) {
+  const lines = String(text || '').split('\n')
+    .filter(function (line) { return line.trim(); });
+  const rows = [];
+  lines.forEach(function (line) {
+    const parts = parseCsv(line)[0] || [];
+    if (parts.length >= 2 && line.indexOf(',') !== -1) {
+      const grade = String(parts[parts.length - 1] || '').trim().toUpperCase();
+      if (!/^(A\+|A-|A|B\+|B-|B|C\+|C|D|F)$/.test(grade)) return;
+      const credit = parts.length >= 4 ? Number(parts[parts.length - 2]) : NaN;
+      const code = String(parts[0] || '').trim();
+      const title = parts.length >= 3 ? String(parts[1] || '').trim() : '';
+      const course = matchSourceCourse(code, title);
+      rows.push({ courseId: course ? course.id : '',
+        code: course ? course.code : code,
+        title: course ? course.title : title,
+        credit: isFinite(credit) ? credit : (course ? course.credit : ''),
+        grade: grade });
+    }
+  });
+  // Copied grade-sheet text without commas: use the grade-sheet parser.
+  return rows.length ? rows : studentRowsFromPdfLines(lines);
+}
+
+async function generateReport(rows) {
+  if (!state.combo) {
+    showMessage('Choose the From and To universities first.', 'error');
+    return;
+  }
+  const usable = (rows || []).filter(function (r) {
+    return (r.code || r.title) && r.grade &&
+      r.credit !== '' && isFinite(Number(r.credit));
+  });
+  if (!usable.length) {
+    showMessage('No readable courses found. Paste one course per line: ' +
+      'code, title, credit, grade.', 'error');
+    return;
+  }
+  if (els.diplomaCheck.checked && !els.diplomaDiscipline.value) {
+    showMessage('Choose your diploma discipline, or untick Diploma holder.', 'error');
+    return;
+  }
+  state.reviewRows = usable;
+  els.entryStatus.textContent = 'Generating report from ' + usable.length +
+    ' course(s)…';
+  try {
+    const data = await api('evaluate', {
+      mappingSetId: state.combo.mappingSetId,
+      courses: usable.map(function (r) {
+        return { courseId: r.courseId || '', code: r.code, title: r.title,
+          credit: Number(r.credit), grade: r.grade };
+      }),
+      isDiploma: els.diplomaCheck.checked,
+      diplomaDiscipline: els.diplomaCheck.checked ? els.diplomaDiscipline.value : ''
+    });
+    els.entryStatus.textContent = usable.length + ' course(s) evaluated.';
+    renderResult(data);
+  } catch (err) {
+    els.entryStatus.textContent = '';
+    showMessage(err.message, 'error');
+  }
+}
+
+els.pasteBtn.addEventListener('click', function () {
+  generateReport(parseTranscriptText(els.pasteArea.value));
+});
+els.evaluateBtn.addEventListener('click', function () {
+  generateReport(state.reviewRows);
+});
+function seeMoreToggle(button, node) {
+  button.addEventListener('click', function () {
+    const opening = node.classList.contains('hidden');
+    node.classList.toggle('hidden', !opening);
+    button.textContent = opening ? 'See Less' : 'See More';
+    button.setAttribute('aria-expanded', String(opening));
+  });
+}
+seeMoreToggle(els.comboInfoBtn, els.comboInfo);
+seeMoreToggle(els.uniListBtn, els.uniList);
+els.comboMoreBtn.addEventListener('click', function () {
+  const opening = els.comboMore.classList.contains('hidden');
+  els.comboMore.classList.toggle('hidden', !opening);
+  els.comboMoreBtn.setAttribute('aria-expanded', String(opening));
+});
+els.otherWaysBtn.addEventListener('click', function () {
+  const opening = els.otherWays.classList.contains('hidden');
+  els.otherWays.classList.toggle('hidden', !opening);
+  els.otherWaysBtn.setAttribute('aria-expanded', String(opening));
+});
+els.diplomaCheck.addEventListener('change', function () {
+  els.disciplineField.classList.toggle('hidden', !els.diplomaCheck.checked);
+});
+
+function renderReview() {
+  // No preview list in the compact flow; rows are kept only in state.
+  if (els.entryStatus && state.reviewRows.length) {
+    els.entryStatus.textContent = state.reviewRows.length + ' course(s) loaded.';
+  }
+}
+
+function renderResult(data) {
+  const c = data.combination;
+  els.resultCombo.textContent = c.fromUniversity + ' (' + c.fromProgram + ', ' +
+    c.fromModality + ') → ' + c.toUniversity + ' (' + c.toProgram + ', ' +
+    c.toModality + ')';
+  const s = data.summary;
+  els.resultSummary.textContent = '';
+  [
+    [s.exchangeableCredits, 'Total exchangeable credits'],
+    [s.transferCredits, 'of which course transfer'],
+    [s.waivedCredits, 'of which waived'],
+    [s.notExchangeableCredits, 'Not exchangeable (entered credits)'],
+    [s.remainingCredits, 'Credits still to complete of ' + fmtCredits(s.targetTotalCredits)]
+  ].forEach(function (pair) {
+    const card = h('div', 'summary-card');
+    card.appendChild(h('div', 'value', fmtCredits(pair[0])));
+    card.appendChild(h('div', 'label', pair[1]));
+    els.resultSummary.appendChild(card);
+  });
+
+  els.resultTables.textContent = '';
+  els.resultTables.appendChild(h('p', 'muted small',
+    data.exchangeable.length + ' exchanged · ' + data.waived.length +
+    ' waived · ' + data.notExchangeable.length +
+    ' not exchangeable. Full semester-wise status is in the PDF report.'));
+  els.resultNote.textContent = data.note;
+  renderReport(data);
+  els.resultCard.classList.remove('hidden');
+  els.resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+/**
+ * Semester-wise report of every target-university course with its status:
+ * Exchanged (accepted transfer), Waived (diploma waiver) or Pending
+ * (still to complete). Exported to PDF through the print dialog, which
+ * prints only this report.
+ */
+function renderReport(data) {
+  const rows = data.targetReport || [];
+  if (!rows.length) {
+    state.reportReady = false;
+    els.reportCard.classList.add('hidden');
+    return;
+  }
+  const c = data.combination;
+  els.reportCombo.textContent = c.fromUniversity + ' (' + c.fromProgram + ', ' +
+    c.fromModality + ') → ' + c.toUniversity + ' (' + c.toProgram + ', ' +
+    c.toModality + ') · generated ' + new Date().toLocaleDateString();
+  const totals = { Exchanged: 0, Waived: 0, Pending: 0 };
+  const counts = { Exchanged: 0, Waived: 0, Pending: 0 };
+  rows.forEach(function (r) {
+    totals[r.status] += r.credit;
+    counts[r.status]++;
+  });
+  els.reportSummary.textContent =
+    'Exchanged ' + fmtCredits(totals.Exchanged) + ' cr · Waived ' +
+    fmtCredits(totals.Waived) + ' cr · Pending ' +
+    fmtCredits(totals.Pending) + ' cr listed (electives: only the ' +
+    'required elective credits must be completed).';
+
+  els.reportTables.textContent = '';
+  const semesters = [];
+  rows.forEach(function (r) {
+    let group = semesters.find(function (g) { return g.key === r.semesterKey; });
+    if (!group) {
+      group = { key: r.semesterKey, label: r.semesterLabel, rows: [] };
+      semesters.push(group);
+    }
+    group.rows.push(r);
+  });
+  semesters.forEach(function (group) {
+    const electiveCount = group.rows.filter(function (r) {
+      return r.category === 'elective';
+    }).length;
+    const section = h('div', 'report-semester' +
+      (electiveCount >= group.rows.length / 2 ? ' elective-semester' : ''));
+    const subtotal = { Exchanged: 0, Waived: 0, Pending: 0 };
+    group.rows.forEach(function (r) { subtotal[r.status] += r.credit; });
+    section.appendChild(h('h3', '', group.label + ' — Exchanged ' +
+      fmtCredits(subtotal.Exchanged) + ' · Waived ' +
+      fmtCredits(subtotal.Waived) + ' · Pending ' +
+      fmtCredits(subtotal.Pending) + ' cr'));
+    section.appendChild(buildTable(
+      ['Course Code', 'Course Title', 'Credit', 'Status'],
+      group.rows.map(function (r) {
+        return [r.code,
+          r.title + (r.category === 'elective' ? ' (elective)' : ''),
+          fmtCredits(r.credit),
+          badge(r.status, r.status.toLowerCase())];
+      })));
+    els.reportTables.appendChild(section);
+  });
+  els.reportNote.textContent = data.note +
+    ' Semester is derived from the course code (for example 1101 = Year 1 Semester 1).';
+  // The semester details stay hidden until Preview or Export is pressed.
+  state.reportReady = true;
+  els.reportCard.classList.add('hidden');
+}
+
+function exportReportPdf() {
+  if (!state.reportReady) {
+    showMessage('Generate the report first, then export.', 'error');
+    return;
+  }
+  // Standalone report page: printing the app page hid the report on some
+  // phones (afterprint fired before rendering), so export opens the
+  // semester-wise report on its own page and prints that.
+  const clone = els.reportCard.cloneNode(true);
+  clone.classList.remove('hidden', 'card');
+  clone.querySelectorAll('.no-print').forEach(function (node) { node.remove(); });
+  const reportHtml = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>Credit Transfer Report</title><style>' +
+    '@page{margin:10mm}body{font-family:system-ui,sans-serif;font-size:10pt;' +
+    'line-height:1.2;color:#111;margin:0}h2{font-size:13pt;margin:0 0 2pt}' +
+    'h3{font-size:10.5pt;margin:0 0 1pt}p{margin:1pt 0;font-size:9.5pt}' +
+    'table{width:100%;border-collapse:collapse;margin:1pt 0 4pt}' +
+    'th,td{text-align:left;padding:1.5pt 4pt;font-size:10pt;' +
+    'border-bottom:1px solid #ddd;vertical-align:top}' +
+    '.badge{border:1px solid #999;border-radius:999px;padding:0 .4rem;' +
+    'font-size:8.5pt;white-space:nowrap}' +
+    '.report-semester{break-inside:avoid;margin-top:8pt}' +
+    '.report-semester.elective-semester{break-before:page;break-inside:auto}' +
+    '</style></head><body>' + clone.outerHTML +
+    '<script>window.onload=function(){setTimeout(function(){window.print();},300);};</' +
+    'script></body></html>';
+  const url = URL.createObjectURL(
+    new Blob([reportHtml], { type: 'text/html;charset=utf-8' }));
+  const win = window.open(url, '_blank');
+  if (win) {
+    showMessage('Report opened — choose “Save as PDF” in the print dialog.', 'info');
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    return;
+  }
+  // Popup blocked: show the report here and print this page instead.
+  URL.revokeObjectURL(url);
+  els.reportCard.classList.remove('hidden');
+  els.reportCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.body.classList.add('exporting-report');
+  setTimeout(function () {
+    window.print();
+    setTimeout(function () {
+      document.body.classList.remove('exporting-report');
+    }, 1000);
+  }, 350);
+}
+els.exportPdfBtn.addEventListener('click', exportReportPdf);
+els.exportPdfBtn2.addEventListener('click', exportReportPdf);
+els.closeReportBtn.addEventListener('click', function () {
+  els.reportCard.classList.add('hidden');
+});
+
+/* Compact admin tabs: one section at a time behind chip buttons. */
+function makeSectionSwitcher(container, sections) {
+  if (!container || sections.length < 2) return;
+  const bar = h('div', 'section-chips');
+  const buttons = sections.map(function (section, index) {
+    const button = h('button', '', section.label);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.addEventListener('click', function () {
+      sections.forEach(function (other, i) {
+        other.node.classList.toggle('hidden', i !== index);
+        buttons[i].setAttribute('aria-pressed', String(i === index));
+      });
+    });
+    bar.appendChild(button);
+    section.node.classList.toggle('hidden', index !== 0);
+    return button;
+  });
+  container.insertBefore(bar, sections[0].node);
+}
+(function compactAdminTabs() {
+  function cardsByHeading(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel) return [];
+    return Array.from(panel.querySelectorAll('.requires-login > .card, #adminArea > .card'))
+      .map(function (card) {
+        const heading = card.querySelector('h2');
+        return { node: card, label: heading ? heading.textContent.trim() : '' };
+      }).filter(function (s) { return s.label; });
+  }
+  const adminCards = cardsByHeading('panelAdmin')
+    .filter(function (s) { return s.label !== 'Admin login'; });
+  if (adminCards.length) {
+    makeSectionSwitcher(document.getElementById('adminArea'), adminCards);
+  }
+  const syllabusCards = cardsByHeading('panelSyllabus');
+  if (syllabusCards.length) {
+    makeSectionSwitcher(
+      document.querySelector('#panelSyllabus .requires-login'), syllabusCards);
+  }
+  // Policy: exchange policy vs waiver rules behind chips.
+  const policyCard = document.querySelector('#panelPolicy .requires-login > .card');
+  if (policyCard) {
+    const waiverHeading = Array.from(policyCard.querySelectorAll('h3'))
+      .find(function (n) { return /waiver/i.test(n.textContent); });
+    if (waiverHeading) {
+      const waiverBox = h('div');
+      let node = waiverHeading;
+      while (node) {
+        const next = node.nextSibling;
+        waiverBox.appendChild(node);
+        node = next;
+      }
+      const policyBox = h('div');
+      Array.from(policyCard.childNodes).forEach(function (child) {
+        if (child !== waiverBox) policyBox.appendChild(child);
+      });
+      policyCard.appendChild(policyBox);
+      policyCard.appendChild(waiverBox);
+      makeSectionSwitcher(policyCard, [
+        { node: policyBox, label: 'Exchange policy' },
+        { node: waiverBox, label: 'Waiver rules' }
+      ]);
+    }
+  }
+  // Course Pair: search/filter fields behind a button.
+  const pairSearchField = els.pairSearch.closest('.field');
+  const pairFilterField = els.pairFilter.closest('.field');
+  if (pairSearchField && pairFilterField) {
+    const more = h('div', 'hidden form-grid compact-grid');
+    more.style.marginTop = '10px';
+    const grid = pairSearchField.parentNode;
+    more.appendChild(pairSearchField);
+    more.appendChild(pairFilterField);
+    const toggle = btn('Search / filter', 'secondary small-btn', function () {
+      const opening = more.classList.contains('hidden');
+      more.classList.toggle('hidden', !opening);
+      toggle.setAttribute('aria-expanded', String(opening));
+    });
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.style.marginTop = '2px';
+    grid.parentNode.insertBefore(more, grid.nextSibling);
+    grid.parentNode.insertBefore(toggle, more);
+  }
+})();
+
+/* ------------------------------ admin: auth ----------------------------- */
+
+function showAdmin(email) {
+  state.loggedIn = true;
+  els.adminEmail.textContent = email;
+  els.loginCard.classList.add('hidden');
+  els.adminArea.classList.remove('hidden');
+  document.querySelectorAll('.requires-login').forEach(function (node) {
+    node.classList.remove('hidden');
+  });
+  document.querySelectorAll('.gate-card').forEach(function (node) {
+    node.classList.add('hidden');
+  });
+  // Feature tabs are visible only while the admin is logged in.
+  document.querySelectorAll('.feature-tab').forEach(function (node) {
+    node.classList.remove('hidden');
+  });
+}
+function showLogin() {
+  state.loggedIn = false;
+  els.adminArea.classList.add('hidden');
+  els.loginCard.classList.remove('hidden');
+  els.loginPassword.value = '';
+  document.querySelectorAll('.requires-login').forEach(function (node) {
+    node.classList.add('hidden');
+  });
+  document.querySelectorAll('.gate-card').forEach(function (node) {
+    node.classList.remove('hidden');
+  });
+  document.querySelectorAll('.feature-tab').forEach(function (node) {
+    node.classList.add('hidden');
+  });
+  // Students see only Student and Admin tabs; leave any feature panel.
+  if (!els.panelPairs.classList.contains('hidden') ||
+      !els.panelPolicy.classList.contains('hidden') ||
+      !els.panelSyllabus.classList.contains('hidden')) {
+    selectTab('student');
+  }
+}
+function handleAdminError(err) {
+  if (err.code === 'UNAUTHORIZED') {
+    sessionStorage.removeItem(TOKEN_KEY);
+    showLogin();
+  }
+  showMessage(err.message, 'error');
+}
+
+els.loginForm.addEventListener('submit', async function (event) {
+  event.preventDefault();
+  clearMessage();
+  const email = els.loginEmail.value.trim();
+  const password = els.loginPassword.value;
+  if (!email || !password) {
+    showMessage('Enter your email and password.', 'error');
+    return;
+  }
+  els.loginButton.disabled = true;
+  els.loginButton.textContent = 'Logging in…';
+  try {
+    const data = await api('login', { email: email, password: password });
+    sessionStorage.setItem(TOKEN_KEY, data.token);
+    els.loginPassword.value = '';
+    showAdmin(data.email);
+    await refreshAdmin();
+    showMessage('Logged in. Your session lasts up to 6 hours in this tab.', 'success');
+  } catch (err) {
+    showMessage(err.message, 'error');
+  } finally {
+    els.loginButton.disabled = false;
+    els.loginButton.textContent = 'Log in';
+  }
+});
+
+els.logoutButton.addEventListener('click', async function () {
+  clearMessage();
+  try {
+    await api('logout');
+    showMessage('Logged out.', 'success');
+  } catch (err) {
+    showMessage(err.message, 'error');
+  } finally {
+    sessionStorage.removeItem(TOKEN_KEY);
+    showLogin();
+  }
+});
+els.refreshAdminBtn.addEventListener('click', function () { refreshAdmin(); });
+
+/* ----------------------------- admin: data ------------------------------ */
+
+function uniLabel(id) {
+  const u = (state.admin.universities || []).find(function (x) { return x.id === id; });
+  return u ? u.name + (u.shortName ? ' (' + u.shortName + ')' : '') : id;
+}
+function currLabel(c) {
+  return uniLabel(c.universityId) + ' — ' + c.program + ' · ' + c.modality +
+    (c.version ? ' · ' + c.version : '') + ' (' + c.courseCount + ' courses)';
+}
+function curriculumOptions() {
+  return state.admin.curricula.map(function (c) {
+    return { value: c.id, label: currLabel(c) };
+  });
+}
+
+async function refreshAdmin() {
+  // Do not clearMessage() here: save handlers show their success toast
+  // before refreshing, and clearing it hid the confirmation. Keep the
+  // user's scroll position and focus across the rebuild.
+  const restorePlace = keepPlace();
+  try {
+    const status = await api('adminStatus');
+    showAdmin(status.email);
+    state.admin = await api('adminData');
+    renderAdmin();
+    restorePlace();
+  } catch (err) {
+    handleAdminError(err);
+    restorePlace();
+  }
+}
+
+function renderAdmin() {
+  const uniOptions = state.admin.universities.map(function (u) {
+    return { value: u.id, label: u.name + (u.shortName ? ' (' + u.shortName + ')' : '') };
+  });
+  fillSelect(els.currUni, uniOptions);
+  fillSelect(els.gradeUni, uniOptions);
+  const currOptions = curriculumOptions();
+  ['importCurr', 'matchSource', 'matchTarget', 'pairSource', 'pairTarget',
+   'policyTarget', 'waiverTarget',
+   'pubSource', 'pubTarget'].forEach(function (id) { fillSelect(els[id], currOptions); });
+  if (!els.pairSource.value && els.matchSource.value) els.pairSource.value = els.matchSource.value;
+  if (!els.pairTarget.value && els.matchTarget.value) els.pairTarget.value = els.matchTarget.value;
+  renderSeeUniOptions();
+  renderUniversities();
+  renderCurricula();
+  renderPolicy();
+  if (state.waiverCourses.length) renderWaiverSummary();
+  updatePublishStatus();
+}
+
+function renderUniversities() {
+  els.uniList.textContent = '';
+  state.admin.universities.forEach(function (u) {
+    const row = h('div', 'uni-row');
+    row.appendChild(h('span', 'uni-name',
+      u.name + (u.shortName ? ' (' + u.shortName + ')' : '') +
+''));
+    row.appendChild(btn('Edit', 'secondary small-btn', function () {
+      state.editingUniId = u.id;
+      els.uniName.value = u.name;
+      els.uniShort.value = u.shortName;
+      els.cancelUniBtn.classList.remove('hidden');
+      els.uniName.focus();
+    }));
+    row.appendChild(btn('Delete', 'danger small-btn', async function () {
+      if (!confirm('Delete university "' + u.name + '"?')) return;
+      try {
+        await api('deleteUniversity', { id: u.id });
+        showMessage('University deleted.', 'success');
+        await refreshAdmin();
+      } catch (err) { handleAdminError(err); }
+    }));
+    els.uniList.appendChild(row);
+  });
+}
+
+els.saveUniBtn.addEventListener('click', async function () {
+  clearMessage();
+  try {
+    await api('saveUniversity', {
+      id: state.editingUniId || '',
+      name: els.uniName.value.trim(),
+      shortName: els.uniShort.value.trim(),
+      active: true
+    });
+    state.editingUniId = '';
+    els.uniName.value = '';
+    els.uniShort.value = '';
+    els.cancelUniBtn.classList.add('hidden');
+    showMessage('University saved.', 'success');
+    await refreshAdmin();
+    await loadCombinations();
+  } catch (err) { handleAdminError(err); }
+});
+els.cancelUniBtn.addEventListener('click', function () {
+  state.editingUniId = '';
+  els.uniName.value = '';
+  els.uniShort.value = '';
+  els.cancelUniBtn.classList.add('hidden');
+});
+
+function renderGradeArea() {
+  // No preview: choose the university, paste the grading, save.
+  els.gradeArea.value = '';
+}
+els.gradeUni.addEventListener('change', renderGradeArea);
+els.saveGradesBtn.addEventListener('click', async function () {
+  clearMessage();
+  const scales = [];
+  els.gradeArea.value.split('\n').forEach(function (line) {
+    if (!line.trim()) return;
+    const parts = line.split(/[,\t]/);
+    scales.push({ letter: String(parts[0] || '').trim(),
+      point: Number(String(parts[1] || '').trim()) });
+  });
+  try {
+    await api('saveGradeScales', { universityId: els.gradeUni.value, scales: scales });
+    showMessage('Grade scale saved.', 'success');
+    await refreshAdmin();
+  } catch (err) { handleAdminError(err); }
+});
+
+els.currDetailsBtn.addEventListener('click', function () {
+  const opening = els.currList.classList.contains('hidden');
+  els.currList.classList.toggle('hidden', !opening);
+  els.currDetailsBtn.textContent = opening ? 'Hide Details' : 'View Details';
+  els.currDetailsBtn.setAttribute('aria-expanded', String(opening));
+});
+function renderCurricula() {
+  els.currList.textContent = '';
+  if (!state.admin.curricula.length) {
+    els.currList.appendChild(h('p', 'muted small', 'No curricula yet.'));
+    return;
+  }
+  els.currList.appendChild(buildTable(
+    ['University', 'Program', 'Modality', 'Version', 'Total credits', 'Courses', 'Actions'],
+    state.admin.curricula.map(function (c) {
+      const actions = h('span', 'row');
+      actions.appendChild(btn('Edit', 'secondary small-btn', function () {
+        state.editingCurrId = c.id;
+        els.currUni.value = c.universityId;
+        els.currProgram.value = c.program;
+        els.currModality.value = c.modality;
+        els.currVersion.value = c.version;
+        els.currTotal.value = c.totalCredits;
+        els.cancelCurrBtn.classList.remove('hidden');
+        els.currProgram.focus();
+      }));
+      actions.appendChild(btn('Delete', 'danger small-btn', async function () {
+        if (!confirm('Delete this curriculum and its courses?')) return;
+        try {
+          await api('deleteCurriculum', { id: c.id });
+          showMessage('Curriculum deleted.', 'success');
+          await refreshAdmin();
+          await loadCombinations();
+        } catch (err) { handleAdminError(err); }
+      }));
+      return [uniLabel(c.universityId), c.program, c.modality, c.version,
+        fmtCredits(c.totalCredits), c.courseCount, actions];
+    })));
+}
+
+els.saveCurrBtn.addEventListener('click', async function () {
+  clearMessage();
+  try {
+    await api('saveCurriculum', {
+      id: state.editingCurrId || '',
+      universityId: els.currUni.value,
+      program: els.currProgram.value.trim(),
+      modality: els.currModality.value.trim(),
+      version: els.currVersion.value.trim(),
+      totalCredits: Number(els.currTotal.value)
+    });
+    state.editingCurrId = '';
+    els.currProgram.value = '';
+    els.currModality.value = '';
+    els.currVersion.value = '';
+    els.currTotal.value = '';
+    els.cancelCurrBtn.classList.add('hidden');
+    showMessage('Curriculum saved.', 'success');
+    await refreshAdmin();
+    await loadCombinations();
+  } catch (err) { handleAdminError(err); }
+});
+els.cancelCurrBtn.addEventListener('click', function () {
+  state.editingCurrId = '';
+  els.cancelCurrBtn.classList.add('hidden');
+});
+
+
+/* University details extracted from the syllabus upload itself. */
+function universityFromSyllabusLines(lines) {
+  const head = (lines || []).slice(0, 80)
+    .map(function (line) { return String(line || '').trim(); })
+    .filter(Boolean);
+  let name = '';
+  let shortName = '';
+  for (const line of head) {
+    const match = line.match(/([A-Z][A-Za-z&.,' -]*University[A-Za-z&.,' -]*)/);
+    if (match && match[1].trim().length >= 12) {
+      name = match[1].replace(/\s+/g, ' ').trim()
+        .replace(/^(the|at)\s+/i, '').replace(/[.,]$/, '');
+      const paren = line.match(/\(([A-Z]{2,10})\)/);
+      if (paren) shortName = paren[1];
+      break;
+    }
+  }
+  if (!name) return null;
+  if (!shortName) {
+    shortName = name.split(/\s+/)
+      .filter(function (w) { return !/^(of|and|the|for)$/i.test(w); })
+      .map(function (w) { return w[0].toUpperCase(); }).join('');
+  }
+  let program = '';
+  let modality = 'Regular';
+  let totalCredits = 0;
+  head.forEach(function (line) {
+    if (!program) {
+      const p = line.match(/((?:B\.?\s?Sc\.?|Bachelor[^,]*?)\s+(?:in|of)\s+[A-Za-z& ()-]+)/i);
+      if (p) program = p[1].replace(/\s+/g, ' ').trim();
+    }
+    if (/diploma/i.test(line)) modality = 'Diploma-Equivalent';
+    else if (/evening/i.test(line)) modality = 'Evening';
+    const total = line.match(/total[^0-9]{0,30}(\d+(?:\.\d+)?)\s*(?:credit|cr\b)/i);
+    if (total) totalCredits = Number(total[1]);
+  });
+  return { name: name, shortName: shortName, program: program,
+    modality: modality, totalCredits: totalCredits };
+}
+
+async function ensureExtractedCurriculum() {
+  const extracted = state.extractedUniversity;
+  if (!extracted) return '';
+  await refreshAdmin();
+  let uni = state.admin.universities.find(function (u) {
+    return u.name.toLowerCase() === extracted.name.toLowerCase() ||
+      (extracted.shortName && u.shortName &&
+        u.shortName.toLowerCase() === extracted.shortName.toLowerCase());
+  });
+  if (!uni) {
+    const saved = await api('saveUniversity', {
+      id: '', name: extracted.name, shortName: extracted.shortName,
+      active: true
+    });
+    uni = saved.university;
+  }
+  const program = extracted.program || 'B.Sc. in EEE';
+  let curr = state.admin.curricula.find(function (c) {
+    return c.universityId === uni.id &&
+      c.program.toLowerCase() === program.toLowerCase() &&
+      c.modality.toLowerCase() === extracted.modality.toLowerCase();
+  });
+  if (!curr) {
+    const courseTotal = state.importRows.reduce(function (sum, r) {
+      return sum + (Number(r.credit) || 0);
+    }, 0);
+    const savedCurr = await api('saveCurriculum', {
+      id: '', universityId: uni.id, program: program,
+      modality: extracted.modality, version: '',
+      totalCredits: extracted.totalCredits || courseTotal || 1
+    });
+    curr = savedCurr.curriculum;
+  }
+  await refreshAdmin();
+  els.importCurr.value = curr.id;
+  return curr.id;
+}
+
+/* --------------------------- admin: import ------------------------------ */
+
+function courseRowsFromObjects(objects) {
+  return objects.map(function (o) {
+    return {
+      code: o.course_code || o.code || '',
+      title: o.course_title || o.title || '',
+      credit: o.credit === '' || o.credit === undefined ? '' : Number(o.credit),
+      type: o.type || 'Theory',
+      contents: o.contents || o.content || '',
+      category: o.category || 'core'
+    };
+  }).filter(function (r) { return r.code || r.title; });
+}
+
+/**
+ * Extracts courses from syllabus PDF text lines in common formats:
+ * "EEE 1101 Basic Electrical Engineering 3.0" tables, and outline blocks
+ * with "Course Code: …", "Course Title: …", "Credit Hours: 3" followed by
+ * contents lines. Result is an editable preview, never imported blindly.
+ */
+function courseRowsFromPdfLines(lines) {
+  const rows = [];
+  const byCode = {};
+  const codeRe = /\b([A-Z]{2,5})\s?(\d{4})?\s?(\d{3,4}[A-Z]?)\b/;
+  let pending = null; // outline block being assembled
+  function cleanTitle(text) {
+    return String(text || '').replace(/^[\s:.\-]+/, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function addRow(row) {
+    if (!row.code || !row.title) return;
+    const key = normalizeCode(row.code);
+    if (byCode[key]) {
+      const old = byCode[key];
+      if ((row.contents || '').length > (old.contents || '').length) {
+        old.contents = row.contents;
+      }
+      if (old.credit === '' && row.credit !== '') old.credit = row.credit;
+      return;
+    }
+    byCode[key] = row;
+    rows.push(row);
+  }
+  function flushPending() {
+    if (pending) addRow(pending);
+    pending = null;
+  }
+  lines.forEach(function (rawLine) {
+    const line = String(rawLine || '').trim();
+    if (!line) return;
+    const upper = line.toUpperCase();
+
+    const codeLabel = line.match(/course\s*code\s*[:\-]?\s*(.+)$/i);
+    const titleLabel = line.match(/course\s*(?:title|name)\s*[:\-]?\s*(.+)$/i);
+    const creditLabel = line.match(
+      /(?:credit\s*hours?|credits?|ch)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+    if (codeLabel) {
+      flushPending();
+      const m = codeLabel[1].toUpperCase().match(codeRe);
+      pending = { code: m ? (m[1] + ' ' + (m[2] ? m[2] + ' ' : '') + m[3]).trim()
+          : cleanTitle(codeLabel[1]),
+        title: '', credit: '', type: 'Theory', contents: '', category: 'core' };
+      return;
+    }
+    if (titleLabel && pending) {
+      pending.title = cleanTitle(titleLabel[1]);
+      pending.type = /lab|sessional|practical/i.test(pending.title) ? 'Lab' : 'Theory';
+      return;
+    }
+    if (creditLabel && pending && pending.credit === '') {
+      pending.credit = Number(creditLabel[1]);
+      // A credit line may also carry the title before it.
+      return;
+    }
+    if (/^(course\s*)?(contents?|syllabus|topics?)\s*[:\-]?$/i.test(line)) return;
+    if (/^(references?|text\s*books?|recommended\s*books?)\b/i.test(line)) {
+      flushPending();
+      return;
+    }
+
+    // Table row: CODE Title ... credit at the end (or Credit: n inside).
+    const codeMatch = upper.match(codeRe);
+    const startsWithCode = codeMatch && upper.indexOf(codeMatch[0]) <= 2;
+    if (startsWithCode) {
+      const code = (codeMatch[1] + ' ' +
+        (codeMatch[2] ? codeMatch[2] + ' ' : '') + codeMatch[3]).trim();
+      let rest = line.slice(line.toUpperCase().indexOf(codeMatch[0]) +
+        codeMatch[0].length).trim();
+      let credit = '';
+      const creditInside = rest.match(
+        /(?:credit\s*hours?|credits?)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      if (creditInside) {
+        credit = Number(creditInside[1]);
+        rest = rest.replace(creditInside[0], ' ').trim();
+      } else {
+        const tail = rest.match(/(\d+(?:\.\d+)?)\s*$/);
+        if (tail && Number(tail[1]) <= 10) {
+          credit = Number(tail[1]);
+          rest = rest.slice(0, tail.index).trim();
+        }
+      }
+      const title = cleanTitle(rest.replace(/[\d.]+$/, ''));
+      if (title.length >= 3) {
+        flushPending();
+        pending = { code: code, title: title, credit: credit,
+          type: /lab|sessional|practical/i.test(title) ? 'Lab' : 'Theory',
+          contents: '', category: 'core' };
+        return;
+      }
+      // Code-only line: title is probably the next line.
+      flushPending();
+      pending = { code: code, title: '', credit: credit, type: 'Theory',
+        contents: '', category: 'core' };
+      return;
+    }
+
+    if (pending && !pending.title && line.length >= 3 && line.length <= 120 &&
+        !/^\d+$/.test(line)) {
+      pending.title = cleanTitle(line);
+      pending.type = /lab|sessional|practical/i.test(line) ? 'Lab' : 'Theory';
+      return;
+    }
+    if (pending && pending.title && line.length > 25) {
+      pending.contents = (pending.contents ? pending.contents + ' ' : '') + line;
+      if (pending.contents.length > 8000) {
+        pending.contents = pending.contents.slice(0, 8000);
+      }
+    }
+  });
+  flushPending();
+  return rows;
+}
+
+
+function renderImportPreview() {
+  els.importPreview.textContent = '';
+  els.importBtn.disabled = !state.importRows.length;
+  if (!state.importRows.length) return;
+  const problems = [];
+  state.importRows.forEach(function (r, i) {
+    if (!r.code) problems.push('Row ' + (i + 1) + ': missing code');
+    if (!r.title) problems.push('Row ' + (i + 1) + ': missing title');
+    if (r.credit === '' || !isFinite(Number(r.credit))) {
+      problems.push('Row ' + (i + 1) + ': missing/invalid credit');
+    }
+  });
+  els.importPreview.appendChild(h('p', 'muted',
+    state.importRows.length + ' course(s) previewed. Edit any cell, then import.' +
+    (problems.length ? ' Problems: ' + problems.join('; ') : '')));
+  const rows = state.importRows.map(function (r, index) {
+    function input(value, field, type) {
+      const node = h(type === 'textarea' ? 'textarea' : 'input');
+      if (type !== 'textarea') node.type = type || 'text';
+      node.value = value === null || value === undefined ? '' : String(value);
+      node.setAttribute('aria-label', field);
+      node.addEventListener('input', function () {
+        state.importRows[index][field] = field === 'credit'
+          ? (node.value === '' ? '' : Number(node.value)) : node.value;
+      });
+      return node;
+    }
+    const remove = btn('Remove', 'danger small-btn', function () {
+      state.importRows.splice(index, 1);
+      renderImportPreview();
+    });
+    return [input(r.code, 'code'), input(r.title, 'title'),
+      input(r.credit, 'credit', 'number'), input(r.type, 'type'),
+      input(r.category, 'category'), input(r.contents, 'contents', 'textarea'), remove];
+  });
+  els.importPreview.appendChild(buildTable(
+    ['Code', 'Title', 'Credit', 'Type', 'Category', 'Contents', ''], rows));
+}
+
+els.importFile.addEventListener('change', async function () {
+  const file = els.importFile.files[0];
+  if (!file) return;
+  clearMessage();
+  try {
+    if (file.name.toLowerCase().endsWith('.pdf')) {
+      const lines = await readPdfLines(file);
+      state.extractedUniversity = universityFromSyllabusLines(lines);
+      els.extractedUniInfo.textContent = state.extractedUniversity
+        ? 'University: ' + state.extractedUniversity.name +
+          (state.extractedUniversity.shortName
+            ? ' (' + state.extractedUniversity.shortName + ')' : '') +
+          (state.extractedUniversity.program
+            ? ' · ' + state.extractedUniversity.program : '') +
+          ' · ' + state.extractedUniversity.modality
+        : '';
+      state.importRows = courseRowsFromPdfLines(lines);
+      if (!state.importRows.length) {
+        throw new Error('No course rows could be recognised in this PDF. ' +
+          'Import a CSV/XLSX instead, or paste CSV below.');
+      }
+      showMessage('PDF text extracted into ' + state.importRows.length +
+        ' preview row(s). Check every row — PDF extraction is imperfect.', 'info');
+    } else {
+      state.importRows = courseRowsFromObjects(await readSpreadsheetFile(file));
+      showMessage(state.importRows.length + ' course(s) read from the file. ' +
+        'Check the preview, then import.', 'success');
+    }
+    renderImportPreview();
+  } catch (err) {
+    showMessage(err.message, 'error');
+  } finally {
+    els.importFile.value = '';
+  }
+});
+
+els.parseImportBtn.addEventListener('click', function () {
+  clearMessage();
+  state.importRows = courseRowsFromObjects(rowsToObjects(parseCsv(els.importPaste.value)));
+  if (!state.importRows.length) {
+    showMessage('No course rows found in the pasted CSV. Include the header row.', 'error');
+    return;
+  }
+  renderImportPreview();
+  showMessage(state.importRows.length + ' course(s) previewed.', 'success');
+});
+
+els.importTemplateBtn.addEventListener('click', function () {
+  downloadText('curriculum_courses_template.csv',
+    'course_code,course_title,credit,type,contents,category\n' +
+    'EEE 1101,Basic Electrical Engineering,3,Theory,"Circuit laws, nodal and mesh analysis",core\n' +
+    'EEE 1102,Basic Electrical Engineering Lab,1,Lab,"Laboratory experiments",core\n');
+});
+
+els.importBtn.addEventListener('click', async function () {
+  clearMessage();
+  if (!els.importCurr.value && state.extractedUniversity) {
+    try { await ensureExtractedCurriculum(); }
+    catch (err) { handleAdminError(err); return; }
+  }
+  if (!els.importCurr.value) {
+    showMessage('Choose the curriculum to import into.', 'error');
+    return;
+  }
+  if (els.importMode.value === 'replace' &&
+      !confirm('Replace ALL courses in this curriculum? Existing decisions ' +
+        'for it will be cleared and published sets unpublished.')) return;
+  els.importBtn.disabled = true;
+  try {
+    const data = await api('importCourses', {
+      curriculumId: els.importCurr.value,
+      mode: els.importMode.value,
+      courses: state.importRows
+    });
+    showMessage('Imported ' + data.imported + ' course(s)' +
+      (data.skipped ? ', skipped ' + data.skipped + ' existing code(s)' : '') +
+      '. Curriculum now has ' + data.totalInCurriculum + ' course(s).', 'success');
+    state.importRows = [];
+    renderImportPreview();
+    await refreshAdmin();
+    await loadCombinations();
+  } catch (err) {
+    handleAdminError(err);
+  } finally {
+    els.importBtn.disabled = !state.importRows.length;
+  }
+});
+
+/* --------------------- syllabus tab: see + manual add ------------------- */
+
+function renderSeeUniOptions() {
+  if (!state.admin) return;
+  const query = els.seeUniSearch.value.trim().toLowerCase();
+  const previous = els.seeUni.value;
+  const options = state.admin.universities
+    .filter(function (u) {
+      return !query || (u.name + ' ' + (u.shortName || ''))
+        .toLowerCase().indexOf(query) !== -1;
+    })
+    .map(function (u) {
+      return { value: u.id, label: u.name + (u.shortName ? ' (' + u.shortName + ')' : '') };
+    });
+  fillSelect(els.seeUni, options,
+    options.length ? 'Choose university…' : 'No university matches your search');
+  if (previous && options.some(function (o) { return o.value === previous; })) {
+    els.seeUni.value = previous;
+  }
+  renderSeeCurrOptions();
+}
+function renderSeeCurrOptions() {
+  if (!state.admin) return;
+  const previous = els.seeCurr.value;
+  const options = state.admin.curricula
+    .filter(function (c) { return c.universityId === els.seeUni.value; })
+    .map(function (c) {
+      return { value: c.id, label: c.program + ' · ' + c.modality +
+        (c.version ? ' · ' + c.version : '') + ' (' + c.courseCount + ' courses)' };
+    });
+  fillSelect(els.seeCurr, options,
+    options.length ? 'Choose program / modality…' : 'No curriculum for this university yet');
+  if (previous && options.some(function (o) { return o.value === previous; })) {
+    els.seeCurr.value = previous;
+  }
+}
+els.seeUniSearch.addEventListener('input', renderSeeUniOptions);
+els.seeUni.addEventListener('change', function () {
+  renderSeeCurrOptions();
+  state.seeCourses = [];
+  state.seeShowAll = false;
+  renderSeeList();
+});
+els.seeCurr.addEventListener('change', function () {
+  state.seeShowAll = false;
+  loadSeeSyllabus();
+});
+els.seeCourseSearch.addEventListener('input', function () {
+  state.seeShowAll = false;
+  renderSeeList();
+});
+els.seeShowAllBtn.addEventListener('click', function () {
+  state.seeShowAll = true;
+  renderSeeList();
+});
+
+async function loadSeeSyllabus() {
+  if (!els.seeCurr.value) { state.seeCourses = []; renderSeeList(); return; }
+  els.seeSummary.textContent = 'Loading syllabus…';
+  try {
+    const data = await api('listCourses', { curriculumId: els.seeCurr.value });
+    state.seeCourses = data.courses;
+    renderSeeList();
+  } catch (err) { handleAdminError(err); }
+}
+function renderSeeList() {
+  els.seeList.textContent = '';
+  if (!state.seeCourses.length) {
+    els.seeSummary.textContent = els.seeCurr.value
+      ? 'No courses in this curriculum yet. Add them below.'
+      : 'Choose a university and program/modality to see its syllabus.';
+    return;
+  }
+  const totalCredits = state.seeCourses.reduce(function (sum, c) {
+    return sum + c.credit;
+  }, 0);
+  const query = els.seeCourseSearch.value.trim().toLowerCase();
+  if (!query && !state.seeShowAll) {
+    // Do not dump every course on selection; wait for a search.
+    els.seeSummary.textContent = state.seeCourses.length + ' course(s), ' +
+      fmtCredits(totalCredits) + ' credits in this syllabus. ' +
+      'Search by course code or title above to see matching courses, ' +
+      'or press Show all courses.';
+    return;
+  }
+  els.seeSummary.textContent = state.seeCourses.length + ' course(s), ' +
+    fmtCredits(totalCredits) + ' credits in total. Click a course for contents.';
+  let shown = 0;
+  state.seeCourses.forEach(function (course) {
+    if (query && (course.code + ' ' + course.title).toLowerCase()
+        .indexOf(query) === -1) return;
+    shown++;
+    const box = h('div', 'see-course');
+    const title = h('button', 'pair-title', course.code + ' — ' + course.title);
+    title.type = 'button';
+    const meta = h('div');
+    meta.appendChild(badge(fmtCredits(course.credit) + ' credit hours'));
+    meta.appendChild(badge(course.type));
+    meta.appendChild(badge(course.category));
+    const contents = h('div', 'contents hidden',
+      course.contents || '(no contents recorded)');
+    contents.style.marginTop = '8px';
+    contents.style.whiteSpace = 'pre-wrap';
+    title.addEventListener('click', function () {
+      contents.classList.toggle('hidden');
+    });
+    box.appendChild(title);
+    box.appendChild(meta);
+    box.appendChild(contents);
+    els.seeList.appendChild(box);
+  });
+  if (!shown) els.seeList.appendChild(h('p', 'muted', 'No courses match your search.'));
+}
+
+els.addManualCourseBtn.addEventListener('click', async function () {
+  if (!els.importCurr.value) {
+    showMessage('Choose the curriculum in Add Syllabus first.', 'error');
+    return;
+  }
+  const course = {
+    code: els.manualCode.value.trim(),
+    title: els.manualTitle.value.trim(),
+    credit: els.manualCredit.value === '' ? '' : Number(els.manualCredit.value),
+    type: els.manualType.value,
+    category: els.manualCategory.value,
+    contents: els.manualContents.value.trim()
+  };
+  if (!course.code || !course.title || course.credit === '' ||
+      !isFinite(course.credit)) {
+    showMessage('Enter course code, title and credit hours.', 'error');
+    return;
+  }
+  els.addManualCourseBtn.disabled = true;
+  try {
+    const data = await api('addCourse',
+      { curriculumId: els.importCurr.value, course: course });
+    showMessage('Added ' + data.course.code + ' — ' + data.course.title +
+      '. Curriculum now has ' + data.totalInCurriculum + ' course(s).', 'success');
+    els.manualCode.value = '';
+    els.manualTitle.value = '';
+    els.manualCredit.value = '';
+    els.manualContents.value = '';
+    await refreshAdmin();
+    if (els.seeCurr.value === els.importCurr.value) await loadSeeSyllabus();
+    await loadCombinations(true);
+  } catch (err) {
+    handleAdminError(err);
+  } finally {
+    els.addManualCourseBtn.disabled = false;
+  }
+});
+
+/* --------------------------- admin: matching ---------------------------- */
+
+function matchPair() {
+  return { sourceCurriculumId: els.matchSource.value,
+    targetCurriculumId: els.matchTarget.value };
+}
+
+els.runMatchBtn.addEventListener('click', async function () {
+  clearMessage();
+  if (!els.matchSource.value || !els.matchTarget.value) {
+    showMessage('Choose source and target curricula first.', 'error');
+    return;
+  }
+  if (els.matchSource.value === els.matchTarget.value) {
+    showMessage('Source and target curriculum must be different.', 'error');
+    return;
+  }
+  els.runMatchBtn.disabled = true;
+  els.runMatchBtn.textContent = 'Matching…';
+  try {
+    state.match = await api('suggestMatches', Object.assign(matchPair(), {
+      titleWeight: Number(els.titleWeight.value),
+      contentWeight: Number(els.contentWeight.value),
+      threshold: Number(els.threshold.value)
+    }));
+    els.pubSource.value = els.matchSource.value;
+    els.pubTarget.value = els.matchTarget.value;
+    els.pairSource.value = els.matchSource.value;
+    els.pairTarget.value = els.matchTarget.value;
+    els.matchDetail.textContent = '';
+    state.matchFocusId = '';
+    renderMatch();
+    updatePublishStatus();
+  } catch (err) {
+    handleAdminError(err);
+  } finally {
+    els.runMatchBtn.disabled = false;
+    els.runMatchBtn.textContent = 'Run matching suggestions';
+  }
+});
+els.matchFilter.addEventListener('change', renderMatch);
+
+function renderMatch(options) {
+  const data = state.match;
+  const preserveScroll = options && options.preserveScroll;
+  const scrollY = window.scrollY;
+  els.matchList.textContent = '';
+  // The detail panel is intentionally not cleared here: removing it above
+  // the list would shift everything and lose the admin's place.
+  if (!data) return;
+  const p = data.progress;
+  els.matchProgress.textContent = 'Decided ' + p.decided + ' of ' + p.total +
+    ' source courses · set status: ' + data.mappingSet.status +
+    ' · weights title ' + data.weights.titleWeight + ' / contents ' +
+    data.weights.contentWeight + ' · threshold ' + data.weights.threshold + '.';
+  els.matchProgressBar.classList.remove('hidden');
+  els.matchProgressBar.value = p.total ? Math.round(100 * p.decided / p.total) : 0;
+
+  // Warn when two source courses are decided onto the same target course:
+  // it can only be counted once in a student evaluation.
+  const targetUse = {};
+  data.items.forEach(function (item) {
+    if (item.decision && item.decision.targetCourseId) {
+      targetUse[item.decision.targetCourseId] =
+        (targetUse[item.decision.targetCourseId] || 0) + 1;
+    }
+  });
+  state.matchTargetUse = targetUse;
+
+  const filter = els.matchFilter.value;
+  data.items.forEach(function (item) {
+    if (filter === 'decided' && !item.decision) return;
+    if (filter === 'undecided' && item.decision) return;
+    els.matchList.appendChild(matchCard(item));
+  });
+  if (!els.matchList.children.length) {
+    els.matchList.appendChild(h('p', 'muted', 'No courses in this filter.'));
+  }
+  if (preserveScroll) {
+    // Put the page back exactly where it was, then make sure the marked
+    // next course is visible without a jump to the top.
+    window.scrollTo(0, scrollY);
+    requestAnimationFrame(function () {
+      window.scrollTo(0, scrollY);
+      const marked = els.matchList.querySelector('.match-card.left-off');
+      if (marked) {
+        const rect = marked.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > window.innerHeight - 120) {
+          marked.scrollIntoView({ block: 'center' });
+        }
+        const firstButton = marked.querySelector('button');
+        if (firstButton) firstButton.focus({ preventScroll: true });
+      }
+    });
+  }
+}
+
+function targetCourseById(id) {
+  return (state.match.targetCourses || []).find(function (c) { return c.id === id; });
+}
+
+function matchCard(item) {
+  const isLeftOff = state.matchFocusId === item.source.id;
+  const card = h('div', 'match-card ' + (item.decision ? 'decided' : 'undecided') +
+    (isLeftOff ? ' left-off' : ''));
+  card.dataset.sourceId = item.source.id;
+  const title = h('p');
+  title.appendChild(h('strong', '', item.source.code + ' — ' + item.source.title));
+  title.appendChild(document.createTextNode(' '));
+  title.appendChild(badge(fmtCredits(item.source.credit) + ' cr'));
+  title.appendChild(badge(item.source.type));
+  if (isLeftOff) title.appendChild(badge('▶ Next — you left off here', 'ok'));
+  if (item.decision) {
+    const target = targetCourseById(item.decision.targetCourseId);
+    title.appendChild(badge(item.decision.matchType === 'no_equivalent'
+      ? 'No equivalent'
+      : item.decision.matchType + ': ' + (target ? target.code : item.decision.targetCourseId), 'ok'));
+    if (item.decision.targetCourseId && state.matchTargetUse &&
+        state.matchTargetUse[item.decision.targetCourseId] > 1) {
+      title.appendChild(badge('target also chosen for another course — counts once', 'warn'));
+    }
+  } else {
+    title.appendChild(badge('undecided', 'warn'));
+  }
+  card.appendChild(title);
+
+  const noteInput = h('input');
+  noteInput.type = 'text';
+  noteInput.placeholder = 'Optional note';
+  noteInput.value = item.decision ? item.decision.note : '';
+  noteInput.setAttribute('aria-label', 'Decision note');
+
+  async function decide(matchType, targetCourseId, score) {
+    // Prevent double-clicks while saving; the list rebuilds on success.
+    card.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    try {
+      const data = await api('saveDecision', Object.assign(matchPair(), {
+        sourceCourseId: item.source.id,
+        targetCourseId: targetCourseId || '',
+        matchType: matchType,
+        score: score === undefined ? '' : score,
+        note: noteInput.value.trim()
+      }));
+      item.decision = { targetCourseId: targetCourseId || '', matchType: matchType,
+        score: score === undefined ? '' : score, note: noteInput.value.trim() };
+      state.match.progress = data.progress;
+      if (state.match.mappingSet.status === 'published') {
+        state.match.mappingSet.status = 'draft';
+        showMessage('Decision saved. The set was unpublished because a decision ' +
+          'changed — publish again when ready.', 'info');
+        await loadCombinations();
+      } else {
+        showMessage('Decision saved. Decided ' + data.progress.decided +
+          ' of ' + data.progress.total + '.', 'success');
+      }
+      // Mark the next undecided course after this one (wrapping to the
+      // first undecided) so it is obvious where to continue, and rebuild
+      // the list without moving the page.
+      const items = state.match.items;
+      const at = items.findIndex(function (x) { return x.source.id === item.source.id; });
+      let next = null;
+      for (let k = 1; k <= items.length; k++) {
+        const candidate = items[(at + k) % items.length];
+        if (!candidate.decision) { next = candidate; break; }
+      }
+      state.matchFocusId = next ? next.source.id : '';
+      renderMatch({ preserveScroll: true });
+      updatePublishStatus();
+    } catch (err) {
+      card.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+      handleAdminError(err);
+    }
+  }
+
+  if (!item.suggestions.length) {
+    card.appendChild(h('p', 'muted',
+      'No suggestion above the threshold. Pick another course below or mark No equivalent.'));
+  }
+  item.suggestions.forEach(function (s) {
+    const box = h('div', 'suggestion');
+    const head = h('p');
+    head.appendChild(h('strong', '', s.target.code + ' — ' + s.target.title));
+    head.appendChild(document.createTextNode(' '));
+    head.appendChild(badge('score ' + Math.round(s.score * 100) + '%'));
+    head.appendChild(badge(fmtCredits(s.target.credit) + ' cr'));
+    if (s.exact) head.appendChild(badge('exact title + type', 'ok'));
+    s.flags.forEach(function (f) { head.appendChild(badge(f, 'warn')); });
+    box.appendChild(head);
+    box.appendChild(h('p', 'muted small',
+      'Title similarity ' + Math.round(s.titleSimilarity * 100) +
+      '% · contents similarity ' + Math.round(s.contentSimilarity * 100) + '%' +
+      (s.sharedTerms.length ? ' · shared terms: ' + s.sharedTerms.slice(0, 15).join(', ') : '')));
+    const actions = h('div', 'row');
+    actions.appendChild(btn(s.exact ? 'Accept exact' : 'Mark equivalent',
+      'small-btn', function () {
+        decide(s.exact ? 'exact' : 'equivalent', s.target.id, s.score);
+      }));
+    actions.appendChild(btn('View details', 'secondary small-btn', function () {
+      renderDetail(item.source, s);
+    }));
+    box.appendChild(actions);
+    card.appendChild(box);
+  });
+
+  const pickRow = h('div', 'row');
+  const pick = h('select');
+  pick.setAttribute('aria-label', 'Pick another target course');
+  pick.style.maxWidth = '26rem';
+  fillSelect(pick, state.match.targetCourses.map(function (c) {
+    return { value: c.id, label: c.code + ' — ' + c.title + ' (' + fmtCredits(c.credit) + ' cr)' };
+  }), 'Pick another course…');
+  if (item.decision && item.decision.targetCourseId) pick.value = item.decision.targetCourseId;
+  pickRow.appendChild(pick);
+  pickRow.appendChild(btn('Save picked course', 'secondary small-btn', function () {
+    if (!pick.value) { showMessage('Pick a target course first.', 'error'); return; }
+    decide('equivalent', pick.value, '');
+  }));
+  pickRow.appendChild(btn('No equivalent', 'danger small-btn', function () {
+    decide('no_equivalent', '', '');
+  }));
+  card.appendChild(pickRow);
+  const noteField = h('div', 'field');
+  noteField.style.marginTop = '10px';
+  noteField.appendChild(noteInput);
+  card.appendChild(noteField);
+  return card;
+}
+
+/** Side-by-side detail with shared content terms highlighted (textContent only). */
+function renderDetail(source, suggestion) {
+  els.matchDetail.textContent = '';
+  const card = h('div', 'card');
+  card.appendChild(h('h3', '', 'Course details — shared terms highlighted'));
+  const grid = h('div', 'detail-grid');
+  [source, suggestion.target].forEach(function (course, i) {
+    const box = h('div', 'detail-box');
+    box.appendChild(h('p', '', (i === 0 ? 'Source: ' : 'Target: ') +
+      course.code + ' — ' + course.title));
+    const meta = h('p');
+    meta.appendChild(badge(fmtCredits(course.credit) + ' cr'));
+    meta.appendChild(badge(course.type));
+    meta.appendChild(badge(course.category));
+    box.appendChild(meta);
+    const contents = h('div', 'contents');
+    const shared = {};
+    (suggestion.sharedTerms || []).forEach(function (t) { shared[t] = true; });
+    String(course.contents || '(no contents recorded)').split(/(\s+)/).forEach(function (part) {
+      const key = part.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const stem = key.length > 4 && key.slice(-1) === 's' ? key.slice(0, -1) : key;
+      if (key && (shared[key] || shared[stem])) contents.appendChild(h('mark', '', part));
+      else contents.appendChild(document.createTextNode(part));
+    });
+    box.appendChild(contents);
+    grid.appendChild(box);
+  });
+  card.appendChild(grid);
+  card.appendChild(btn('Close details — back to course', 'secondary small-btn', function () {
+    els.matchDetail.textContent = '';
+    const back = els.matchList.querySelector(
+      '.match-card[data-source-id="' + source.id + '"]');
+    if (back) {
+      back.scrollIntoView({ block: 'center' });
+      const firstButton = back.querySelector('button');
+      if (firstButton) firstButton.focus({ preventScroll: true });
+    }
+  }));
+  els.matchDetail.appendChild(card);
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+els.importDecisionsBtn.addEventListener('click', async function () {
+  clearMessage();
+  if (!els.matchSource.value || !els.matchTarget.value) {
+    showMessage('Choose source and target curricula first.', 'error');
+    return;
+  }
+  const decisions = [];
+  els.decisionPaste.value.split('\n').forEach(function (line) {
+    if (!line.trim()) return;
+    const parts = parseCsv(line)[0] || [];
+    decisions.push({ sourceCode: String(parts[0] || '').trim(),
+      targetCode: String(parts[1] || '').trim(),
+      note: String(parts[2] || '').trim() });
+  });
+  if (!decisions.length) {
+    showMessage('Paste at least one decision line first.', 'error');
+    return;
+  }
+  try {
+    const data = await api('importDecisions',
+      Object.assign(matchPair(), { decisions: decisions }));
+    showMessage('Imported ' + data.imported + ' decision(s).' +
+      (data.problems.length ? '\n' + data.problems.join('\n') : '') +
+      '\nRun matching suggestions to refresh the list.',
+      data.problems.length ? 'info' : 'success');
+    await loadCombinations();
+  } catch (err) { handleAdminError(err); }
+});
+
+/* -------------------------- admin: course pairs ------------------------- */
+/*
+ * Side-by-side comparison of every source and target course. Green rows are
+ * matched pairs; red rows have no pair (undecided, marked No equivalent, or
+ * a target course nobody is paired to). Editing a row saves through the
+ * same decision API as matching, preserving scroll position and focus.
+ */
+
+const PAIR_STOPWORDS = {};
+('a an the and or of to in on for with by at from as is are be this that ' +
+ 'introduction introductory basic basics fundamental fundamentals principle principles ' +
+ 'course students student will able understand learn learning study studies ' +
+ 'experiment experiments laboratory sessional practical observation observations ' +
+ 'using used based related different various').split(' ')
+  .forEach(function (w) { PAIR_STOPWORDS[w] = true; });
+
+function pairTokens(text) {
+  const out = {};
+  String(text || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+    .forEach(function (t) {
+      if (t.length <= 2 || PAIR_STOPWORDS[t] || /^\d+$/.test(t)) return;
+      out[t.length > 4 && t.slice(-1) === 's' ? t.slice(0, -1) : t] = true;
+    });
+  return out;
+}
+function pairSharedTerms(aText, bText) {
+  const a = pairTokens(aText);
+  const b = pairTokens(bText);
+  const shared = {};
+  Object.keys(a).forEach(function (t) { if (b[t]) shared[t] = true; });
+  return shared;
+}
+function highlightedContents(text, shared) {
+  const box = h('div', 'contents');
+  String(text || '(no contents recorded)').split(/(\s+)/).forEach(function (part) {
+    const key = part.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const stem = key.length > 4 && key.slice(-1) === 's' ? key.slice(0, -1) : key;
+    if (key && (shared[key] || shared[stem])) box.appendChild(h('mark', '', part));
+    else box.appendChild(document.createTextNode(part));
+  });
+  return box;
+}
+
+async function loadPairs(preservePlace) {
+  if (!els.pairSource.value || !els.pairTarget.value) {
+    showMessage('Choose the left (source) and right (target) curricula first.', 'error');
+    return;
+  }
+  if (els.pairSource.value === els.pairTarget.value) {
+    showMessage('Left and right curricula must be different.', 'error');
+    return;
+  }
+  const restorePlace = preservePlace ? keepPlace() : null;
+  els.loadPairsBtn.disabled = true;
+  try {
+    state.pairs = await api('getCoursePairs', {
+      sourceCurriculumId: els.pairSource.value,
+      targetCurriculumId: els.pairTarget.value
+    });
+    renderPairs();
+    if (restorePlace) restorePlace();
+  } catch (err) {
+    handleAdminError(err);
+    if (restorePlace) restorePlace();
+  } finally {
+    els.loadPairsBtn.disabled = false;
+  }
+}
+els.loadPairsBtn.addEventListener('click', function () { loadPairs(false); });
+els.pairSearch.addEventListener('input', renderPairs);
+els.pairFilter.addEventListener('change', renderPairs);
+
+function pairRows() {
+  const data = state.pairs;
+  const decisionBySource = {};
+  data.decisions.forEach(function (d) { decisionBySource[d.sourceCourseId] = d; });
+  const targetById = {};
+  data.targetCourses.forEach(function (c) { targetById[c.id] = c; });
+  const pairedTargetIds = {};
+  const rows = data.sourceCourses.map(function (source) {
+    const decision = decisionBySource[source.id] || null;
+    const target = decision && decision.targetCourseId
+      ? targetById[decision.targetCourseId] || null : null;
+    if (target) pairedTargetIds[target.id] = (pairedTargetIds[target.id] || 0) + 1;
+    return { source: source, target: target, decision: decision,
+      paired: !!target };
+  });
+  data.targetCourses.forEach(function (target) {
+    if (!pairedTargetIds[target.id]) {
+      rows.push({ source: null, target: target, decision: null, paired: false });
+    }
+  });
+  rows.forEach(function (row) {
+    row.duplicateTarget = !!(row.target && pairedTargetIds[row.target.id] > 1);
+  });
+  return rows;
+}
+
+function renderPairs() {
+  const data = state.pairs;
+  els.pairList.textContent = '';
+  if (!data) return;
+  const rows = pairRows();
+  const pairedCount = rows.filter(function (r) { return r.paired; }).length;
+  const unpairedSource = rows.filter(function (r) { return r.source && !r.paired; }).length;
+  const unpairedTarget = rows.filter(function (r) { return !r.source; }).length;
+  els.pairSummary.textContent =
+    (data.sourceLabel.shortName || data.sourceLabel.university) + ' vs ' +
+    (data.targetLabel.shortName || data.targetLabel.university) + ' · ' +
+    pairedCount + ' matched pair(s) · ' + unpairedSource +
+    ' source course(s) without a pair · ' + unpairedTarget +
+    ' target course(s) without a pair · decided ' + data.progress.decided +
+    ' of ' + data.progress.total + ' · set status: ' + data.mappingSet.status + '.';
+
+  const head = h('div', 'pair-head');
+  head.appendChild(h('span', '', data.sourceLabel.shortName || 'Source'));
+  head.appendChild(h('span', '', data.targetLabel.shortName || 'Target'));
+  head.appendChild(h('span', '', ''));
+  els.pairList.appendChild(head);
+
+  const query = els.pairSearch.value.trim().toLowerCase();
+  const filter = els.pairFilter.value;
+  let shown = 0;
+  rows.forEach(function (row) {
+    if (filter === 'paired' && !row.paired) return;
+    if (filter === 'unpaired' && row.paired) return;
+    if (query) {
+      const hay = ((row.source ? row.source.code + ' ' + row.source.title : '') + ' ' +
+        (row.target ? row.target.code + ' ' + row.target.title : '')).toLowerCase();
+      if (hay.indexOf(query) === -1) return;
+    }
+    shown++;
+    els.pairList.appendChild(pairRowElement(row));
+  });
+  if (!shown) {
+    els.pairList.appendChild(h('p', 'muted', 'No rows match this search/filter.'));
+  }
+}
+
+function pairRowElement(row) {
+  const data = state.pairs;
+  const wrap = h('div', 'pair-row ' + (row.paired ? 'paired' : 'unpaired') +
+    (row.source && state.pairFocusId === row.source.id ? ' left-off' : ''));
+  if (row.source) wrap.dataset.sourceId = row.source.id;
+
+  const detailPanel = h('div', 'pair-panel hidden');
+  const editPanel = h('div', 'pair-panel hidden');
+
+  function titleCell(course, emptyText) {
+    const cell = h('div', 'pair-cell');
+    if (!course) {
+      cell.appendChild(h('span', 'pair-empty', emptyText));
+      return cell;
+    }
+    const title = h('button', 'pair-title', course.title);
+    title.type = 'button';
+    title.setAttribute('aria-expanded', 'false');
+    title.addEventListener('click', function () {
+      const opening = detailPanel.classList.contains('hidden');
+      detailPanel.classList.toggle('hidden', !opening);
+      title.setAttribute('aria-expanded', String(opening));
+    });
+    cell.appendChild(title);
+    return cell;
+  }
+
+  const main = h('div', 'pair-main');
+  main.appendChild(titleCell(row.source, '— no source course —'));
+  const targetCell = titleCell(row.target,
+    row.decision && row.decision.matchType === 'no_equivalent'
+      ? '— No equivalent (decided) —' : '— no pair yet —');
+  if (row.paired && row.decision) {
+    targetCell.appendChild(document.createTextNode(' '));
+    targetCell.appendChild(badge(row.decision.matchType, 'ok'));
+  }
+  if (row.duplicateTarget) {
+    targetCell.appendChild(document.createTextNode(' '));
+    targetCell.appendChild(badge('target paired more than once — counts once', 'warn'));
+  }
+  main.appendChild(targetCell);
+  const editCell = h('div', 'pair-edit-cell');
+  const editBtn = btn('Edit', 'secondary small-btn', function () {
+    const opening = editPanel.classList.contains('hidden');
+    editPanel.classList.toggle('hidden', !opening);
+    if (opening) {
+      const first = editPanel.querySelector('select');
+      if (first) first.focus({ preventScroll: true });
+    }
+  });
+  editCell.appendChild(editBtn);
+  main.appendChild(editCell);
+  wrap.appendChild(main);
+
+  // Details: code, credit hours, type/category, then See Content.
+  const detailGrid = h('div', 'pair-detail-grid');
+  [[row.source, data.sourceLabel], [row.target, data.targetLabel]].forEach(function (pair) {
+    const course = pair[0];
+    const box = h('div', 'detail-box');
+    if (!course) {
+      box.appendChild(h('p', 'pair-empty', 'No course on this side.'));
+    } else {
+      box.appendChild(h('p', '', (pair[1].shortName || pair[1].university) +
+        ': ' + course.title));
+      const meta = h('p');
+      meta.appendChild(badge(course.code));
+      meta.appendChild(badge(fmtCredits(course.credit) + ' credit hours'));
+      meta.appendChild(badge(course.type));
+      meta.appendChild(badge(course.category));
+      box.appendChild(meta);
+    }
+    detailGrid.appendChild(box);
+  });
+  detailPanel.appendChild(detailGrid);
+  const contentsWrap = h('div', 'hidden');
+  contentsWrap.style.marginTop = '12px';
+  const viewMoreBtn = btn('See Content', 'secondary small-btn',
+    function () {
+      const opening = contentsWrap.classList.contains('hidden');
+      if (opening && !contentsWrap.children.length) {
+        const shared = pairSharedTerms(
+          row.source ? row.source.contents : '',
+          row.target ? row.target.contents : '');
+        const grid = h('div', 'pair-detail-grid');
+        [[row.source, data.sourceLabel], [row.target, data.targetLabel]]
+          .forEach(function (pair) {
+            const box = h('div', 'detail-box');
+            box.appendChild(h('p', '', (pair[1].shortName || pair[1].university) +
+              ' contents'));
+            box.appendChild(pair[0]
+              ? highlightedContents(pair[0].contents, shared)
+              : h('p', 'pair-empty', 'No course on this side.'));
+            grid.appendChild(box);
+          });
+        contentsWrap.appendChild(grid);
+        const sharedList = Object.keys(shared).slice(0, 30);
+        contentsWrap.appendChild(h('p', 'muted small',
+          sharedList.length
+            ? 'Similar terms marked in both contents: ' + sharedList.join(', ')
+            : 'No similar terms found in the two contents.'));
+      }
+      contentsWrap.classList.toggle('hidden', !opening);
+      viewMoreBtn.textContent = opening
+        ? 'Hide Content' : 'See Content';
+    });
+  const viewRow = h('div', 'row');
+  viewRow.style.marginTop = '12px';
+  viewRow.appendChild(viewMoreBtn);
+  detailPanel.appendChild(viewRow);
+  detailPanel.appendChild(contentsWrap);
+  wrap.appendChild(detailPanel);
+
+  // Edit: dropdowns for both sides, save keeps the admin's place.
+  const editGrid = h('div', 'form-grid');
+  const sourceField = h('div', 'field');
+  sourceField.appendChild(h('label', '', 'Left — ' +
+    (data.sourceLabel.shortName || 'source') + ' course'));
+  const sourceSelect = h('select');
+  fillSelect(sourceSelect, data.sourceCourses.map(function (c) {
+    return { value: c.id, label: c.code + ' — ' + c.title +
+      ' (' + fmtCredits(c.credit) + ' cr)' };
+  }), 'Choose source course…');
+  if (row.source) sourceSelect.value = row.source.id;
+  sourceField.appendChild(sourceSelect);
+  editGrid.appendChild(sourceField);
+
+  const targetField = h('div', 'field');
+  targetField.appendChild(h('label', '', 'Right — ' +
+    (data.targetLabel.shortName || 'target') + ' course'));
+  const targetSelect = h('select');
+  fillSelect(targetSelect, [
+    { value: '__none__', label: '— No equivalent —' },
+    { value: '__clear__', label: '— Undecided (clear decision) —' }
+  ].concat(data.targetCourses.map(function (c) {
+    return { value: c.id, label: c.code + ' — ' + c.title +
+      ' (' + fmtCredits(c.credit) + ' cr)' };
+  })), null);
+  targetSelect.value = row.target ? row.target.id
+    : (row.decision && row.decision.matchType === 'no_equivalent'
+      ? '__none__' : '__clear__');
+  targetField.appendChild(targetSelect);
+  editGrid.appendChild(targetField);
+  editPanel.appendChild(editGrid);
+
+  const noteField = h('div', 'field');
+  noteField.appendChild(h('label', '', 'Note (optional)'));
+  const noteInput = h('input');
+  noteInput.type = 'text';
+  noteInput.value = row.decision ? row.decision.note : '';
+  noteField.appendChild(noteInput);
+  editPanel.appendChild(noteField);
+
+  const editActions = h('div', 'row');
+  const saveBtn = btn('Save edit', 'small-btn', async function () {
+    const chosenSourceId = sourceSelect.value;
+    if (!chosenSourceId) {
+      showMessage('Choose a course on the left side first.', 'error');
+      return;
+    }
+    const pair = { sourceCurriculumId: els.pairSource.value,
+      targetCurriculumId: els.pairTarget.value };
+    const restorePlace = keepPlace();
+    saveBtn.disabled = true;
+    try {
+      if (targetSelect.value === '__clear__') {
+        await api('clearDecision', Object.assign({}, pair,
+          { sourceCourseId: chosenSourceId }));
+      } else {
+        const samePair = row.source && row.target &&
+          chosenSourceId === row.source.id &&
+          targetSelect.value === row.target.id;
+        await api('saveDecision', Object.assign({}, pair, {
+          sourceCourseId: chosenSourceId,
+          targetCourseId: targetSelect.value === '__none__' ? '' : targetSelect.value,
+          matchType: targetSelect.value === '__none__' ? 'no_equivalent'
+            : (samePair && row.decision ? row.decision.matchType : 'equivalent'),
+          note: noteInput.value.trim()
+        }));
+        // Moving a pair to a different source course frees the original.
+        if (row.source && row.target && chosenSourceId !== row.source.id &&
+            targetSelect.value === row.target.id) {
+          await api('clearDecision', Object.assign({}, pair,
+            { sourceCourseId: row.source.id }));
+        }
+      }
+      state.pairFocusId = chosenSourceId;
+      els.matchSource.value = els.pairSource.value;
+      els.matchTarget.value = els.pairTarget.value;
+      els.pubSource.value = els.pairSource.value;
+      els.pubTarget.value = els.pairTarget.value;
+      await refreshAdmin();
+      await loadPairs(true);
+      await loadCombinations(true);
+      restorePlace();
+      showMessage('Pair saved. Decided ' + state.pairs.progress.decided +
+        ' of ' + state.pairs.progress.total + ' source courses.', 'success');
+    } catch (err) {
+      saveBtn.disabled = false;
+      handleAdminError(err);
+      restorePlace();
+    }
+  });
+  editActions.appendChild(saveBtn);
+  editActions.appendChild(btn('Cancel', 'secondary small-btn', function () {
+    editPanel.classList.add('hidden');
+    editBtn.focus({ preventScroll: true });
+  }));
+  editPanel.appendChild(editActions);
+  wrap.appendChild(editPanel);
+  return wrap;
+}
+
+/* ------------------------ admin: policy/waivers ------------------------- */
+
+function renderPolicy() {
+  const id = els.policyTarget.value;
+  const policy = state.admin.policies && state.admin.policies[id];
+  els.minGrade.value = policy ? policy.minGradePoint : 2.5;
+  els.creditRule.value = policy ? policy.creditRule : 'gte';
+  els.maxTransfer.value = policy && policy.maxTransferCredits !== '' ? policy.maxTransferCredits : '';
+  els.maxElective.value = policy && policy.maxElectiveCredits !== '' ? policy.maxElectiveCredits : '';
+}
+els.policyTarget.addEventListener('change', renderPolicy);
+els.savePolicyBtn.addEventListener('click', async function () {
+  clearMessage();
+  try {
+    await api('savePolicy', {
+      targetCurriculumId: els.policyTarget.value,
+      minGradePoint: Number(els.minGrade.value),
+      creditRule: els.creditRule.value,
+      maxTransferCredits: els.maxTransfer.value === '' ? '' : Number(els.maxTransfer.value),
+      maxElectiveCredits: els.maxElective.value === '' ? '' : Number(els.maxElective.value)
+    });
+    await refreshAdmin();
+    await loadCombinations(true);
+    showMessage('Policy saved.', 'success');
+  } catch (err) { handleAdminError(err); }
+});
+
+function applySavedWaiverRules() {
+  const targetId = els.waiverTarget.value;
+  const discipline = els.waiverDiscipline.value.trim().toLowerCase();
+  state.waiverChecked = {};
+  ((state.admin && state.admin.waiverRules) || []).forEach(function (w) {
+    if (w.targetCurriculumId === targetId && w.active &&
+        w.diplomaDiscipline.toLowerCase() === discipline) {
+      state.waiverChecked[w.targetCourseId] = true;
+    }
+  });
+  state.waiverDirty = false;
+}
+
+async function loadWaiverCourses() {
+  const targetId = els.waiverTarget.value;
+  if (!targetId) {
+    state.waiverCourses = [];
+    state.waiverLoadedTargetId = '';
+    renderWaiverList();
+    return;
+  }
+  // Same target curriculum: never refetch and never wipe unsaved ticks.
+  // (Previously, leaving the discipline field reloaded the list and
+  // silently cleared every tick, so Save stored zero waiver rules.)
+  if (state.waiverLoadedTargetId === targetId && state.waiverCourses.length) {
+    if (!state.waiverDirty) applySavedWaiverRules();
+    renderWaiverList();
+    return;
+  }
+  try {
+    const data = await api('listCourses', { curriculumId: targetId });
+    state.waiverCourses = data.courses;
+    state.waiverLoadedTargetId = targetId;
+    applySavedWaiverRules();
+    renderWaiverList();
+  } catch (err) { handleAdminError(err); }
+}
+function renderWaiverList() {
+  const query = els.waiverSearch.value.trim().toLowerCase();
+  els.waiverList.textContent = '';
+  if (!state.waiverCourses.length) {
+    els.waiverList.appendChild(h('p', 'muted',
+      'Choose a target curriculum with imported courses.'));
+  }
+  state.waiverCourses.forEach(function (course) {
+    if (query && (course.code + ' ' + course.title).toLowerCase().indexOf(query) === -1) return;
+    const label = h('label', 'inline');
+    label.style.padding = '6px 8px';
+    label.style.borderBottom = '1px solid var(--line)';
+    const box = h('input');
+    box.type = 'checkbox';
+    box.dataset.courseId = course.id;
+    box.checked = !!state.waiverChecked[course.id];
+    box.addEventListener('change', function () {
+      if (box.checked) state.waiverChecked[course.id] = true;
+      else delete state.waiverChecked[course.id];
+      state.waiverDirty = true;
+      renderWaiverSummary();
+    });
+    label.appendChild(box);
+    label.appendChild(h('span', '', course.code + ' — ' + course.title +
+      ' (' + fmtCredits(course.credit) + ' cr)'));
+    els.waiverList.appendChild(label);
+  });
+  renderWaiverSummary();
+}
+function renderWaiverSummary() {
+  const ids = Object.keys(state.waiverChecked);
+  const credits = state.waiverCourses
+    .filter(function (c) { return state.waiverChecked[c.id]; })
+    .reduce(function (sum, c) { return sum + c.credit; }, 0);
+  // Also show what is actually saved in the database for this target, so
+  // the admin can verify the rules exist before checking the student side.
+  const savedByDiscipline = {};
+  ((state.admin && state.admin.waiverRules) || []).forEach(function (w) {
+    if (w.targetCurriculumId === els.waiverTarget.value && w.active) {
+      savedByDiscipline[w.diplomaDiscipline] =
+        (savedByDiscipline[w.diplomaDiscipline] || 0) + 1;
+    }
+  });
+  const savedText = Object.keys(savedByDiscipline).length
+    ? ' Saved in database: ' + Object.keys(savedByDiscipline).map(function (d) {
+        return d + ' — ' + savedByDiscipline[d] + ' course(s)';
+      }).join('; ') + '.'
+    : ' No waiver rules saved yet for this target curriculum.';
+  els.waiverSummary.textContent = ids.length + ' waived course(s) ticked, ' +
+    fmtCredits(credits) + ' credits.' + savedText;
+}
+els.waiverTarget.addEventListener('change', loadWaiverCourses);
+els.waiverDiscipline.addEventListener('change', loadWaiverCourses);
+els.waiverSearch.addEventListener('input', renderWaiverList);
+els.saveWaiverBtn.addEventListener('click', async function () {
+  if (!els.waiverTarget.value || !els.waiverDiscipline.value.trim()) {
+    showMessage('Choose a target curriculum and enter the diploma discipline.', 'error');
+    return;
+  }
+  // Merge the visible checkboxes into the ticked set, so what is on
+  // screen is exactly what gets saved.
+  els.waiverList.querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+    if (box.checked) state.waiverChecked[box.dataset.courseId] = true;
+    else delete state.waiverChecked[box.dataset.courseId];
+  });
+  const ids = Object.keys(state.waiverChecked);
+  if (!ids.length && !confirm('No courses are ticked. Saving will clear all ' +
+      'waiver rules for this discipline. Continue?')) return;
+  els.saveWaiverBtn.disabled = true;
+  try {
+    const data = await api('saveWaiverRules', {
+      targetCurriculumId: els.waiverTarget.value,
+      diplomaDiscipline: els.waiverDiscipline.value.trim(),
+      targetCourseIds: ids
+    });
+    state.waiverDirty = false;
+    await refreshAdmin();
+    await loadWaiverCourses();
+    await loadCombinations(true);
+    showMessage('Saved ' + data.saved + ' waiver rule(s) for ' +
+      data.diplomaDiscipline + '. Students will now see this discipline ' +
+      'when the combination is published.', 'success');
+  } catch (err) {
+    handleAdminError(err);
+  } finally {
+    els.saveWaiverBtn.disabled = false;
+  }
+});
+
+/* --------------------------- admin: publish ----------------------------- */
+
+function updatePublishStatus() {
+  const set = (state.admin && state.admin.mappingSets || []).find(function (m) {
+    return m.sourceCurriculumId === els.pubSource.value &&
+      m.targetCurriculumId === els.pubTarget.value;
+  });
+  const matchInfo = state.match &&
+    state.match.mappingSet.sourceCurriculumId === els.pubSource.value &&
+    state.match.mappingSet.targetCurriculumId === els.pubTarget.value
+    ? ' Decided ' + state.match.progress.decided + ' of ' +
+      state.match.progress.total + ' courses.'
+    : ' Run matching for this pair to see decision progress.';
+  els.pubStatus.textContent = (set
+    ? 'Equivalence set status: ' + set.status +
+      (set.approvedBy ? ' (approved by ' + set.approvedBy + ')' : '') + '.'
+    : 'No equivalence set for this pair yet.') + matchInfo;
+}
+els.pubSource.addEventListener('change', updatePublishStatus);
+els.pubTarget.addEventListener('change', updatePublishStatus);
+
+async function setPublished(publish) {
+  clearMessage();
+  if (!els.pubSource.value || !els.pubTarget.value) {
+    showMessage('Choose source and target curricula first.', 'error');
+    return;
+  }
+  try {
+    const data = await api(publish ? 'publish' : 'unpublish', {
+      sourceCurriculumId: els.pubSource.value,
+      targetCurriculumId: els.pubTarget.value
+    });
+    if (state.match) state.match.mappingSet.status = data.status;
+    showMessage(publish
+      ? 'Published. Students can now evaluate this combination.'
+      : 'Unpublished. Students no longer see this combination.', 'success');
+    await refreshAdmin();
+    await loadCombinations();
+    renderMatch({ preserveScroll: true });
+  } catch (err) { handleAdminError(err); }
+}
+els.publishBtn.addEventListener('click', function () { setPublished(true); });
+els.unpublishBtn.addEventListener('click', function () { setPublished(false); });
+
+/* --------------------------------- init --------------------------------- */
+
+(async function init() {
+  renderReview();
+  const healthy = await checkBackend();
+  if (!healthy) return;
+  await loadCombinations();
+  if (sessionStorage.getItem(TOKEN_KEY)) {
+    try {
+      const me = await api('me');
+      showAdmin(me.email);
+      await refreshAdmin();
+    } catch (err) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      showLogin();
+    }
+  }
+})();
+</script>
+</body>
+</html>
