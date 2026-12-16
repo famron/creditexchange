@@ -827,7 +827,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.4.11</span>
+    <span>v1.4.12</span>
     
   </div>
 </footer>
@@ -901,7 +901,16 @@ const els = {};
  'maxElective', 'savePolicyBtn', 'waiverTarget', 'waiverDiscipline',
  'waiverSearch', 'waiverList', 'waiverSummary', 'saveWaiverBtn', 'pubSource',
  'pubTarget', 'pubStatus', 'publishBtn', 'unpublishBtn'
-].forEach(function (id) { els[id] = $(id); });
+].forEach(function (id) {
+  els[id] = $(id);
+  if (!els[id]) {
+    // Never let a missing element crash the page.
+    els[id] = document.createElement('div');
+    els[id].id = id;
+    els[id].className = 'hidden';
+    document.body.appendChild(els[id]);
+  }
+});
 
 /* ------------------------------ DOM helpers ----------------------------- */
 /* User and sheet text is only ever inserted with textContent. */
