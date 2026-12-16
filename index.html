@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#cfe6da">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
   /* ===== v1.4 Glass design: mint / butter / lavender / peach, frosted panels, floating dock ===== */
   :root{
@@ -354,7 +355,7 @@
   #panelPairs .section-chips{margin-bottom:10px}
   footer{padding:10px 0 90px}
   .hero-body{padding:10px 0 2px}
-  .hero h1{margin:6px 0 10px}
+  .hero-body h1{margin:6px 0 10px}
 
   /* Compact padding */
   table th,table td{padding:.45rem .6rem}
@@ -382,9 +383,9 @@
   input,select,textarea{padding:.6rem .85rem}
 
   /* Fit first glance on one screen */
-  .hero{padding-top:12px}
+  header{padding-top:12px}
   .hero-body{padding:6px 0 0}
-  .hero h1{font-size:clamp(1.9rem,7vw,3.2rem);margin:4px 0 8px;line-height:1.05}
+  .hero-body h1{font-size:clamp(1.9rem,7vw,3.2rem);margin:4px 0 8px;line-height:1.05}
   .logo{width:46px;height:46px;border-radius:16px}
   .wrap{padding-top:6px}
   .card{padding:14px 16px;margin-bottom:10px;border-radius:24px}
@@ -398,11 +399,11 @@
   .tabs button{padding:.45rem .7rem}
   footer{padding:6px 0 84px}
   @media (max-width:640px){
-    .hero h1{font-size:1.85rem}
+    .hero-body h1{font-size:1.85rem}
     .card{padding:13px 14px}
   }
 
-  .hero h1{margin-bottom:30px}
+  .hero-body h1{margin-bottom:30px}
   .hero-body{padding-bottom:14px}
 </style>
 </head>
@@ -826,7 +827,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.4.9</span>
+    <span>v1.4.11</span>
     
   </div>
 </footer>
@@ -890,7 +891,7 @@ const els = {};
  'logoutButton', 'uniName', 'uniShort', 'saveUniBtn',
  'cancelUniBtn', 'uniList', 'uniListBtn', 'gradeUni', 'gradeArea', 'saveGradesBtn',
  'currUni', 'currProgram', 'currModality', 'currVersion', 'currTotal',
- 'saveCurrBtn', 'cancelCurrBtn', 'currList', 'currDetailsBtn', 'importCurr', 'importMode',
+ 'saveCurrBtn', 'cancelCurrBtn', 'currList', 'currDetailsBtn', 'importCurr', 'extractedUniInfo', 'importMode',
  'importFile', 'importPaste', 'importTemplateBtn', 'parseImportBtn',
  'importBtn', 'importPreview', 'matchSource', 'matchTarget', 'titleWeight',
  'contentWeight', 'threshold', 'matchFilter', 'runMatchBtn', 'matchProgress',
