@@ -836,7 +836,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.4.14</span>
+    <span>v1.4.15</span>
     
   </div>
 </footer>
@@ -1806,7 +1806,7 @@ function exportReportPdf() {
   const reportHtml = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Credit Transfer Report</title><style>' +
-    '@page{margin:49mm 10mm 24mm}body{font-family:system-ui,sans-serif;font-size:10pt;' +
+    '@page{margin:12mm}body{font-family:system-ui,sans-serif;font-size:10pt;' +
     'line-height:1.2;color:#111;margin:0}h2{font-size:13pt;margin:0 0 2pt}' +
     'h3{font-size:10.5pt;margin:0 0 1pt}p{margin:1pt 0;font-size:9.5pt}' +
     'table{width:100%;border-collapse:collapse;margin:1pt 0 4pt}' +
@@ -1816,13 +1816,17 @@ function exportReportPdf() {
     'font-size:8.5pt;white-space:nowrap}' +
     '.report-semester{break-inside:avoid;margin-top:8pt}' +
     '.report-semester.elective-semester{break-before:page;break-inside:auto}' +
-    '.pad-header{position:fixed;top:-46mm;left:-10mm;right:-10mm}' +
-    '.pad-footer{position:fixed;bottom:-21mm;left:-10mm;right:-10mm}' +
-    '.pad-header img,.pad-footer img{width:100%;display:block}' +
+    '.pad-wrap{width:100%;border-collapse:collapse;margin:0}' +
+    '.pad-cell{padding:0;border:none}' +
+    '.pad-cell img{width:100%;display:block}' +
+    '.pad-head img{margin-bottom:4mm}.pad-foot img{margin-top:4mm}' +
     '</style></head><body>' +
-    '<div class="pad-header"><img src="' + PAD_HEADER + '" alt=""></div>' +
-    '<div class="pad-footer"><img src="' + PAD_FOOTER + '" alt=""></div>' +
-    clone.outerHTML +
+    '<table class="pad-wrap"><thead><tr><td class="pad-cell pad-head">' +
+    '<img src="' + PAD_HEADER + '" alt=""></td></tr></thead>' +
+    '<tfoot><tr><td class="pad-cell pad-foot">' +
+    '<img src="' + PAD_FOOTER + '" alt=""></td></tr></tfoot>' +
+    '<tbody><tr><td class="pad-cell">' + clone.outerHTML +
+    '</td></tr></tbody></table>' +
     '<script>window.onload=function(){setTimeout(function(){window.print();},300);};</' +
     'script></body></html>';
   const url = URL.createObjectURL(
