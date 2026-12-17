@@ -405,6 +405,13 @@
 
   .hero-body h1{margin-bottom:30px}
   .hero-body{padding-bottom:14px}
+
+  /* Dropdown text never runs under the arrow, anywhere */
+  select{padding-right:2.6rem !important;text-overflow:ellipsis;
+    white-space:nowrap;overflow:hidden}
+  td select{padding-right:2.2rem !important}
+  .field{min-width:0}
+  .field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -582,9 +589,9 @@
     <div class="requires-login hidden">
 <div class="card">
         <h2>Policy</h2>
-        <div class="form-grid">
-          <div class="field"><label for="policyTarget">Target curriculum</label>
-            <select id="policyTarget"></select></div>
+        <div class="field"><label for="policyTarget">Target curriculum</label>
+          <select id="policyTarget"></select></div>
+        <div class="two-grid">
           <div class="field"><label for="minGrade">Minimum grade point</label>
             <input type="number" id="minGrade" step="0.05" min="0" max="5" value="2.5"></div>
           <div class="field"><label for="creditRule">Credit rule</label>
@@ -592,10 +599,12 @@
               <option value="gte">Earned credit must be ≥ target credit</option>
               <option value="any">No minimum earned credit</option>
             </select></div>
-          <div class="field"><label for="maxTransfer">Max transfer credits (blank = no cap)</label>
-            <input type="number" id="maxTransfer" step="0.25" min="0"></div>
-          <div class="field"><label for="maxElective">Max elective credits (blank = no cap)</label>
-            <input type="number" id="maxElective" step="0.25" min="0"></div>
+        </div>
+        <div class="two-grid">
+          <div class="field"><label for="maxTransfer">Max transfer credits</label>
+            <input type="number" id="maxTransfer" step="0.25" min="0" placeholder="No cap"></div>
+          <div class="field"><label for="maxElective">Max elective credits</label>
+            <input type="number" id="maxElective" step="0.25" min="0" placeholder="No cap"></div>
         </div>
         <button class="btn" type="button" id="savePolicyBtn">Save policy</button>
 
@@ -827,7 +836,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.4.12</span>
+    <span>v1.4.13</span>
     
   </div>
 </footer>
