@@ -836,7 +836,7 @@
 
 <footer>
   <div class="wrap">
-    <span>v1.4.18</span>
+    <span>v1.4.20</span>
     
   </div>
 </footer>
@@ -1836,7 +1836,7 @@ function exportReportPdf() {
   const pagesHtml = groups.map(function (group, i) {
     return '<section class="report-page">' + padHeader +
       '<div class="report-body">' +
-      (i === 0 && summary ? summary.outerHTML : '') +
+      '' +
       group.map(function (sem) { return sem.outerHTML; }).join('') +
       '</div><div class="report-foot">' + padFooter +
       '<div class="pad-page-no">Page ' + (i + 1) + ' of ' + groups.length +
@@ -1845,7 +1845,7 @@ function exportReportPdf() {
   const reportHtml = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Credit Transfer Report</title>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><style>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><style>' +
     '@page{size:A4;margin:0}body{font-family:system-ui,sans-serif;font-size:10pt;' +
     'line-height:1.2;color:#111;margin:0}' +
     'h3{font-size:10.5pt;margin:0 0 1pt}p{margin:1pt 0;font-size:9.5pt}' +
@@ -1860,31 +1860,37 @@ function exportReportPdf() {
     '.report-body{flex:1}.report-semester{margin-top:8pt}' +
     '.pad-top{display:flex;align-items:center;gap:4mm;margin-bottom:5mm}' +
     '.pad-top img{width:17mm;height:auto}' +
-    '.pad-names{flex:1}.pad-slogan{text-align:right;font-size:9.5pt;' +
+    '.pad-names{flex:1}.pad-slogan{text-align:right;font-size:11.5pt;' +
     'font-family:"Noto Serif Bengali",serif;margin-bottom:1mm}' +
     '.pad-bangla{font-family:"Noto Serif Bengali",serif;font-weight:700;' +
-    'font-size:19pt;color:#07803a;line-height:1.15;white-space:nowrap}' +
-    '.pad-rule{height:1.2pt;background:#f0a500;margin:1mm 0}' +
-    '.pad-english{font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;' +
-    'font-size:16.5pt;color:#07803a;letter-spacing:.2pt;white-space:nowrap}' +
-    '.pad-foot-inner{border-top:1.5pt solid #000;padding-top:1.5mm;' +
+    'font-size:23pt;color:#0A7314;line-height:1.15;white-space:nowrap}' +
+    '.pad-rule{height:1.75pt;background:#F5B02E;margin:1mm 0}' +
+    '.pad-english{font-family:"Fira Sans Condensed",Arial,sans-serif;font-weight:700;' +
+    'font-size:20pt;color:#0A7314;letter-spacing:.2pt;white-space:nowrap}' +
+    '.pad-foot-inner{border-top:1.5pt solid #000;padding-top:1.5mm;margin:0 -12mm;padding-left:12mm;padding-right:12mm;' +
     'text-align:center;font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.35}' +
     '.pad-page-no{text-align:center;font-size:9pt;color:#555;margin-top:2mm}' +
     '</style></head><body>' + pagesHtml +
     '<script>window.onload=function(){setTimeout(function(){window.print();},300);};</' +
     'script></body></html>';
-  const url = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(
+    new Blob([reportHtml], { type: 'text/html;charset=utf-8' }));
+  const win = window.open(url, '_blank');
+  if (win) {
+    showMessage('Report opened — choose “Save as PDF” in the print dialog.', 'info');
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    return;
+  }
+  // Popup blocked: download the pad report page instead, so the pad,
+  // page numbers and pinned footer are preserved when it is opened.
   const a = h('a');
   a.href = url;
-  a.download = filename;
+  a.download = 'credit-transfer-report.html';
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-}
-
-function normalizeCode(code) {
-  return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  showMessage('Popup blocked — report downloaded. Open it and print to PDF.', 'info');
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
 }
 
 els.exportPdfBtn.addEventListener('click', exportReportPdf);
